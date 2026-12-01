@@ -307,7 +307,8 @@ function bridges(p){
   return rev-cost-aff===profit;
 }
 function revenueTie(data){
-  const sum=(data.products||[]).reduce((s,p)=>s+(cents(p.revenue)||0),0);
+  if(data.closeout) return "";
+  const sum=(data.products||[]).filter(p=>!p.exclude_from_total).reduce((s,p)=>s+(cents(p.revenue)||0),0);
   const stated=cents(data.kpis&&data.kpis.revenue);
   if(stated===null||sum===stated) return "";
   const diff=stated-sum;
@@ -390,7 +391,9 @@ function kpisHTML(data){
   const timing=data.charge_timing&&data.charge_timing.text?`<p class="mini"><strong>${esc(data.charge_timing.label||"Charge timing")}</strong> ${esc(data.charge_timing.text)}</p>`:"";
   let profitCard;
   if(k.expected_cash_profit!=null){
-    const range="Best "+usd(k.expected_cash_best)+" · Worst "+usd(k.expected_cash_worst);
+    const range=k.expected_cash_best===k.expected_cash_worst
+      ?"November closed. Best, expected, and worst all equal the actual."
+      :"Best "+usd(k.expected_cash_best)+" · Worst "+usd(k.expected_cash_worst);
     profitCard=`<article class="kpi" data-kpi="expected"><p class="label">${esc(k.expected_cash_label||"Expected November cash profit")}</p><p class="value">${esc(usd(k.expected_cash_profit))}</p><p class="range">${esc(range)}</p>${k.run_rate_note?`<p class="secondary">${esc(k.run_rate_note)}</p>`:""}</article>`;
   }else{
     profitCard=`<article class="kpi" data-kpi="profit"><p class="label">${esc(k.profit_label||"Total profit")}</p><p class="value">${esc(usd(k.profit))}</p><p class="hint">${esc(profitHint)}</p></article>`;
@@ -400,8 +403,8 @@ function kpisHTML(data){
     <div class="kpis">
       ${profitCard}
       ${cash}
-      <article class="kpi" data-kpi="revenue"><p class="label">Total revenue</p><p class="value">${esc(usd(k.revenue))}</p></article>
-      <article class="kpi" data-kpi="affiliate"><p class="label">Affiliate payouts</p><p class="value">${esc(usd(k.affiliate_payouts))}</p><p class="hint">${esc(k.affiliate_note||"")}</p></article>
+      <article class="kpi" data-kpi="revenue"><p class="label">${esc(k.revenue_label||"Total revenue")}</p><p class="value">${esc(usd(k.revenue))}</p></article>
+      ${k.affiliate_payouts==null?"":`<article class="kpi" data-kpi="affiliate"><p class="label">Affiliate payouts</p><p class="value">${esc(usd(k.affiliate_payouts))}</p><p class="hint">${esc(k.affiliate_note||"")}</p></article>`}
       <article class="kpi owed" data-kpi="owed"><p class="label">Owed</p><p class="value">${esc(usd(k.owed))}</p><p class="hint">${esc(owedHint)}</p></article>
     </div>
     ${k.hero_note?`<p class="hero-note">${esc(k.hero_note)}</p>`:""}
@@ -488,7 +491,7 @@ function casesHTML(data){
   const cases=(data.split&&data.split.cases)||[];
   if(!cases.length) return "";
   const cards=cases.map(c=>{
-    const td=c.td_before!=null?`<p class="fine">TD Nov 30 ${esc(usd(c.td_before))}. After a possible Tom $1,000 draw ${esc(usd(c.td_after))}.</p>`:"";
+    const td=c.td_before==null?"":(c.td_note?`<p class="fine">${esc(c.td_note)}</p>`:`<p class="fine">TD Nov 30 ${esc(usd(c.td_before))}. After a possible Tom $1,000 draw ${esc(usd(c.td_after))}.</p>`);
     return `<article class="partner"><p class="label">${esc(c.label)}</p><p class="hint">${esc(nameOf(data,"smarty"))} ${esc(usd(c.smarty))} · ${esc(nameOf(data,"tom"))} ${esc(usd(c.tom))}</p><p class="fine">On ${esc(usd(c.profit))} profit</p>${td}</article>`;
   }).join("");
   return `<div class="cases">${cards}</div>`;
@@ -524,7 +527,7 @@ function runwayHTML(data){
       <article><p class="label">${esc(r.balance_label||"TD balance")}</p><p class="value">${esc(usd(r.balance))}</p><p class="hint">${esc(r.balance_note||"")}</p></article>
       ${r.best_low==null?"":`<article><p class="label">${esc(r.best_low_label||"Best low")}</p><p class="value">${esc(usd(r.best_low))}</p><p class="hint">${esc(r.best_low_note||"")}</p></article>`}
       <article><p class="label">${esc(r.expected_low_label||"Expected low")}</p><p class="value">${esc(usd(r.expected_low))}</p><p class="hint">${esc(r.expected_low_note||"")}</p></article>
-      <article class="tight"><p class="label">${esc(r.worst_low_label||"Worst low")}</p><p class="value">${esc(usd(r.worst_low))}</p><p class="hint">${esc(r.worst_low_note||"")}</p></article>
+      <article class="${Number(r.worst_low)<0?"tight":""}"><p class="label">${esc(r.worst_low_label||"Worst low")}</p><p class="value">${esc(usd(r.worst_low))}</p><p class="hint">${esc(r.worst_low_note||"")}</p></article>
       ${r.worst_with_bpo==null?"":`<article><p class="label">${esc(r.worst_with_bpo_label||"Worst plus BPO")}</p><p class="value">${esc(usd(r.worst_with_bpo))}</p><p class="hint">${esc(r.worst_with_bpo_note||"")}</p></article>`}
     </div>
     ${r.payout_note?`<p class="lede">${esc(r.payout_note)}</p>`:""}
@@ -620,7 +623,7 @@ function statusHTML(data){
   const rows=data.customer_status||[];
   const sum=statusSum(data);
   const unique=data.unique_customers;
-  const mismatch=Number(unique)!==sum
+  const mismatch=!data.closeout&&Number(unique)!==sum
     ?`<p class="note">These statuses sum to ${esc(sum)}. Unique customers are ${esc(unique)}.</p>`
     :"";
   const legend=rows.map(row=>{
@@ -1004,7 +1007,10 @@ async function fetchJson(url){
   return res.json();
 }
 async function loadHistory(current){
-  const dates=(current.snapshots&&current.snapshots.length)?current.snapshots.slice():[current.as_of];
+  let dates=(current.snapshots&&current.snapshots.length)?current.snapshots.slice():null;
+  if(!dates){
+    try{dates=await fetchJson("data/history/index.json");}catch(e){dates=[current.as_of];}
+  }
   const out=[];
   for(let i=0;i<dates.length;i++){
     const date=dates[i];
@@ -1014,13 +1020,121 @@ async function loadHistory(current){
       if(current.as_of===date) out.push(current);
     }
   }
-  out.sort((a,b)=>String(a.as_of).localeCompare(String(b.as_of)));
+  out.sort((a,b)=>String(a.as_of_iso||a.as_of).localeCompare(String(b.as_of_iso||b.as_of)));
+  if(dates&&dates.length) current.snapshots=dates.slice();
   return out;
+}
+function isoDay(value){
+  const match=String(value||"").match(/(\d{4}-\d{2}-\d{2})/);
+  return match?match[1]:"";
+}
+function adaptCloseout(d){
+  if(!d||!d.november_cash) return d;
+  const nc=d.november_cash;
+  const exp=nc.cases.expected;
+  const split=exp.cash_split;
+  const smartyRem=Math.round((split.smarty-4000)*100)/100;
+  const products=(d.sections||[]).filter(s=>s&&s.total_mrr!=null).map(s=>({
+    id:s.id,
+    label:s.label,
+    customers:s.total_customers,
+    revenue:s.total_mrr,
+    vendor_cost:null,
+    profit:null,
+    profit_pending:true,
+    note:s.id==="crm"?"One combined CRM total.":""
+  }));
+  if(d.dollar1_seats){
+    products.push({
+      id:"dollar1",
+      label:"$1 seats",
+      customers:d.dollar1_seats.total_customers,
+      count_label:"people",
+      revenue:d.dollar1_seats.total_mrr,
+      vendor_cost:null,
+      profit:null,
+      profit_pending:true,
+      note:"Excluded from Active MRR.",
+      exclude_from_total:true
+    });
+  }
+  const groups=nc.nov_expenses_by_group||{};
+  const groupText=Object.keys(groups).map(name=>name+" "+usd(groups[name])).join("; ");
+  const rows=(d.failed_plans&&d.failed_plans.rows)||[];
+  const mrr=d.active_mrr||{};
+  return {
+    closeout:true,
+    company:"SP Smart Business Solutions LLC",
+    as_of:isoDay(d.as_of_iso)||"2026-12-01",
+    last_updated_label:"Last updated Tue Dec 1, 2026, 5:20 AM ET. Sources: TD and Stripe.",
+    partners:[{id:"smarty",name:"Smarty"},{id:"tom",name:"Tom Kelly"}],
+    split_basis:"November closed. Draws are distributions, not expenses.",
+    split_rule:{base_partner:"smarty",base_amount:4000,remainder_share:0.5,carryforward:false},
+    split:{
+      profit:nc.nov_operating_profit,
+      center_label:"November",
+      base:4000,
+      remainder:Math.round((nc.nov_operating_profit-4000)*100)/100,
+      flag:"Smarty drew "+usd(nc.nov_draws_smarty)+" against a share of "+usd(split.smarty)+". Tom drew "+usd(nc.nov_draws_tom)+" against a share of "+usd(split.tom)+".",
+      shares:{
+        smarty:{base:4000,remainder:smartyRem,total:split.smarty,drawn:nc.nov_draws_smarty,remaining:Math.round((split.smarty-nc.nov_draws_smarty)*100)/100},
+        tom:{base:0,remainder:split.tom,total:split.tom,drawn:nc.nov_draws_tom,remaining:Math.round((split.tom-nc.nov_draws_tom)*100)/100}
+      },
+      cases:["best","expected","worst"].map(id=>{
+        const c=nc.cases[id];
+        return {id:id,label:id.charAt(0).toUpperCase()+id.slice(1),profit:c.cash_profit,smarty:c.cash_split.smarty,tom:c.cash_split.tom,td_before:c.nov30_before_further_draws,td_after:c.nov30_after_nov30_draws,td_note:"Before Nov 30 draws "+usd(c.nov30_before_further_draws)+". After Nov 30 draws "+usd(c.nov30_after_nov30_draws)+"."};
+      })
+    },
+    kpis:{
+      revenue:mrr.headline_ex_1_dollar,
+      revenue_label:"Active MRR",
+      expected_cash_profit:nc.nov_operating_profit,
+      expected_cash_label:"November cash profit",
+      expected_cash_best:nc.cases.best.cash_profit,
+      expected_cash_worst:nc.cases.worst.cash_profit,
+      hero_note:"Deposits "+usd(nc.nov_deposits)+". Operating expenses "+usd(nc.nov_operating_expenses)+". Operating profit "+usd(nc.nov_operating_profit)+". Draws "+usd(nc.nov_draws)+". Derived TD balance "+usd(nc.td_balance_derived_nov30)+". Stripe in transit "+usd(nc.stripe_in_transit)+". Active MRR "+usd(mrr.headline_ex_1_dollar)+" from "+mrr.paying_people_ex_1+" people. Paying CRM "+usd(mrr.crm_one_total)+" from "+mrr.crm_customers+" people, one combined total.",
+      accrual_view:"Counting November collections that land in December, profit is "+usd(exp.collected_basis_profit)+" (Smarty "+usd(exp.collected_basis_split.smarty)+", Tom "+usd(exp.collected_basis_split.tom)+").",
+      owed:(d.failed_plans&&d.failed_plans.owed_total)||0
+    },
+    cash_runway:{
+      balance:nc.td_balance_derived_nov30,
+      balance_label:"TD balance",
+      balance_note:"Derived Nov 30 balance, from $1,063 on Nov 22 plus later rows. Not a bank statement balance.",
+      best_low:nc.cases.best.nov30_before_further_draws,
+      best_low_label:"Before Nov 30 draws",
+      best_low_note:"Same on best, expected, and worst.",
+      expected_low:nc.td_balance_derived_nov30,
+      expected_low_label:"After Nov 30 draws",
+      expected_low_note:"Derived ending balance.",
+      worst_low:nc.stripe_in_transit,
+      worst_low_label:"Stripe in transit",
+      worst_low_note:"November share "+usd(nc.stripe_in_transit_november_share)+". December share "+usd(nc.stripe_in_transit_december_share)+".",
+      risk_banner:"Past due is "+((d.failed_plans&&d.failed_plans.row_count)||0)+" open invoices totaling "+usd((d.failed_plans&&d.failed_plans.owed_total)||0)+" across "+((d.failed_plans&&d.failed_plans.customer_count)||0)+" people.",
+      payout_note:"Operating expenses "+usd(nc.nov_operating_expenses)+": "+groupText+"."
+    },
+    products:products,
+    products_note:"BPO headcount, the not-billed Listing to Leads and Seller Assist vendor lists, and the bundle reallocation were not rerun. Those figures were last updated earlier.",
+    unique_customers:(d.unique_customers&&d.unique_customers.count)||0,
+    unique_customer_note:(d.unique_customers&&d.unique_customers.count_note)||"",
+    customer_status:[
+      {id:"past_due",label:"Past due",count:(d.failed_plans&&d.failed_plans.customer_count)||0}
+    ],
+    past_due:rows.map(row=>({
+      name:row.name,
+      amount:row.amount_owed,
+      note:row.product||""
+    })),
+    weekly_actuals:[],
+    weekly_actuals_title:"Last 4 weeks + current week",
+    month_cash_profit_to_date:nc.nov_operating_profit,
+    month_cash_profit_label:"November operating profit",
+    snapshots:null
+  };
 }
 async function render(){
   const root=document.getElementById("dashboard");
   try{
-    const current=await fetchJson("data/current.json");
+    const current=adaptCloseout(await fetchJson("data/current.json"));
     const history=await loadHistory(current);
     let chartsReady=true;
     try{await loadChartJs();}catch(e){chartsReady=false;}
