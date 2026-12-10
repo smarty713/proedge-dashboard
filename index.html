@@ -1066,7 +1066,7 @@ function adaptCloseout(d){
     closeout:true,
     company:"SP Smart Business Solutions LLC",
     as_of:isoDay(d.as_of_iso)||"2026-12-01",
-    last_updated_label:"Last updated Tue Dec 1, 2026, 5:20 AM ET. Sources: TD and Stripe.",
+    last_updated_label:"Last updated "+(d.as_of||"")+". Sources: TD and Stripe.",
     partners:[{id:"smarty",name:"Smarty"},{id:"tom",name:"Tom Kelly"}],
     split_basis:"November closed. Draws are distributions, not expenses.",
     split_rule:{base_partner:"smarty",base_amount:4000,remainder_share:0.5,carryforward:false},
@@ -1113,7 +1113,7 @@ function adaptCloseout(d){
       payout_note:"Operating expenses "+usd(nc.nov_operating_expenses)+": "+groupText+"."
     },
     products:products,
-    products_note:"BPO headcount, the not-billed Listing to Leads and Seller Assist vendor lists, and the bundle reallocation were not rerun. Those figures were last updated earlier.",
+    products_note:"Customer and MRR figures refreshed Dec 10 from Stripe. Seller Assist and Listing to Leads counts use the Nov 11 vendor lists. November cash figures are from the Dec 1 closeout.",
     unique_customers:(d.unique_customers&&d.unique_customers.count)||0,
     unique_customer_note:(d.unique_customers&&d.unique_customers.count_note)||"",
     customer_status:[
