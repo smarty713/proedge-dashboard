@@ -1,6 +1,6 @@
 {
   "title": "SP Smart Business Solutions LLC - 2026 Review",
-  "generated_at": "2026-12-14 15:03 ET",
+  "generated_at": "2026-12-14 15:11 ET",
   "period": "Jan 1 to Dec 14, 2026 (December is month to date plus forecast)",
   "notes": [
     "Revenue is Stripe collections, deduplicated by person, month and product. Failed payments are counted once per person, month and product; a later payment in the same month cancels the failure.",
@@ -107,16 +107,16 @@
         "l2l": 535.88,
         "ai_employee": 97.0,
         "services": 1051.0,
-        "wallet": 3665.06,
+        "wallet": 3664.06,
         "addons": 300.0,
         "mixed": 129.0,
         "other": 111.99
       },
-      "gross": 23116.05,
+      "gross": 23115.05,
       "refunds": 237.0,
-      "net": 22879.05,
-      "fees": 779.86,
-      "net_after_fees": 22099.19
+      "net": 22878.05,
+      "fees": 779.53,
+      "net_after_fees": 22098.52
     },
     {
       "month": "2026-04",
@@ -128,16 +128,16 @@
         "l2l": 548.49,
         "ai_employee": 282.34,
         "services": 386.0,
-        "wallet": 6396.48,
+        "wallet": 6321.48,
         "addons": 225.0,
         "mixed": 138.0,
         "other": 14.99
       },
-      "gross": 26369.81,
+      "gross": 26294.81,
       "refunds": 865.0,
-      "net": 25504.81,
-      "fees": 902.11,
-      "net_after_fees": 24602.7
+      "net": 25429.81,
+      "fees": 899.33,
+      "net_after_fees": 24530.48
     },
     {
       "month": "2026-05",
@@ -149,16 +149,16 @@
         "l2l": 590.0,
         "ai_employee": 1651.0,
         "services": 1933.1,
-        "wallet": 8852.16,
+        "wallet": 8727.15,
         "addons": 155.0,
         "mixed": 1002.0,
         "other": 242.99
       },
-      "gross": 33525.75,
+      "gross": 33400.74,
       "refunds": 1971.5,
-      "net": 31554.25,
-      "fees": 1266.68,
-      "net_after_fees": 30287.57
+      "net": 31429.24,
+      "fees": 1261.53,
+      "net_after_fees": 30167.71
     },
     {
       "month": "2026-06",
@@ -170,16 +170,16 @@
         "l2l": 440.0,
         "ai_employee": 1651.0,
         "services": 2760.0,
-        "wallet": 6980.58,
+        "wallet": 6517.83,
         "addons": 75.0,
         "mixed": 0.0,
         "other": 1734.0
       },
-      "gross": 32725.58,
+      "gross": 32262.83,
       "refunds": 1012.0,
-      "net": 31713.58,
-      "fees": 1061.88,
-      "net_after_fees": 30651.7
+      "net": 31250.83,
+      "fees": 1046.94,
+      "net_after_fees": 30203.89
     },
     {
       "month": "2026-07",
@@ -210,18 +210,18 @@
         "sa": 2073.0,
         "lead": 774.0,
         "l2l": 650.0,
-        "ai_employee": 1455.0,
+        "ai_employee": 1358.0,
         "services": 758.0,
         "wallet": 11668.04,
         "addons": 5.0,
         "mixed": 0.0,
         "other": 618.0
       },
-      "gross": 31774.47,
+      "gross": 31677.47,
       "refunds": 2107.43,
-      "net": 29667.04,
-      "fees": 1056.43,
-      "net_after_fees": 28610.61
+      "net": 29570.04,
+      "fees": 1053.32,
+      "net_after_fees": 28516.72
     },
     {
       "month": "2026-09",
@@ -233,16 +233,16 @@
         "l2l": 703.19,
         "ai_employee": 195.0,
         "services": 198.0,
-        "wallet": 12051.56,
+        "wallet": 12026.56,
         "addons": 5.0,
         "mixed": 914.0,
         "other": 0.0
       },
-      "gross": 31520.56,
+      "gross": 31495.56,
       "refunds": 583.0,
-      "net": 30937.56,
-      "fees": 1050.21,
-      "net_after_fees": 29887.35
+      "net": 30912.56,
+      "fees": 1049.18,
+      "net_after_fees": 29863.38
     },
     {
       "month": "2026-10",
@@ -296,16 +296,16 @@
         "l2l": 226.64,
         "ai_employee": 158.0,
         "services": 394.0,
-        "wallet": 2697.63,
+        "wallet": 2687.63,
         "addons": 0.0,
         "mixed": 0.0,
         "other": 129.0
       },
-      "gross": 9347.63,
+      "gross": 9337.63,
       "refunds": 79.0,
-      "net": 9268.63,
-      "fees": 316.02,
-      "net_after_fees": 8952.61
+      "net": 9258.63,
+      "fees": 315.43,
+      "net_after_fees": 8943.2
     }
   ],
   "failed_by_month": [
@@ -336,8 +336,8 @@
       "failed_dollars": 2235.75,
       "failed_count_customer_now_paying": 9,
       "failed_dollars_customer_now_paying": 1439.0,
-      "paid_charges": 315,
-      "paid_count": 204
+      "paid_charges": 314,
+      "paid_count": 203
     },
     {
       "month": "2026-04",
@@ -346,8 +346,8 @@
       "failed_dollars": 1534.75,
       "failed_count_customer_now_paying": 9,
       "failed_dollars_customer_now_paying": 1110.03,
-      "paid_charges": 408,
-      "paid_count": 230
+      "paid_charges": 406,
+      "paid_count": 229
     },
     {
       "month": "2026-05",
@@ -356,8 +356,8 @@
       "failed_dollars": 2221.91,
       "failed_count_customer_now_paying": 14,
       "failed_dollars_customer_now_paying": 1952.28,
-      "paid_charges": 481,
-      "paid_count": 241
+      "paid_charges": 476,
+      "paid_count": 239
     },
     {
       "month": "2026-06",
@@ -366,8 +366,8 @@
       "failed_dollars": 3083.93,
       "failed_count_customer_now_paying": 13,
       "failed_dollars_customer_now_paying": 1725.93,
-      "paid_charges": 376,
-      "paid_count": 241
+      "paid_charges": 371,
+      "paid_count": 240
     },
     {
       "month": "2026-07",
@@ -386,8 +386,8 @@
       "failed_dollars": 2295.37,
       "failed_count_customer_now_paying": 4,
       "failed_dollars_customer_now_paying": 490.0,
-      "paid_charges": 400,
-      "paid_count": 249
+      "paid_charges": 399,
+      "paid_count": 248
     },
     {
       "month": "2026-09",
@@ -396,8 +396,8 @@
       "failed_dollars": 3937.92,
       "failed_count_customer_now_paying": 13,
       "failed_dollars_customer_now_paying": 1658.34,
-      "paid_charges": 453,
-      "paid_count": 234
+      "paid_charges": 452,
+      "paid_count": 233
     },
     {
       "month": "2026-10",
@@ -426,8 +426,8 @@
       "failed_dollars": 1606.72,
       "failed_count_customer_now_paying": 4,
       "failed_dollars_customer_now_paying": 337.92,
-      "paid_charges": 150,
-      "paid_count": 118
+      "paid_charges": 149,
+      "paid_count": 117
     }
   ],
   "customers_by_month": [
@@ -483,8 +483,8 @@
     {
       "month": "2026-08",
       "label": "Aug",
-      "paying_customers": 83,
-      "gained": 11,
+      "paying_customers": 82,
+      "gained": 10,
       "lost": 4
     },
     {
@@ -492,7 +492,7 @@
       "label": "Sep",
       "paying_customers": 84,
       "gained": 5,
-      "lost": 7
+      "lost": 6
     },
     {
       "month": "2026-10",
@@ -524,15 +524,15 @@
       "l2l": 226.64,
       "ai_employee": 158.0,
       "services": 394.0,
-      "wallet": 2697.63,
+      "wallet": 2687.63,
       "addons": 0.0,
       "mixed": 0.0,
       "other": 129.0
     },
-    "actual_to_date_net": 9268.63,
+    "actual_to_date_net": 9258.63,
     "forecast_window": "Dec 14 to Dec 31, 2026",
     "forecast_by_product": {
-      "crm": 5526.0,
+      "crm": 5596.0,
       "sa": 3042.0,
       "lead": 903.0,
       "l2l": 0.0,
@@ -543,34 +543,34 @@
       "mixed": 0.0,
       "other": 0.0
     },
-    "forecast_total": 9601.5,
-    "projected_december_total": 18870.13,
+    "forecast_total": 9671.5,
+    "projected_december_total": 18930.13,
     "renewals_in_forecast": 81,
     "past_due_not_counted_subscriptions": 6,
     "past_due_not_counted_dollars": 759.5,
     "excluded": "Listing to Leads (canceling), $750 L2L vendor charge, paused subscriptions, $1 seats, wallet recharges (not forecast)"
   },
   "totals": {
-    "gross": 325489.41,
+    "gross": 324693.65,
     "refunds": 11368.91,
-    "net": 314120.5,
-    "fees": 10977.98,
-    "net_after_fees": 303142.52,
+    "net": 313324.74,
+    "fees": 10950.05,
+    "net_after_fees": 302374.69,
     "net_by_product": {
       "crm": 150519.51,
       "sa": 26817.66,
       "lead": 11158.5,
       "l2l": 6874.03,
-      "ai_employee": 6777.34,
+      "ai_employee": 6680.34,
       "services": 19096.58,
-      "wallet": 82909.43,
+      "wallet": 82210.67,
       "addons": 1361.0,
       "mixed": 2312.0,
       "other": 6294.45
     },
     "failed_count": 227,
     "failed_dollars": 25495.73,
-    "projected_full_year_net": 323722.0
+    "projected_full_year_net": 322996.24
   },
   "cash": {
     "account": "TD Bank operating x8215",
