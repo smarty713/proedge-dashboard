@@ -1,13 +1,14 @@
 {
   "title": "SP Smart Business Solutions LLC - 2026 Review",
-  "generated_at": "2026-12-14 13:12 ET",
+  "generated_at": "2026-12-14 14:56 ET",
   "period": "Jan 1 to Dec 14, 2026 (December is month to date plus forecast)",
   "notes": [
     "Revenue is Stripe collections, deduplicated by person, month and product. Failed payments are counted once per person, month and product; a later payment in the same month cancels the failure.",
     "Never-paid wallet recharge retries that ran across months are counted once, at the highest amount, in that month.",
     "$1 seats are excluded. CRM is shown as one line.",
     "Failed dollars are historical failed volume, not money owed. Anyone currently paying owes nothing for older periods.",
-    "December forecast: live Stripe subscriptions renewing Dec 14 to Dec 31 at the last billed amount. Listing to Leads removed (L2L share dropped from bundles). Paused and past-due subscriptions not counted.",
+    "December forecast: live Stripe subscriptions renewing Dec 14 to Dec 31 at the last billed amount. Listing to Leads removed (L2L share dropped from bundles). Paused and past-due subscriptions not counted, except one past-due subscription confirmed as renewing, counted at its $79.00 subscription price.",
+    "GHL invoice payments (Payment for invoice) are Services revenue. TD Venmo and PayPal debits are affiliate payouts, except the India partner PayPal payments, which are Seller Lead Engine cost of goods.",
     "Cash is from TD Bank operating account x8215 statements. December has no statement yet."
   ],
   "product_lines": [
@@ -33,7 +34,7 @@
     },
     {
       "key": "services",
-      "label": "Service plans and one-time services"
+      "label": "Services (service plans, one-time services, GHL invoices)"
     },
     {
       "key": "wallet",
@@ -62,11 +63,11 @@
         "lead": 0.0,
         "l2l": 500.0,
         "ai_employee": 97.0,
-        "services": 0.0,
+        "services": 2214.0,
         "wallet": 4115.44,
         "addons": 240.0,
         "mixed": 129.0,
-        "other": 2739.74
+        "other": 525.74
       },
       "gross": 23590.18,
       "refunds": 903.0,
@@ -83,11 +84,11 @@
         "lead": 0.0,
         "l2l": 560.0,
         "ai_employee": 97.0,
-        "services": 0.0,
+        "services": 1169.48,
         "wallet": 3208.26,
         "addons": 305.0,
         "mixed": 0.0,
-        "other": 3760.22
+        "other": 2590.74
       },
       "gross": 24260.48,
       "refunds": 1088.0,
@@ -104,11 +105,11 @@
         "lead": 0.0,
         "l2l": 535.88,
         "ai_employee": 97.0,
-        "services": 700.0,
+        "services": 1051.0,
         "wallet": 3665.06,
         "addons": 300.0,
         "mixed": 129.0,
-        "other": 462.99
+        "other": 111.99
       },
       "gross": 23116.05,
       "refunds": 237.0,
@@ -125,11 +126,11 @@
         "lead": 903.0,
         "l2l": 548.49,
         "ai_employee": 282.34,
-        "services": 0.0,
+        "services": 386.0,
         "wallet": 6396.48,
         "addons": 225.0,
         "mixed": 138.0,
-        "other": 400.99
+        "other": 14.99
       },
       "gross": 26369.81,
       "refunds": 865.0,
@@ -146,11 +147,11 @@
         "lead": 903.0,
         "l2l": 590.0,
         "ai_employee": 1651.0,
-        "services": 0.0,
+        "services": 1933.1,
         "wallet": 8852.16,
         "addons": 155.0,
         "mixed": 1002.0,
-        "other": 2176.09
+        "other": 242.99
       },
       "gross": 33525.75,
       "refunds": 1971.5,
@@ -167,11 +168,11 @@
         "lead": 774.0,
         "l2l": 440.0,
         "ai_employee": 1651.0,
-        "services": 2592.0,
+        "services": 2760.0,
         "wallet": 6980.58,
         "addons": 75.0,
         "mixed": 0.0,
-        "other": 1902.0
+        "other": 1734.0
       },
       "gross": 32725.58,
       "refunds": 1012.0,
@@ -188,11 +189,11 @@
         "lead": 774.0,
         "l2l": 610.0,
         "ai_employee": 584.0,
-        "services": 3032.0,
+        "services": 3131.0,
         "wallet": 5074.04,
         "addons": 5.0,
         "mixed": 0.0,
-        "other": 307.0
+        "other": 208.0
       },
       "gross": 27633.22,
       "refunds": 584.18,
@@ -251,11 +252,11 @@
         "lead": 2064.0,
         "l2l": 836.64,
         "ai_employee": 255.0,
-        "services": 3406.0,
+        "services": 4410.0,
         "wallet": 9232.7,
         "addons": 15.5,
         "mixed": 0.0,
-        "other": 1123.0
+        "other": 119.0
       },
       "gross": 33545.2,
       "refunds": 1455.0,
@@ -531,7 +532,7 @@
     "forecast_window": "Dec 14 to Dec 31, 2026",
     "forecast_by_product": {
       "crm": 5526.0,
-      "sa": 2963.0,
+      "sa": 3042.0,
       "lead": 903.0,
       "l2l": 0.0,
       "ai_employee": 0.0,
@@ -541,11 +542,11 @@
       "mixed": 0.0,
       "other": 0.0
     },
-    "forecast_total": 9522.5,
-    "projected_december_total": 18791.13,
-    "renewals_in_forecast": 80,
-    "past_due_not_counted_subscriptions": 7,
-    "past_due_not_counted_dollars": 838.5,
+    "forecast_total": 9601.5,
+    "projected_december_total": 18870.13,
+    "renewals_in_forecast": 81,
+    "past_due_not_counted_subscriptions": 6,
+    "past_due_not_counted_dollars": 759.5,
     "excluded": "Listing to Leads (canceling), $750 L2L vendor charge, paused subscriptions, $1 seats, wallet recharges (not forecast)"
   },
   "totals": {
@@ -560,15 +561,15 @@
       "lead": 11158.5,
       "l2l": 6874.03,
       "ai_employee": 6777.34,
-      "services": 11772.0,
+      "services": 19096.58,
       "wallet": 82909.43,
       "addons": 1361.0,
       "mixed": 2312.0,
-      "other": 13619.03
+      "other": 6294.45
     },
     "failed_count": 227,
     "failed_dollars": 25495.73,
-    "projected_full_year_net": 323643.0
+    "projected_full_year_net": 323722.0
   },
   "cash": {
     "account": "TD Bank operating x8215",
@@ -603,7 +604,7 @@
       },
       {
         "key": "affiliate",
-        "label": "Affiliate payouts (Venmo)"
+        "label": "Affiliate payouts (Venmo and PayPal)"
       },
       {
         "key": "other_operating",
@@ -660,8 +661,8 @@
           "india_partner": 0.0,
           "virtual_team": 1385.0,
           "software": 550.95,
-          "affiliate": 0.0,
-          "other_operating": 256.03,
+          "affiliate": 26.03,
+          "other_operating": 230.0,
           "stripe_debits": 0.0,
           "distributions": 7800.0
         },
@@ -685,8 +686,8 @@
           "india_partner": 0.0,
           "virtual_team": 1385.0,
           "software": 676.25,
-          "affiliate": 0.0,
-          "other_operating": 542.15,
+          "affiliate": 26.03,
+          "other_operating": 516.12,
           "stripe_debits": 0.0,
           "distributions": 8200.0
         },
@@ -710,8 +711,8 @@
           "india_partner": 0.0,
           "virtual_team": 1360.0,
           "software": 585.09,
-          "affiliate": 0.0,
-          "other_operating": 718.16,
+          "affiliate": 119.4,
+          "other_operating": 598.76,
           "stripe_debits": 0.0,
           "distributions": 8600.0
         },
@@ -785,8 +786,8 @@
           "india_partner": 774.0,
           "virtual_team": 1410.0,
           "software": 1350.2,
-          "affiliate": 674.76,
-          "other_operating": 196.08,
+          "affiliate": 747.52,
+          "other_operating": 123.32,
           "stripe_debits": 0.0,
           "distributions": 12300.0
         },
@@ -835,8 +836,8 @@
           "india_partner": 451.5,
           "virtual_team": 1035.0,
           "software": 893.63,
-          "affiliate": 675.87,
-          "other_operating": 986.52,
+          "affiliate": 1587.31,
+          "other_operating": 75.08,
           "stripe_debits": 151.75,
           "distributions": 11800.0
         },
@@ -885,8 +886,8 @@
           "india_partner": 1290.0,
           "virtual_team": 1110.0,
           "software": 827.27,
-          "affiliate": 1790.08,
-          "other_operating": 284.48,
+          "affiliate": 1994.85,
+          "other_operating": 79.71,
           "stripe_debits": 0.0,
           "distributions": 8650.0
         },
@@ -921,8 +922,8 @@
         "india_partner": 3547.5,
         "virtual_team": 14237.97,
         "software": 11408.88,
-        "affiliate": 5103.1,
-        "other_operating": 5420.98,
+        "affiliate": 6463.53,
+        "other_operating": 4060.55,
         "stripe_debits": 631.05,
         "distributions": 111125.1
       },
