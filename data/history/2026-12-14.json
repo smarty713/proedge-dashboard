@@ -1,0 +1,1002 @@
+{
+  "title": "SP Smart Business Solutions LLC \u2014 Business health dashboard",
+  "version": "1.4-proposed-2026-12-14",
+  "refresh": "weekly",
+  "as_of": "Monday, December 14, 2026, 3:20 PM America/New_York",
+  "as_of_iso": "2026-12-14T15:20:00-05:00",
+  "timezone": "America/New_York",
+  "account": "acct_1Oz0mOExZ4v4AJs5",
+  "read_only": true,
+  "notes": [
+    "PROPOSED weekly snapshot, Monday, December 14, 2026, 3:20 PM America/New_York. Customer and MRR figures refreshed from Stripe; November closeout cash figures are unchanged from Dec 1.",
+    "TD is truth for aggregates. Stripe is truth for customer-level data and is read-only. Person-level counts roll Stripe IDs and emails for one person into one customer.",
+    "Active MRR is the current subscription price net of ongoing coupons, annual prices divided by 12. $1 seats are excluded from the dollar total and shown on their own card. Paused subscriptions are $0 and not counted as paying. CRM is one combined total.",
+    "Bundle dollars are split into their parts: Seller Assist and Listing to Leads shares inside CRM plans and L2L+Falcon bundles are moved out of CRM and into those lines, so no dollar is counted twice. iBuyer Offers counts as Seller Assist.",
+    "Seller Assist and Listing to Leads customer counts come from the Nov 11 vendor account lists, plus Stripe payers not on those lists, minus internal accounts. The vendor lists are stale: no newer vendor export is available.",
+    "Past due covers Sep 14 to Dec 14, 2026. Fresh Start: a later successful charge, including a manual charge with no invoice, counts as paid. Owed is the latest open invoice on each live past-due subscription; older open invoices are reference only and are never voided. $1 seats are not in the past-due list.",
+    "One Seller Assist account counted as canceled on Dec 10 is renewing, per Smarty on Dec 14. It is counted again as a customer, and its past-due $79 is on the past-due list.",
+    "Partner draws are distributions, not expenses. November draws: Smarty $6,350.00 (CK x9917), Tom $2,300.00 (CK x7328).",
+    "Nov 30 TD balance $2,205.55 is derived from the confirmed Nov 22 $1,063 plus the Nov 23 to 30 statement rows. The statement has no running-balance column."
+  ],
+  "sections": [
+    {
+      "id": "crm",
+      "label": "CRM",
+      "mapping_needed": false,
+      "total_customers": 67,
+      "total_mrr": 8754.33,
+      "mrr_at_risk": 338.0,
+      "customers_at_risk": 3,
+      "as_of": "Monday, December 14, 2026, 3:20 PM America/New_York",
+      "data_source": "Proposed Dec 14. Stripe read-only, live Stripe API pulled Dec 14, 2026, 3:10 PM ET (charges through Dec 14, 3:12 PM ET). Live subscriptions (active, trialing, past_due), person-level, net of ongoing coupons, $1 seats and paused subscriptions excluded. Seller Assist and Listing to Leads shares inside CRM plans ($948.00 and $90.00) are moved to those lines. CRM is one combined line.",
+      "excluded_note": "One partner-billed own CRM line is excluded from paying CRM. $1 seats are on the $1 card. 2 paused CRM subscriptions are $0 and not counted.",
+      "crm_breakdown": {
+        "title": "Total CRMs",
+        "note": "Breakdown of CRM categories. These lines are not added into one headcount, because a person can appear in more than one group. Paying MRR is its own number. CRM is one combined line. Names are not shown on this page.",
+        "paying": {
+          "customers": 67,
+          "mrr": 8754.33,
+          "source": "Stripe read-only, live Stripe API pulled Dec 14, 2026, 3:10 PM ET (charges through Dec 14, 3:12 PM ET). Live CRM subscriptions after the bundle-share move, paused subscriptions and the own line excluded."
+        },
+        "bpo": {
+          "official_count_smarty": 71,
+          "official_source": "Smarty\u2019s official BPO count of 71 (not rerun).",
+          "live_1_dollar_seats_stripe": {
+            "subscriptions": 51,
+            "unique_customers": 46,
+            "source": "Live ProEdge SAAS Plan $1 subscriptions, Stripe read-only, live Stripe API pulled Dec 14, 2026, 3:10 PM ET (charges through Dec 14, 3:12 PM ET).",
+            "of_which": "Includes eXp, partner-billed and BPO $1 markers. Names are not shown on this page."
+          },
+          "live_1_dollar_after_excluding_exp": {
+            "unique_customers": null,
+            "mrr": null,
+            "source": "Not rerun for Dec 14; see the $1 seats card for the live total."
+          }
+        },
+        "chris_partner_billed": {
+          "one_dollar_rebill_customers_sourced": 2,
+          "names": [],
+          "source": "Who-owes classification: 2 partner-billed $1 rebill accounts (names not shown on this page).",
+          "chris_dicristo": "The partner-billed own CRM line is excluded from the paying CRM count."
+        },
+        "exp_team_agents": {
+          "named_agents": 8,
+          "business_accounts": 2,
+          "names_agents": [],
+          "names_business": [],
+          "source": "Who-owes eXp-team classification (Smarty Nov 10): 8 agents and 2 business accounts. Names are not shown on this page. Not rerun for Dec 14."
+        },
+        "tom_kelly": {
+          "note": "Tom Kelly / Direct One stays separate and is out of the paying CRM count. Partner, does not pay.",
+          "source": "Who-owes classification and Smarty rulings."
+        }
+      },
+      "total_mrr_before_bundle_reallocation": 9792.33
+    },
+    {
+      "id": "l2l",
+      "label": "Listing to Leads",
+      "mapping_needed": false,
+      "total_customers": 33,
+      "total_mrr": 791.83,
+      "mrr_at_risk": 40.0,
+      "customers_at_risk": 1,
+      "as_of": "Monday, December 14, 2026, 3:20 PM America/New_York",
+      "data_source": "Proposed Dec 14. Customers: 32 accounts on the Nov 11 Listing to Leads vendor list (internal account excluded) plus 1 Stripe payer not on the list. MRR: standalone Listing to Leads plus the L2L share of bundles and CRM plans, Stripe read-only, live Stripe API pulled Dec 14, 2026, 3:10 PM ET (charges through Dec 14, 3:12 PM ET). 10 vendor accounts have no live L2L billing in Stripe. The vendor list is the Nov 11 snapshot (stale).",
+      "excluded_note": "1 internal account on the vendor list is not a customer.",
+      "vendor_comparison": {
+        "label": "Stripe collected vs Listing to Leads vendor paid (TD)",
+        "collected_definition": "Stripe collections on standalone Listing to Leads only (historical method; bundle shares are not in these collected figures).",
+        "paid_definition": "TD LISTINGSTOLEADS debits, $750.00 each month January\u2013October 2026. TD is truth for payouts. November is not in the file through Nov 9 (typically posts around the 20th).",
+        "jan_oct": {
+          "collected": 3869.0,
+          "paid": 7500.0,
+          "months": [
+            {
+              "month": "2026-01",
+              "collected": 400.0,
+              "paid": 750.0
+            },
+            {
+              "month": "2026-02",
+              "collected": 380.0,
+              "paid": 750.0
+            },
+            {
+              "month": "2026-03",
+              "collected": 430.0,
+              "paid": 750.0
+            },
+            {
+              "month": "2026-04",
+              "collected": 400.0,
+              "paid": 750.0
+            },
+            {
+              "month": "2026-05",
+              "collected": 400.0,
+              "paid": 750.0
+            },
+            {
+              "month": "2026-06",
+              "collected": 280.0,
+              "paid": 750.0
+            },
+            {
+              "month": "2026-07",
+              "collected": 330.0,
+              "paid": 750.0
+            },
+            {
+              "month": "2026-08",
+              "collected": 370.0,
+              "paid": 750.0
+            },
+            {
+              "month": "2026-09",
+              "collected": 400.0,
+              "paid": 750.0
+            },
+            {
+              "month": "2026-10",
+              "collected": 479.0,
+              "paid": 750.0
+            }
+          ]
+        },
+        "aug_oct": {
+          "collected": 1249.0,
+          "paid": 2250.0,
+          "months": [
+            {
+              "month": "2026-08",
+              "collected": 370.0,
+              "paid": 750.0
+            },
+            {
+              "month": "2026-09",
+              "collected": 400.0,
+              "paid": 750.0
+            },
+            {
+              "month": "2026-10",
+              "collected": 479.0,
+              "paid": 750.0
+            }
+          ]
+        },
+        "november": {
+          "collected": null,
+          "paid": 750.0,
+          "paid_date": "2026-11-20",
+          "note": "Vendor $750.00 posted TD Nov 20. November standalone L2L collected was not rerun for the closeout."
+        },
+        "sources": "Collected: receipt-line-attribution.csv, standalone Listing to Leads only. Paid: TD-To-Date-Nov9-2026.csv."
+      },
+      "not_billed": 10,
+      "mrr_vendor": 761.83,
+      "mrr_off_list": 30.0
+    },
+    {
+      "id": "sa",
+      "label": "Seller Assist",
+      "mapping_needed": false,
+      "total_customers": 61,
+      "total_mrr": 4398.43,
+      "mrr_at_risk": 316.0,
+      "customers_at_risk": 4,
+      "as_of": "Monday, December 14, 2026, 3:20 PM America/New_York",
+      "data_source": "Proposed Dec 14. Customers: 57 accounts on the Nov 11 Seller Assist vendor list (2 internal accounts excluded) plus 4 Stripe payers not on the list. MRR: Cash Offer / iList, iBuyer Offers (3 people, $280.50), Leads + Falcon, and the Seller Assist share of L2L+Falcon bundles and CRM plans, Stripe read-only, live Stripe API pulled Dec 14, 2026, 3:10 PM ET (charges through Dec 14, 3:12 PM ET). 7 vendor accounts have no live Seller Assist billing. The vendor list is the Nov 11 snapshot (stale).",
+      "excluded_note": "2 internal accounts on the vendor list are not customers.",
+      "vendor_comparison": {
+        "label": "Stripe collected vs iList / Pro Edge Offers paid (TD)",
+        "collected_definition": "Stripe collections on Cash Offer / iList and on L2L+Falcon bundles (historical method). Seller Assist shares inside CRM plans are not in these collected figures.",
+        "paid_definition": "TD Visa debits classified ILIST / PRO EDGE OFFERS, account x8215. TD is truth for payouts. November is not in the file through Nov 9.",
+        "jan_oct": {
+          "collected": 22240.0,
+          "paid": 28131.8,
+          "months": [
+            {
+              "month": "2026-01",
+              "collected": 1047.0,
+              "paid": 2795.0
+            },
+            {
+              "month": "2026-02",
+              "collected": 1107.0,
+              "paid": 2794.8
+            },
+            {
+              "month": "2026-03",
+              "collected": 2464.0,
+              "paid": 2748.0
+            },
+            {
+              "month": "2026-04",
+              "collected": 2185.0,
+              "paid": 2758.6
+            },
+            {
+              "month": "2026-05",
+              "collected": 2264.0,
+              "paid": 2968.8
+            },
+            {
+              "month": "2026-06",
+              "collected": 2137.0,
+              "paid": 2917.0
+            },
+            {
+              "month": "2026-07",
+              "collected": 2323.0,
+              "paid": 2845.0
+            },
+            {
+              "month": "2026-08",
+              "collected": 2582.0,
+              "paid": 2745.0
+            },
+            {
+              "month": "2026-09",
+              "collected": 2818.0,
+              "paid": 2849.6
+            },
+            {
+              "month": "2026-10",
+              "collected": 3313.0,
+              "paid": 2710.0
+            }
+          ]
+        },
+        "aug_oct": {
+          "collected": 8713.0,
+          "paid": 8304.6,
+          "months": [
+            {
+              "month": "2026-08",
+              "collected": 2582.0,
+              "paid": 2745.0
+            },
+            {
+              "month": "2026-09",
+              "collected": 2818.0,
+              "paid": 2849.6
+            },
+            {
+              "month": "2026-10",
+              "collected": 3313.0,
+              "paid": 2710.0
+            }
+          ]
+        },
+        "november": {
+          "collected": null,
+          "paid": 2919.2,
+          "paid_detail": "ILIST $2,892.00 (Nov 17) + PRO EDGE OFFERS $27.20 (Nov 17)",
+          "note": "November collected for Seller Assist was not rerun for the closeout."
+        },
+        "sources": "Collected: crm-business-audit/collections/outputs/receipt-line-attribution.csv. Paid: TD-To-Date-Nov9-2026.csv / who-owes vendor tab.",
+        "mbp_l2l_bundle_not_in_totals": {
+          "jan_oct": 420.0,
+          "aug_oct": 110.0,
+          "november_partial_through_nov8": 0.0,
+          "note": "ProEdge MBP+L2L Bundle (Mailbox Power + Listing to Leads, no Falcon) collections are not added into the Seller Assist or Listing to Leads collected totals. Component dollars are not inferable from the invoice, so this is shown separately rather than guessed."
+        }
+      },
+      "not_billed": 7,
+      "mrr_vendor": 3949.93,
+      "mrr_off_list": 448.5
+    },
+    {
+      "id": "ai_employee",
+      "label": "AI Employee",
+      "mapping_needed": false,
+      "total_customers": 2,
+      "total_mrr": 158.0,
+      "mrr_at_risk": 0.0,
+      "customers_at_risk": 0,
+      "as_of": "Monday, December 14, 2026, 3:20 PM America/New_York",
+      "data_source": "Proposed Dec 14. Live AI Employee subscriptions only, Stripe read-only, live Stripe API pulled Dec 14, 2026, 3:10 PM ET (charges through Dec 14, 3:12 PM ET). Wallet-funded AI Employee usage is in GHL Rebilling, not here.",
+      "official_plans": [
+        {
+          "name": "$20 / month (new)",
+          "current_customers": 0,
+          "current_mrr": 0.0,
+          "note": "No Stripe subscription at $20."
+        },
+        {
+          "name": "$59 / month (bills $60 in Stripe)",
+          "current_customers": 1,
+          "current_mrr": 60.0,
+          "note": "Bills $60 in Stripe (GHL $59 plus $1)."
+        },
+        {
+          "name": "$99 / month",
+          "current_customers": 1,
+          "current_mrr": 98.0,
+          "note": "Bills $98 in Stripe. Amount not rounded."
+        }
+      ],
+      "official_99_mapped": [
+        {
+          "name": null,
+          "price_id": "price_1UMCFwExZ4v4AJs5eCAHGIR7",
+          "billed_amount": 60.0,
+          "mapped_to": "official $59 plan (GHL $59 + $1 added; bills $60)",
+          "current_customers": 1,
+          "status": "active"
+        },
+        {
+          "name": null,
+          "price_id": "price_1TLsjKExZ4v4AJs5wdigSJIT",
+          "billed_amount": 98.0,
+          "mapped_to": "official $99 plan",
+          "current_customers": 1,
+          "status": "active"
+        }
+      ],
+      "no_59_plan_found": true,
+      "unmapped_prices": [
+        {
+          "price_id": "price_1ResmHExZ4v4AJs57NQO43Sw",
+          "product_id": "prod_RCUuyjhB7NIHhf",
+          "unit_amount": 100.0,
+          "interval": "month",
+          "current_customers": 0,
+          "names": "",
+          "note": "No current subscription. Left unmapped; amount was not rounded or assigned to a named plan."
+        }
+      ],
+      "plans_verified": []
+    },
+    {
+      "id": "lead",
+      "label": "Seller Lead Engine",
+      "mapping_needed": false,
+      "total_customers": 15,
+      "total_mrr": 1849.0,
+      "mrr_at_risk": 64.5,
+      "customers_at_risk": 1,
+      "as_of": "Monday, December 14, 2026, 3:20 PM America/New_York",
+      "data_source": "Proposed Dec 14. Listing Engine subscriptions, person-level, net of ongoing coupons (eXp partners at half price), Stripe read-only, live Stripe API pulled Dec 14, 2026, 3:10 PM ET (charges through Dec 14, 3:12 PM ET). Paused seat excluded.",
+      "excluded_note": null,
+      "mrr_smarty_rate": 1849.0,
+      "mrr_stripe_billed": 1849.0,
+      "paying_customers": 15,
+      "paying_seats": 16,
+      "free_seats": {
+        "count": 3,
+        "people": [],
+        "note": "Free seats are not in paying MRR. Names are not shown on this page."
+      },
+      "paused_seats": {
+        "count": 1,
+        "people": [],
+        "note": "Paused seats are $0 MRR, not at risk, not on the failed-plans list, and not in paying customers or paying MRR."
+      },
+      "seat_total": 20,
+      "people_total": 19,
+      "seat_total_including_free": 20,
+      "customer_total_including_free": 19,
+      "count_gap": "16 paying seats (15 people) + 3 free + 1 paused = 20 seats, against Smarty\u2019s count of 21 users. Not reconciled to the vendor list for Dec 14.",
+      "mrr_basis_note": "MRR uses the current Stripe price net of ongoing coupons. Half-price eXp seats now carry their coupon in Stripe, so the Smarty-rate and Stripe-billed figures are the same ($1,849.00). At list price the same seats would be $2,042.50.",
+      "partner_payout": {
+        "label": "India partner payout (PAYPAL IPROSERVICE)",
+        "payee": "PAYPAL IPROSERVICE (PayPal id x0305, international, location code S GP)",
+        "note": "Confirmed in the Seller Lead Engine COGS work as India partner payouts against Listing Engine. TD is truth. Principals only are in the payout totals below. Same-day INTL transaction fees (3%) totaled $67.73 across the five payments; whether those fees belong in COGS or as a bank/FX fee is still unanswered, so they are listed separately and not added into the payout total. No IPROSERVICE debit in TD from January through June, or in November through Nov 9.",
+        "jan_through_nov9_principal": 2257.5,
+        "intl_fees_separate": 67.73,
+        "monthly": [
+          {
+            "month": "2026-01",
+            "principal": 0.0,
+            "intl_fee_separate": 0.0,
+            "count": 0
+          },
+          {
+            "month": "2026-02",
+            "principal": 0.0,
+            "intl_fee_separate": 0.0,
+            "count": 0
+          },
+          {
+            "month": "2026-03",
+            "principal": 0.0,
+            "intl_fee_separate": 0.0,
+            "count": 0
+          },
+          {
+            "month": "2026-04",
+            "principal": 0.0,
+            "intl_fee_separate": 0.0,
+            "count": 0
+          },
+          {
+            "month": "2026-05",
+            "principal": 0.0,
+            "intl_fee_separate": 0.0,
+            "count": 0
+          },
+          {
+            "month": "2026-06",
+            "principal": 0.0,
+            "intl_fee_separate": 0.0,
+            "count": 0
+          },
+          {
+            "month": "2026-07",
+            "principal": 774.0,
+            "intl_fee_separate": 23.22,
+            "count": 2
+          },
+          {
+            "month": "2026-08",
+            "principal": 387.0,
+            "intl_fee_separate": 11.61,
+            "count": 1
+          },
+          {
+            "month": "2026-09",
+            "principal": 451.5,
+            "intl_fee_separate": 13.55,
+            "count": 1
+          },
+          {
+            "month": "2026-10",
+            "principal": 645.0,
+            "intl_fee_separate": 19.35,
+            "count": 1
+          },
+          {
+            "month": "2026-11 (through Nov 9)",
+            "principal": 0.0,
+            "intl_fee_separate": 0.0,
+            "count": 0
+          }
+        ],
+        "aug_oct_principal": 1483.5,
+        "november_through_nov9": 0.0,
+        "stripe_collected_same_windows": {
+          "jan_oct": 7869.0,
+          "aug_oct": 3999.0,
+          "november_partial_through_nov8": 451.5,
+          "note": "Listing Engine Stripe collections from the same receipt-attribution extract (through Nov 8, 2:31 PM ET)."
+        },
+        "source": "/workspace/trueups/full-2026/TD-To-Date-Nov9-2026.csv and the Seller Lead Engine COGS workbook.",
+        "november_full_month": 1290.0,
+        "november_note": "PAYPAL IPROSERVICE $1,290.00 on Nov 18 (TD), plus $38.70 INTL fee the same day booked as bank fees."
+      }
+    },
+    {
+      "id": "service_plans",
+      "label": "Service Plans",
+      "mapping_needed": false,
+      "total_customers": 3,
+      "total_mrr": 494.0,
+      "mrr_at_risk": 0.0,
+      "customers_at_risk": 0,
+      "as_of": "Monday, December 14, 2026, 3:20 PM America/New_York",
+      "data_source": "Proposed Dec 14. Seller Offer Engine Starter subscriptions plus one ProEdge SaaS - No New Sub service subscription, Stripe read-only, live Stripe API pulled Dec 14, 2026, 3:10 PM ET (charges through Dec 14, 3:12 PM ET).",
+      "excluded_note": null,
+      "plans_verified": [
+        {
+          "name": "Seller Offer Engine Starter",
+          "product_id": "prod_VNcOCYhRBYDzHk",
+          "price_id": "price_1UMrCqExZ4v4AJs5Sm6WV9FH",
+          "verified_amount": 197.0,
+          "interval": "month",
+          "current_customers": 2,
+          "current_mrr": 394.0,
+          "note": "Verified on paid invoice lines."
+        },
+        {
+          "name": "Seller Offer Engine Pro",
+          "product_id": "prod_VNcQa9mNJ9FqAR",
+          "price_id": "price_1UMrC3ExZ4v4AJs55kveXfCp",
+          "verified_amount": 349.0,
+          "interval": "month",
+          "current_customers": 0,
+          "current_mrr": 0.0,
+          "note": "No current subscriptions."
+        }
+      ],
+      "one_time": {
+        "note": "One-time sales, not MRR (CRM Performance Audit, AI Launch and combined audit + launch invoices). Extract of collections through Nov 8, 2026, 2:31 PM ET. Not rerun for Dec 14. Names are not shown on this page.",
+        "rows": [
+          {
+            "when": "2026-09-29T11:01:05-04:00",
+            "description": "CRM Performance Audit\u2122",
+            "amount": 99.0,
+            "name": null
+          },
+          {
+            "when": "2026-09-30T13:56:38-04:00",
+            "description": "CRM Performance Audit\u2122",
+            "amount": 99.0,
+            "name": null
+          },
+          {
+            "when": "2026-10-01T11:11:49-04:00",
+            "description": "CRM Performance Audit\u2122",
+            "amount": 99.0,
+            "name": null
+          },
+          {
+            "when": "2026-10-04T11:22:44-04:00",
+            "description": "ProEdge AI Accelerator\u2122 Light Setup",
+            "amount": 449.0,
+            "name": null
+          },
+          {
+            "when": "2026-10-13T08:07:42-04:00",
+            "description": "CRM Audit + AI Launch",
+            "amount": 449.0,
+            "name": null
+          },
+          {
+            "when": "2026-10-15T07:37:08-04:00",
+            "description": "CRM Performance Audit\u2122 AI Launch\u2122",
+            "amount": 496.0,
+            "name": null
+          },
+          {
+            "when": "2026-10-19T08:18:40-04:00",
+            "description": "CRM Performance Audit\u2122",
+            "amount": 99.0,
+            "name": null
+          },
+          {
+            "when": "2026-10-21T16:01:19-04:00",
+            "description": "AI Launch\u2122",
+            "amount": 397.0,
+            "name": null
+          },
+          {
+            "when": "2026-10-22T09:50:00-04:00",
+            "description": "CRM Performance Audit\u2122",
+            "amount": 99.0,
+            "name": null
+          },
+          {
+            "when": "2026-10-26T08:31:04-04:00",
+            "description": "CRM Performance Audit\u2122 & AI Launch\u2122",
+            "amount": 496.0,
+            "name": null
+          },
+          {
+            "when": "2026-10-27T08:22:24-04:00",
+            "description": "CRM Performance Audit\u2122",
+            "amount": 99.0,
+            "name": null
+          },
+          {
+            "when": "2026-10-27T11:07:02-04:00",
+            "description": "ProEdge AI Accelerator\u2122 Light Audit and AI launch",
+            "amount": 449.0,
+            "name": null
+          },
+          {
+            "when": "2026-10-29T07:37:56-04:00",
+            "description": "CRM Performance Audit\u2122",
+            "amount": 99.0,
+            "name": null
+          },
+          {
+            "when": "2026-10-30T08:24:05-04:00",
+            "description": "CRM Performance Audit\u2122",
+            "amount": 99.0,
+            "name": null
+          },
+          {
+            "when": "2026-10-30T12:07:17-04:00",
+            "description": "CRM Performance Audit\u2122",
+            "amount": 99.0,
+            "name": null
+          },
+          {
+            "when": "2026-11-03T14:13:50-05:00",
+            "description": "CRM Performance Audit\u2122",
+            "amount": 99.0,
+            "name": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "ghl_rebilling",
+      "label": "GHL Rebilling",
+      "mapping_needed": false,
+      "partial": false,
+      "total_customers": null,
+      "total_mrr": null,
+      "mrr_at_risk": null,
+      "as_of": "Monday, December 14, 2026, 3:20 PM America/New_York",
+      "data_source": "Proposed Dec 1 (Nov closeout). Stripe is truth for collected wallet recharges; TD is truth for paid wallet top-ups. AI Employee $1,926.85 and GHL agency $536.76 are excluded from the wallet paid figure.",
+      "current_month": {
+        "month": "2026-11",
+        "partial_label": "Full month Nov 1 to Nov 30 (ET)",
+        "collected": 8608.93,
+        "collected_gross": 8967.48,
+        "collected_fees": 358.55,
+        "collected_definition": "Stripe wallet auto/manual recharge charges, net of Stripe fees, Nov 1 to Nov 30 ET (328 charges).",
+        "collected_through": "Nov 30, 2026, 11:59 PM ET",
+        "paid": 6720.35,
+        "paid_definition": "TD HIGHLEVEL LLC wallet top-ups only (24 x $250 plus Nov 2 $720.35). Excludes AI Employee $1,926.85, agency subscription $536.76 and card add-on/usage $572.30.",
+        "paid_through": "Nov 30, 2026 (td-export-2026-12-01.csv)",
+        "difference": 1888.58,
+        "difference_note": "Collected is net of Stripe fees; paid is what left TD. Including card/usage $572.30 the gap is $1,316.28."
+      }
+    }
+  ],
+  "dollar1_seats": {
+    "label": "$1 SAAS seats (excluded from product MRR)",
+    "total_customers": 46,
+    "total_mrr": 51.0,
+    "mrr_at_risk": 4.0,
+    "customers_at_risk": 4,
+    "as_of": "Monday, December 14, 2026, 3:20 PM America/New_York",
+    "data_source": "Proposed Dec 14. Live ProEdge SAAS Plan $1 subscriptions, person-level, Stripe read-only, live Stripe API pulled Dec 14, 2026, 3:10 PM ET (charges through Dec 14, 3:12 PM ET). 4 seats are past due at $1 each."
+  },
+  "failed_plans": {
+    "window": "Sep 14 to Dec 14, 2026 (ET). Live past-due subscriptions as of the Stripe pull Dec 14, 2026, 3:10 PM ET.",
+    "source": "Stripe read-only. Status from live subscriptions plus actual charges (including manual charges with no invoice). Fresh Start applied. Invoices are reference only and were not voided.",
+    "owed_total": 758.5,
+    "owed_total_note": "Latest open invoice on each of the 7 live past-due subscriptions (6 people). $1 seats are not listed (see the $1 card). Dec 10 was 4 rows / $520.50.",
+    "row_count": 7,
+    "customer_count": 6,
+    "rows": [
+      {
+        "name": "Chris DiCristo",
+        "email": null,
+        "product": "CRM (partner-billed line)",
+        "plan": "CRM (partner-billed line)",
+        "amount_owed": 119.0,
+        "mrr_at_risk": 119.0,
+        "mrr_note": "Live past-due subscription. Owed is the latest open invoice (Fresh Start; older open invoices are reference only and are never voided).",
+        "last_failure_et": "2026-12-13 2:03 PM ET",
+        "invoice_or_payment_id": "in_1UmH7RExZ4v4AJs5rOakiyq6",
+        "billing_period": "2027-01-13 1:02 PM ET",
+        "attempts": 1,
+        "next_retry": "2026-12-16 5:03 AM ET",
+        "older_open_invoices_reference_only": []
+      },
+      {
+        "name": "Jarvis Gandy",
+        "email": null,
+        "product": "Seller Assist",
+        "plan": "Seller Assist",
+        "amount_owed": 79.0,
+        "mrr_at_risk": 79.0,
+        "mrr_note": "Live past-due subscription. Owed is the latest open invoice (Fresh Start; older open invoices are reference only and are never voided).",
+        "last_failure_et": "2026-10-17 1:09 PM ET",
+        "invoice_or_payment_id": "in_1UcI9eExZ4v4AJs5BaqAJcJQ",
+        "billing_period": "2026-12-16 12:08 AM ET",
+        "attempts": 9,
+        "next_retry": null,
+        "older_open_invoices_reference_only": []
+      },
+      {
+        "name": "Lisa Flannigan",
+        "email": null,
+        "product": "Seller Lead Engine",
+        "plan": "Seller Lead Engine",
+        "amount_owed": 64.5,
+        "mrr_at_risk": 64.5,
+        "mrr_note": "Live past-due subscription. Owed is the latest open invoice (Fresh Start; older open invoices are reference only and are never voided).",
+        "last_failure_et": "2026-12-14 3:54 AM ET",
+        "invoice_or_payment_id": "in_1Ujr88ExZ4v4AJs53JANnzdw",
+        "billing_period": "2027-01-06 8:54 PM ET",
+        "attempts": 4,
+        "next_retry": "2026-12-16 4:54 AM ET",
+        "older_open_invoices_reference_only": []
+      },
+      {
+        "name": "Mike Giancanelli",
+        "email": null,
+        "product": "L2L+Falcon bundle (Seller Assist + Listing to Leads)",
+        "plan": "L2L+Falcon bundle (Seller Assist + Listing to Leads)",
+        "amount_owed": 119.0,
+        "mrr_at_risk": 119.0,
+        "mrr_note": "Live past-due subscription. Owed is the latest open invoice (Fresh Start; older open invoices are reference only and are never voided).",
+        "last_failure_et": "2026-12-14 3:12 PM ET",
+        "invoice_or_payment_id": "in_1UlryAExZ4v4AJs59XUKM8BG",
+        "billing_period": "2027-01-12 10:11 AM ET",
+        "attempts": 2,
+        "next_retry": "2026-12-16 7:12 PM ET",
+        "older_open_invoices_reference_only": []
+      },
+      {
+        "name": "Mike Giancanelli",
+        "email": null,
+        "product": "CRM",
+        "plan": "CRM",
+        "amount_owed": 99.0,
+        "mrr_at_risk": 99.0,
+        "mrr_note": "Live past-due subscription. Owed is the latest open invoice (Fresh Start; older open invoices are reference only and are never voided).",
+        "last_failure_et": "2026-12-14 3:09 PM ET",
+        "invoice_or_payment_id": "in_1UlrunExZ4v4AJs5ePiqpNSx",
+        "billing_period": "2027-01-12 10:08 AM ET",
+        "attempts": 2,
+        "next_retry": "2026-12-16 7:09 PM ET",
+        "older_open_invoices_reference_only": []
+      },
+      {
+        "name": "Stacio Castillo",
+        "email": null,
+        "product": "Seller Assist",
+        "plan": "Seller Assist",
+        "amount_owed": 79.0,
+        "mrr_at_risk": 79.0,
+        "mrr_note": "Live past-due subscription. Owed is the latest open invoice (Fresh Start; older open invoices are reference only and are never voided).",
+        "last_failure_et": "2026-12-10 10:18 PM ET",
+        "invoice_or_payment_id": "in_1UhVOhExZ4v4AJs5opJVhmfv",
+        "billing_period": "2026-12-30 9:16 AM ET",
+        "attempts": 9,
+        "next_retry": null,
+        "older_open_invoices_reference_only": [
+          {
+            "id": "in_1UWGbwExZ4v4AJs5XY7kdZwh",
+            "remaining": 79.0,
+            "created": "2026-10-30 10:16 AM ET"
+          }
+        ]
+      },
+      {
+        "name": "Thom Tillier",
+        "email": null,
+        "product": "CRM (plan includes Seller Assist)",
+        "plan": "CRM (plan includes Seller Assist)",
+        "amount_owed": 199.0,
+        "mrr_at_risk": 199.0,
+        "mrr_note": "Live past-due subscription. Owed is the latest open invoice (Fresh Start; older open invoices are reference only and are never voided).",
+        "last_failure_et": "2026-12-13 4:38 PM ET",
+        "invoice_or_payment_id": "in_1UlaZgExZ4v4AJs5lseT6TfT",
+        "billing_period": "2027-01-11 3:37 PM ET",
+        "attempts": 2,
+        "next_retry": "2026-12-16 4:38 AM ET",
+        "older_open_invoices_reference_only": []
+      }
+    ]
+  },
+  "unsourced_figures": [
+    "TD statement has no running balance, so the $2,205.55 Nov 30 ending balance is derived.",
+    "Seller Assist and Listing to Leads vendor lists are the Nov 11 snapshot (stale); no refreshed vendor export is available.",
+    "The Leads + Falcon plan is counted wholly in Seller Assist (same as Dec 1); its split between products is not confirmed.",
+    "Official BPO headcount (71) and the eXp-team classification were not rerun.",
+    "AI Employee wallet-funded revenue is not isolable in Stripe; AI Employee shows subscriptions only.",
+    "November closeout cash figures were not rerun; they are the Dec 1 figures."
+  ],
+  "other_found_not_in_a_section": [
+    {
+      "what": "L2L+Falcon bundles",
+      "detail": "11 people, $1,259.00 MRR. Dollars are split into Seller Assist and Listing to Leads (the Mailbox Power part of the one MBP bundle, $44.07, stays outside the product cards)."
+    },
+    {
+      "what": "Send Grid add-on",
+      "detail": "1 subscription, $10.50/mo. In Active MRR, not in a product card."
+    },
+    {
+      "what": "Own partner-billed CRM line",
+      "detail": "1 subscription. In Active MRR, excluded from the CRM card."
+    },
+    {
+      "what": "November closeout",
+      "detail": "See november_cash in this file and /workspace/cash-nov12/nov_closeout_2026-12-01.json."
+    }
+  ],
+  "vendor_allocation": {
+    "source_csvs": {
+      "l2l": "/workspace/vendor-lists/vendor_list_a.csv",
+      "sa": "/workspace/vendor-lists/vendor_list_b.csv"
+    },
+    "source_workbook": "/workspace/SP-Smart-Business-Solutions-LLC-L2L-and-Seller-Assist-Reconciliation-Nov2026.xlsx",
+    "l2l_customers": 33,
+    "sa_customers": 61,
+    "l2l_not_billed": 10,
+    "sa_not_billed": 7,
+    "l2l_mrr_vendor": 761.83,
+    "l2l_mrr_off_list": 30.0,
+    "l2l_mrr_off_list_people": [
+      {
+        "name": null,
+        "amount": 30.0
+      }
+    ],
+    "l2l_mrr": 791.83,
+    "sa_mrr_vendor": 3949.93,
+    "sa_mrr_off_list": 448.5,
+    "sa_mrr_off_list_people": [
+      {
+        "name": null,
+        "amount": 82.5
+      },
+      {
+        "name": null,
+        "amount": 208.0
+      },
+      {
+        "name": null,
+        "amount": 79.0
+      },
+      {
+        "name": null,
+        "amount": 79.0
+      }
+    ],
+    "sa_mrr_vendor_plus_off_list": 4398.43,
+    "sa_mrr": 4398.43,
+    "crm_l2l_share_moved": 90.0,
+    "crm_sa_share_moved": 948.0,
+    "crm_bundle_share_moved": 1038.0,
+    "stale": true,
+    "stale_note": "Rerun Dec 14 on live Stripe data against the Nov 11 vendor lists (stale; no newer vendor export). Component rules: Premier = Seller Assist $79 + L2L $30, Advanced = Seller Assist $79, L2L+Falcon $119 = Seller Assist $79 + L2L $40 (pro-rated when billed lower, or as confirmed by Smarty), MBP+L2L+Falcon = Mailbox Power $70 + Seller Assist $79 + L2L $40 pro-rated."
+  },
+  "unique_customers": {
+    "count": 86,
+    "label": "unique paying customers excluding $1 seats and own accounts",
+    "count_with_dollar1_only_people": 120,
+    "dollar1_customers": 46,
+    "count_note": "86 people have recurring MRR other than a $1 seat. 46 people have a live $1 seat (some overlap). 120 is everyone with a live, unpaused subscription."
+  },
+  "november_cash": {
+    "as_of": "Tuesday, December 1, 2026, 5:20 AM America/New_York",
+    "closed": true,
+    "status": "November closed on the final TD statement. Best, expected and worst all equal the actual.",
+    "td_balance_derived_nov30": 2205.55,
+    "td_balance_method": "DERIVED: confirmed available $1,063 on Nov 22 plus all Nov 23 to 30 statement rows. Not a bank balance.",
+    "stripe_in_transit": 875.08,
+    "stripe_in_transit_november_share": 602.33,
+    "stripe_in_transit_december_share": 272.75,
+    "nov_deposits": 27020.86,
+    "nov_operating_expenses": 19330.09,
+    "nov_expenses_by_group": {
+      "GHL / HighLevel": 9756.26,
+      "Product vendors and COGS": 4959.2,
+      "VA payroll (Remitly)": 1740.0,
+      "Affiliate payouts": 1994.85,
+      "Software and tools": 827.27,
+      "Bank fees": 52.51
+    },
+    "nov_expenses_by_category": {
+      "ghl_wallet_topup": 6720.35,
+      "ilist_falcon": 2892.0,
+      "ghl_ai_employee_bill": 1926.85,
+      "affiliate_venmo": 1790.08,
+      "va_payroll_remitly": 1740.0,
+      "india_leads": 1290.0,
+      "l2l_vendor": 750.0,
+      "ghl_card_addon_usage": 572.3,
+      "ghl_agency_sub": 536.76,
+      "affiliate_paypal": 204.77,
+      "overallagent": 199.0,
+      "grok": 166.2,
+      "anthropic": 108.0,
+      "twilio_sendgrid": 89.95,
+      "million_verifier": 89.0,
+      "lofty": 49.0,
+      "intl_txn_fee": 42.51,
+      "ai_advantage": 39.96,
+      "hetzner": 38.09,
+      "pro_edge_offers": 27.2,
+      "wave": 19.0,
+      "google_one": 12.95,
+      "canva": 12.95,
+      "td_service_charge": 10.0,
+      "godaddy": 3.17
+    },
+    "nov_draws": 8650.0,
+    "nov_draws_smarty": 6350.0,
+    "nov_draws_tom": 2300.0,
+    "nov_operating_profit": 7690.77,
+    "headline_mrr_ex_1": 18859.66,
+    "split_rounding": "remainder has an odd cent: Tom half rounded down, Smarty share = total minus Tom, so Smarty gets the extra $0.01",
+    "draws_over_share": {
+      "smarty_drew": 6350.0,
+      "smarty_share": 5845.39,
+      "smarty_over": 504.61,
+      "tom_drew": 2300.0,
+      "tom_share": 1845.38,
+      "tom_over": 454.62,
+      "total_over": 959.23
+    },
+    "vs_nov28_expected": {
+      "cash_profit": {
+        "projected": 8573.37,
+        "actual": 7690.77,
+        "delta": -882.6
+      },
+      "pre_draw_nov30_balance": {
+        "projected": 4888.15,
+        "actual": 4005.55,
+        "delta": -882.6
+      },
+      "collected_basis_profit": {
+        "projected": 9574.02,
+        "actual": 8293.1,
+        "delta": -1280.92
+      },
+      "bridge": {
+        "nov28_30_deposits": {
+          "actual": 2877.36,
+          "modeled": 2678.04,
+          "delta": 199.32
+        },
+        "nov28_30_opex": {
+          "actual": 1416.44,
+          "modeled": 334.52,
+          "delta": -1081.92,
+          "detail": {
+            "remitly_va_not_modeled": -630.0,
+            "ghl_wallet_500_vs_250": -250.0,
+            "ghl_card_usage_275_30_vs_74_52": -200.78,
+            "intl_fee_not_modeled": -1.14,
+            "td_service_charge": 0.0
+          }
+        },
+        "check": "199.32 - 1,081.92 = -882.60"
+      },
+      "tom_draw": "Tom drew $800 on Nov 30, not the $1,000 assumed. Smarty also drew $1,000 on Nov 30, which the Nov 28 run did not assume."
+    },
+    "cases": {
+      "best": {
+        "cash_profit": 7690.77,
+        "cash_split": {
+          "smarty": 5845.39,
+          "tom": 1845.38
+        },
+        "nov30_before_further_draws": 4005.55,
+        "nov30_after_tom_1000": null,
+        "nov30_after_nov30_draws": 2205.55,
+        "collected_basis_profit": 8293.1,
+        "collected_basis_split": {
+          "smarty": 6146.55,
+          "tom": 2146.55
+        }
+      },
+      "expected": {
+        "cash_profit": 7690.77,
+        "cash_split": {
+          "smarty": 5845.39,
+          "tom": 1845.38
+        },
+        "nov30_before_further_draws": 4005.55,
+        "nov30_after_tom_1000": null,
+        "nov30_after_nov30_draws": 2205.55,
+        "collected_basis_profit": 8293.1,
+        "collected_basis_split": {
+          "smarty": 6146.55,
+          "tom": 2146.55
+        }
+      },
+      "worst": {
+        "cash_profit": 7690.77,
+        "cash_split": {
+          "smarty": 5845.39,
+          "tom": 1845.38
+        },
+        "nov30_before_further_draws": 4005.55,
+        "nov30_after_tom_1000": null,
+        "nov30_after_nov30_draws": 2205.55,
+        "collected_basis_profit": 8293.1,
+        "collected_basis_split": {
+          "smarty": 6146.55,
+          "tom": 2146.55
+        }
+      }
+    },
+    "nov1_27_deposits": 24143.5,
+    "nov1_27_operating_expenses": 17875.56,
+    "nov1_27_draws": 6850.0,
+    "nov1_27_operating_profit": 6267.94,
+    "td_balance_derived_nov27": 2582.72,
+    "nov1_27_note": "Restated from the final statement. Hetzner $38.09 posted Nov 30, not Nov 27, so Nov 1 to 27 expenses are $38.09 lower than the Nov 28 file."
+  },
+  "active_mrr": {
+    "headline_ex_1_dollar": 16619.16,
+    "paying_people_ex_1": 86,
+    "mrr_at_risk_ex_1": 758.5,
+    "crm_one_total": 8754.33,
+    "crm_customers": 67,
+    "note": "CRM is one total. The per-rate split is not shown."
+  }
+}

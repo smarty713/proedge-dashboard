@@ -191,7 +191,7 @@
       "vendor_comparison": {
         "label": "Stripe collected vs iList / Pro Edge Offers paid (TD)",
         "collected_definition": "Stripe collections on Cash Offer / iList and on L2L+Falcon bundles (historical method). Seller Assist shares inside CRM plans are not in these collected figures.",
-        "paid_definition": "TD Visa debits classified ILIST / PRO EDGE OFFERS, account 4434378215. TD is truth for payouts. November is not in the file through Nov 9.",
+        "paid_definition": "TD Visa debits classified ILIST / PRO EDGE OFFERS, account x8215. TD is truth for payouts. November is not in the file through Nov 9.",
         "jan_oct": {
           "collected": 22240.0,
           "paid": 28131.8,
