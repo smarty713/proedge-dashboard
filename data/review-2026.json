@@ -1,0 +1,932 @@
+{
+  "title": "SP Smart Business Solutions LLC - 2026 Review",
+  "generated_at": "2026-12-14 13:12 ET",
+  "period": "Jan 1 to Dec 14, 2026 (December is month to date plus forecast)",
+  "notes": [
+    "Revenue is Stripe collections, deduplicated by person, month and product. Failed payments are counted once per person, month and product; a later payment in the same month cancels the failure.",
+    "Never-paid wallet recharge retries that ran across months are counted once, at the highest amount, in that month.",
+    "$1 seats are excluded. CRM is shown as one line.",
+    "Failed dollars are historical failed volume, not money owed. Anyone currently paying owes nothing for older periods.",
+    "December forecast: live Stripe subscriptions renewing Dec 14 to Dec 31 at the last billed amount. Listing to Leads removed (L2L share dropped from bundles). Paused and past-due subscriptions not counted.",
+    "Cash is from TD Bank operating account x8215 statements. December has no statement yet."
+  ],
+  "product_lines": [
+    {
+      "key": "crm",
+      "label": "CRM"
+    },
+    {
+      "key": "sa",
+      "label": "Seller Assist"
+    },
+    {
+      "key": "lead",
+      "label": "ProEdge Lead Engine"
+    },
+    {
+      "key": "l2l",
+      "label": "L2L (Listing to Leads)"
+    },
+    {
+      "key": "ai_employee",
+      "label": "AI Employee"
+    },
+    {
+      "key": "services",
+      "label": "Service plans and one-time services"
+    },
+    {
+      "key": "wallet",
+      "label": "GHL wallet rebilling"
+    },
+    {
+      "key": "addons",
+      "label": "SendGrid / MailBox Power / add-ons"
+    },
+    {
+      "key": "mixed",
+      "label": "Mixed CRM + add-on payments (unsplit)"
+    },
+    {
+      "key": "other",
+      "label": "Other / unclassified"
+    }
+  ],
+  "revenue_by_month": [
+    {
+      "month": "2026-01",
+      "label": "Jan",
+      "net_by_product": {
+        "crm": 13346.0,
+        "sa": 1520.0,
+        "lead": 0.0,
+        "l2l": 500.0,
+        "ai_employee": 97.0,
+        "services": 0.0,
+        "wallet": 4115.44,
+        "addons": 240.0,
+        "mixed": 129.0,
+        "other": 2739.74
+      },
+      "gross": 23590.18,
+      "refunds": 903.0,
+      "net": 22687.18,
+      "fees": 783.12,
+      "net_after_fees": 21904.06
+    },
+    {
+      "month": "2026-02",
+      "label": "Feb",
+      "net_by_product": {
+        "crm": 13376.0,
+        "sa": 1866.0,
+        "lead": 0.0,
+        "l2l": 560.0,
+        "ai_employee": 97.0,
+        "services": 0.0,
+        "wallet": 3208.26,
+        "addons": 305.0,
+        "mixed": 0.0,
+        "other": 3760.22
+      },
+      "gross": 24260.48,
+      "refunds": 1088.0,
+      "net": 23172.48,
+      "fees": 785.44,
+      "net_after_fees": 22387.04
+    },
+    {
+      "month": "2026-03",
+      "label": "Mar",
+      "net_by_product": {
+        "crm": 13774.0,
+        "sa": 3215.12,
+        "lead": 0.0,
+        "l2l": 535.88,
+        "ai_employee": 97.0,
+        "services": 700.0,
+        "wallet": 3665.06,
+        "addons": 300.0,
+        "mixed": 129.0,
+        "other": 462.99
+      },
+      "gross": 23116.05,
+      "refunds": 237.0,
+      "net": 22879.05,
+      "fees": 779.86,
+      "net_after_fees": 22099.19
+    },
+    {
+      "month": "2026-04",
+      "label": "Apr",
+      "net_by_product": {
+        "crm": 14506.51,
+        "sa": 2104.0,
+        "lead": 903.0,
+        "l2l": 548.49,
+        "ai_employee": 282.34,
+        "services": 0.0,
+        "wallet": 6396.48,
+        "addons": 225.0,
+        "mixed": 138.0,
+        "other": 400.99
+      },
+      "gross": 26369.81,
+      "refunds": 865.0,
+      "net": 25504.81,
+      "fees": 902.11,
+      "net_after_fees": 24602.7
+    },
+    {
+      "month": "2026-05",
+      "label": "May",
+      "net_by_product": {
+        "crm": 13962.0,
+        "sa": 2263.0,
+        "lead": 903.0,
+        "l2l": 590.0,
+        "ai_employee": 1651.0,
+        "services": 0.0,
+        "wallet": 8852.16,
+        "addons": 155.0,
+        "mixed": 1002.0,
+        "other": 2176.09
+      },
+      "gross": 33525.75,
+      "refunds": 1971.5,
+      "net": 31554.25,
+      "fees": 1266.68,
+      "net_after_fees": 30287.57
+    },
+    {
+      "month": "2026-06",
+      "label": "Jun",
+      "net_by_product": {
+        "crm": 15316.0,
+        "sa": 1983.0,
+        "lead": 774.0,
+        "l2l": 440.0,
+        "ai_employee": 1651.0,
+        "services": 2592.0,
+        "wallet": 6980.58,
+        "addons": 75.0,
+        "mixed": 0.0,
+        "other": 1902.0
+      },
+      "gross": 32725.58,
+      "refunds": 1012.0,
+      "net": 31713.58,
+      "fees": 1061.88,
+      "net_after_fees": 30651.7
+    },
+    {
+      "month": "2026-07",
+      "label": "Jul",
+      "net_by_product": {
+        "crm": 14748.0,
+        "sa": 1915.0,
+        "lead": 774.0,
+        "l2l": 610.0,
+        "ai_employee": 584.0,
+        "services": 3032.0,
+        "wallet": 5074.04,
+        "addons": 5.0,
+        "mixed": 0.0,
+        "other": 307.0
+      },
+      "gross": 27633.22,
+      "refunds": 584.18,
+      "net": 27049.04,
+      "fees": 897.08,
+      "net_after_fees": 26151.96
+    },
+    {
+      "month": "2026-08",
+      "label": "Aug",
+      "net_by_product": {
+        "crm": 11666.0,
+        "sa": 2073.0,
+        "lead": 774.0,
+        "l2l": 650.0,
+        "ai_employee": 1455.0,
+        "services": 758.0,
+        "wallet": 11668.04,
+        "addons": 5.0,
+        "mixed": 0.0,
+        "other": 618.0
+      },
+      "gross": 31774.47,
+      "refunds": 2107.43,
+      "net": 29667.04,
+      "fees": 1056.43,
+      "net_after_fees": 28610.61
+    },
+    {
+      "month": "2026-09",
+      "label": "Sep",
+      "net_by_product": {
+        "crm": 13009.0,
+        "sa": 2829.81,
+        "lead": 1032.0,
+        "l2l": 703.19,
+        "ai_employee": 195.0,
+        "services": 198.0,
+        "wallet": 12051.56,
+        "addons": 5.0,
+        "mixed": 914.0,
+        "other": 0.0
+      },
+      "gross": 31520.56,
+      "refunds": 583.0,
+      "net": 30937.56,
+      "fees": 1050.21,
+      "net_after_fees": 29887.35
+    },
+    {
+      "month": "2026-10",
+      "label": "Oct",
+      "net_by_product": {
+        "crm": 12327.0,
+        "sa": 2830.36,
+        "lead": 2064.0,
+        "l2l": 836.64,
+        "ai_employee": 255.0,
+        "services": 3406.0,
+        "wallet": 9232.7,
+        "addons": 15.5,
+        "mixed": 0.0,
+        "other": 1123.0
+      },
+      "gross": 33545.2,
+      "refunds": 1455.0,
+      "net": 32090.2,
+      "fees": 1123.55,
+      "net_after_fees": 30966.65
+    },
+    {
+      "month": "2026-11",
+      "label": "Nov",
+      "net_by_product": {
+        "crm": 10926.0,
+        "sa": 3021.01,
+        "lead": 3031.5,
+        "l2l": 673.19,
+        "ai_employee": 255.0,
+        "services": 692.0,
+        "wallet": 8967.48,
+        "addons": 30.5,
+        "mixed": 0.0,
+        "other": 0.0
+      },
+      "gross": 28080.48,
+      "refunds": 483.8,
+      "net": 27596.68,
+      "fees": 955.6,
+      "net_after_fees": 26641.08
+    },
+    {
+      "month": "2026-12",
+      "label": "Dec (to Dec 14)",
+      "net_by_product": {
+        "crm": 3563.0,
+        "sa": 1197.36,
+        "lead": 903.0,
+        "l2l": 226.64,
+        "ai_employee": 158.0,
+        "services": 394.0,
+        "wallet": 2697.63,
+        "addons": 0.0,
+        "mixed": 0.0,
+        "other": 129.0
+      },
+      "gross": 9347.63,
+      "refunds": 79.0,
+      "net": 9268.63,
+      "fees": 316.02,
+      "net_after_fees": 8952.61
+    }
+  ],
+  "failed_by_month": [
+    {
+      "month": "2026-01",
+      "label": "Jan",
+      "failed_count": 13,
+      "failed_dollars": 1455.7,
+      "failed_count_customer_now_paying": 4,
+      "failed_dollars_customer_now_paying": 619.0,
+      "paid_charges": 330,
+      "paid_count": 191
+    },
+    {
+      "month": "2026-02",
+      "label": "Feb",
+      "failed_count": 13,
+      "failed_dollars": 1550.0,
+      "failed_count_customer_now_paying": 9,
+      "failed_dollars_customer_now_paying": 1243.0,
+      "paid_charges": 273,
+      "paid_count": 187
+    },
+    {
+      "month": "2026-03",
+      "label": "Mar",
+      "failed_count": 18,
+      "failed_dollars": 2235.75,
+      "failed_count_customer_now_paying": 9,
+      "failed_dollars_customer_now_paying": 1439.0,
+      "paid_charges": 315,
+      "paid_count": 204
+    },
+    {
+      "month": "2026-04",
+      "label": "Apr",
+      "failed_count": 14,
+      "failed_dollars": 1534.75,
+      "failed_count_customer_now_paying": 9,
+      "failed_dollars_customer_now_paying": 1110.03,
+      "paid_charges": 408,
+      "paid_count": 230
+    },
+    {
+      "month": "2026-05",
+      "label": "May",
+      "failed_count": 17,
+      "failed_dollars": 2221.91,
+      "failed_count_customer_now_paying": 14,
+      "failed_dollars_customer_now_paying": 1952.28,
+      "paid_charges": 481,
+      "paid_count": 241
+    },
+    {
+      "month": "2026-06",
+      "label": "Jun",
+      "failed_count": 25,
+      "failed_dollars": 3083.93,
+      "failed_count_customer_now_paying": 13,
+      "failed_dollars_customer_now_paying": 1725.93,
+      "paid_charges": 376,
+      "paid_count": 241
+    },
+    {
+      "month": "2026-07",
+      "label": "Jul",
+      "failed_count": 23,
+      "failed_dollars": 2781.38,
+      "failed_count_customer_now_paying": 6,
+      "failed_dollars_customer_now_paying": 721.0,
+      "paid_charges": 319,
+      "paid_count": 220
+    },
+    {
+      "month": "2026-08",
+      "label": "Aug",
+      "failed_count": 24,
+      "failed_dollars": 2295.37,
+      "failed_count_customer_now_paying": 4,
+      "failed_dollars_customer_now_paying": 490.0,
+      "paid_charges": 400,
+      "paid_count": 249
+    },
+    {
+      "month": "2026-09",
+      "label": "Sep",
+      "failed_count": 28,
+      "failed_dollars": 3937.92,
+      "failed_count_customer_now_paying": 13,
+      "failed_dollars_customer_now_paying": 1658.34,
+      "paid_charges": 453,
+      "paid_count": 234
+    },
+    {
+      "month": "2026-10",
+      "label": "Oct",
+      "failed_count": 12,
+      "failed_dollars": 1088.39,
+      "failed_count_customer_now_paying": 7,
+      "failed_dollars_customer_now_paying": 505.68,
+      "paid_charges": 503,
+      "paid_count": 248
+    },
+    {
+      "month": "2026-11",
+      "label": "Nov",
+      "failed_count": 18,
+      "failed_dollars": 1703.91,
+      "failed_count_customer_now_paying": 10,
+      "failed_dollars_customer_now_paying": 1154.75,
+      "paid_charges": 471,
+      "paid_count": 247
+    },
+    {
+      "month": "2026-12",
+      "label": "Dec",
+      "failed_count": 22,
+      "failed_dollars": 1606.72,
+      "failed_count_customer_now_paying": 4,
+      "failed_dollars_customer_now_paying": 337.92,
+      "paid_charges": 150,
+      "paid_count": 118
+    }
+  ],
+  "customers_by_month": [
+    {
+      "month": "2026-01",
+      "label": "Jan",
+      "paying_customers": 86,
+      "gained": 0,
+      "lost": 0
+    },
+    {
+      "month": "2026-02",
+      "label": "Feb",
+      "paying_customers": 84,
+      "gained": 8,
+      "lost": 4
+    },
+    {
+      "month": "2026-03",
+      "label": "Mar",
+      "paying_customers": 85,
+      "gained": 2,
+      "lost": 4
+    },
+    {
+      "month": "2026-04",
+      "label": "Apr",
+      "paying_customers": 86,
+      "gained": 7,
+      "lost": 3
+    },
+    {
+      "month": "2026-05",
+      "label": "May",
+      "paying_customers": 87,
+      "gained": 4,
+      "lost": 2
+    },
+    {
+      "month": "2026-06",
+      "label": "Jun",
+      "paying_customers": 78,
+      "gained": 5,
+      "lost": 10
+    },
+    {
+      "month": "2026-07",
+      "label": "Jul",
+      "paying_customers": 76,
+      "gained": 3,
+      "lost": 7
+    },
+    {
+      "month": "2026-08",
+      "label": "Aug",
+      "paying_customers": 83,
+      "gained": 11,
+      "lost": 4
+    },
+    {
+      "month": "2026-09",
+      "label": "Sep",
+      "paying_customers": 84,
+      "gained": 5,
+      "lost": 7
+    },
+    {
+      "month": "2026-10",
+      "label": "Oct",
+      "paying_customers": 85,
+      "gained": 3,
+      "lost": 4
+    },
+    {
+      "month": "2026-11",
+      "label": "Nov",
+      "paying_customers": 81,
+      "gained": 1,
+      "lost": 5
+    },
+    {
+      "month": "2026-12",
+      "label": "Dec",
+      "paying_customers": 41,
+      "gained": 1,
+      "lost": 4
+    }
+  ],
+  "december": {
+    "actual_to_date_net_by_product": {
+      "crm": 3563.0,
+      "sa": 1197.36,
+      "lead": 903.0,
+      "l2l": 226.64,
+      "ai_employee": 158.0,
+      "services": 394.0,
+      "wallet": 2697.63,
+      "addons": 0.0,
+      "mixed": 0.0,
+      "other": 129.0
+    },
+    "actual_to_date_net": 9268.63,
+    "forecast_window": "Dec 14 to Dec 31, 2026",
+    "forecast_by_product": {
+      "crm": 5526.0,
+      "sa": 2963.0,
+      "lead": 903.0,
+      "l2l": 0.0,
+      "ai_employee": 0.0,
+      "services": 100.0,
+      "wallet": 0.0,
+      "addons": 30.5,
+      "mixed": 0.0,
+      "other": 0.0
+    },
+    "forecast_total": 9522.5,
+    "projected_december_total": 18791.13,
+    "renewals_in_forecast": 80,
+    "past_due_not_counted_subscriptions": 7,
+    "past_due_not_counted_dollars": 838.5,
+    "excluded": "Listing to Leads (canceling), $750 L2L vendor charge, paused subscriptions, $1 seats, wallet recharges (not forecast)"
+  },
+  "totals": {
+    "gross": 325489.41,
+    "refunds": 11368.91,
+    "net": 314120.5,
+    "fees": 10977.98,
+    "net_after_fees": 303142.52,
+    "net_by_product": {
+      "crm": 150519.51,
+      "sa": 26817.66,
+      "lead": 11158.5,
+      "l2l": 6874.03,
+      "ai_employee": 6777.34,
+      "services": 11772.0,
+      "wallet": 82909.43,
+      "addons": 1361.0,
+      "mixed": 2312.0,
+      "other": 13619.03
+    },
+    "failed_count": 227,
+    "failed_dollars": 25495.73,
+    "projected_full_year_net": 323643.0
+  },
+  "cash": {
+    "account": "TD Bank operating x8215",
+    "outflow_categories": [
+      {
+        "key": "ghl",
+        "label": "GHL / HighLevel (wallet, AI Employee, agency)"
+      },
+      {
+        "key": "vendor_sa",
+        "label": "Vendor: iList / Seller Assist"
+      },
+      {
+        "key": "vendor_l2l",
+        "label": "Vendor: Listing to Leads"
+      },
+      {
+        "key": "vendor_other",
+        "label": "Vendor: other (MailboxPower)"
+      },
+      {
+        "key": "india_partner",
+        "label": "India partner payout (Seller Lead Engine cost of goods)"
+      },
+      {
+        "key": "virtual_team",
+        "label": "Virtual Team (Remitly)"
+      },
+      {
+        "key": "software",
+        "label": "Software / subscriptions"
+      },
+      {
+        "key": "affiliate",
+        "label": "Affiliate payouts (Venmo)"
+      },
+      {
+        "key": "other_operating",
+        "label": "Other operating (bank fees, ads, unidentified)"
+      },
+      {
+        "key": "stripe_debits",
+        "label": "Stripe debits (negative payouts)"
+      },
+      {
+        "key": "distributions",
+        "label": "Partner distributions (not an expense)"
+      }
+    ],
+    "months": [
+      {
+        "month": "2026-01",
+        "label": "Jan",
+        "status": "statement",
+        "beginning_balance": -2077.25,
+        "deposits_stripe_payouts": 21811.42,
+        "deposits_other": 1075.0,
+        "deposits_total": 22886.42,
+        "outflows": {
+          "ghl": 4538.09,
+          "vendor_sa": 2795.0,
+          "vendor_l2l": 750.0,
+          "vendor_other": 2116.0,
+          "india_partner": 0.0,
+          "virtual_team": 1360.0,
+          "software": 2254.46,
+          "affiliate": 0.0,
+          "other_operating": 347.09,
+          "stripe_debits": 0.0,
+          "distributions": 6500.0
+        },
+        "operating_outflows": 14160.64,
+        "outflows_total": 20660.64,
+        "ending_balance": 148.53
+      },
+      {
+        "month": "2026-02",
+        "label": "Feb",
+        "status": "statement",
+        "beginning_balance": 148.53,
+        "deposits_stripe_payouts": 21149.42,
+        "deposits_other": 70.0,
+        "deposits_total": 21219.42,
+        "outflows": {
+          "ghl": 4961.87,
+          "vendor_sa": 2794.8,
+          "vendor_l2l": 750.0,
+          "vendor_other": 1577.0,
+          "india_partner": 0.0,
+          "virtual_team": 1385.0,
+          "software": 550.95,
+          "affiliate": 0.0,
+          "other_operating": 256.03,
+          "stripe_debits": 0.0,
+          "distributions": 7800.0
+        },
+        "operating_outflows": 12275.65,
+        "outflows_total": 20075.65,
+        "ending_balance": 1292.3
+      },
+      {
+        "month": "2026-03",
+        "label": "Mar",
+        "status": "statement",
+        "beginning_balance": 1292.3,
+        "deposits_stripe_payouts": 21271.51,
+        "deposits_other": 35.0,
+        "deposits_total": 21306.51,
+        "outflows": {
+          "ghl": 6753.26,
+          "vendor_sa": 2748.0,
+          "vendor_l2l": 750.0,
+          "vendor_other": 1898.81,
+          "india_partner": 0.0,
+          "virtual_team": 1385.0,
+          "software": 676.25,
+          "affiliate": 0.0,
+          "other_operating": 542.15,
+          "stripe_debits": 0.0,
+          "distributions": 8200.0
+        },
+        "operating_outflows": 14753.47,
+        "outflows_total": 22953.47,
+        "ending_balance": -354.66
+      },
+      {
+        "month": "2026-04",
+        "label": "Apr",
+        "status": "statement",
+        "beginning_balance": -354.66,
+        "deposits_stripe_payouts": 25075.52,
+        "deposits_other": 210.0,
+        "deposits_total": 25285.52,
+        "outflows": {
+          "ghl": 8452.25,
+          "vendor_sa": 2758.6,
+          "vendor_l2l": 750.0,
+          "vendor_other": 1852.43,
+          "india_partner": 0.0,
+          "virtual_team": 1360.0,
+          "software": 585.09,
+          "affiliate": 0.0,
+          "other_operating": 718.16,
+          "stripe_debits": 0.0,
+          "distributions": 8600.0
+        },
+        "operating_outflows": 16476.53,
+        "outflows_total": 25076.53,
+        "ending_balance": -145.67
+      },
+      {
+        "month": "2026-05",
+        "label": "May",
+        "status": "statement",
+        "beginning_balance": -145.67,
+        "deposits_stripe_payouts": 26195.24,
+        "deposits_other": 147.76,
+        "deposits_total": 26343.0,
+        "outflows": {
+          "ghl": 5966.15,
+          "vendor_sa": 2968.8,
+          "vendor_l2l": 750.0,
+          "vendor_other": 1528.0,
+          "india_partner": 0.0,
+          "virtual_team": 1410.99,
+          "software": 606.28,
+          "affiliate": 585.62,
+          "other_operating": 1077.22,
+          "stripe_debits": 0.0,
+          "distributions": 10465.1
+        },
+        "operating_outflows": 14893.06,
+        "outflows_total": 25358.16,
+        "ending_balance": 839.17
+      },
+      {
+        "month": "2026-06",
+        "label": "Jun",
+        "status": "statement",
+        "beginning_balance": 839.17,
+        "deposits_stripe_payouts": 33037.05,
+        "deposits_other": 35.0,
+        "deposits_total": 33072.05,
+        "outflows": {
+          "ghl": 9742.27,
+          "vendor_sa": 2917.0,
+          "vendor_l2l": 750.0,
+          "vendor_other": 1465.09,
+          "india_partner": 0.0,
+          "virtual_team": 1411.98,
+          "software": 1556.05,
+          "affiliate": 1376.77,
+          "other_operating": 675.15,
+          "stripe_debits": 0.0,
+          "distributions": 11870.0
+        },
+        "operating_outflows": 19894.31,
+        "outflows_total": 31764.31,
+        "ending_balance": 2146.91
+      },
+      {
+        "month": "2026-07",
+        "label": "Jul",
+        "status": "statement",
+        "beginning_balance": 2146.91,
+        "deposits_stripe_payouts": 26590.55,
+        "deposits_other": 0.0,
+        "deposits_total": 26590.55,
+        "outflows": {
+          "ghl": 7091.44,
+          "vendor_sa": 2845.0,
+          "vendor_l2l": 750.0,
+          "vendor_other": 395.99,
+          "india_partner": 774.0,
+          "virtual_team": 1410.0,
+          "software": 1350.2,
+          "affiliate": 674.76,
+          "other_operating": 196.08,
+          "stripe_debits": 0.0,
+          "distributions": 12300.0
+        },
+        "operating_outflows": 15487.47,
+        "outflows_total": 27787.47,
+        "ending_balance": 949.99
+      },
+      {
+        "month": "2026-08",
+        "label": "Aug",
+        "status": "statement",
+        "beginning_balance": 949.99,
+        "deposits_stripe_payouts": 28805.85,
+        "deposits_other": 5363.54,
+        "deposits_total": 34169.39,
+        "outflows": {
+          "ghl": 9258.14,
+          "vendor_sa": 2745.0,
+          "vendor_l2l": 750.0,
+          "vendor_other": 0.0,
+          "india_partner": 387.0,
+          "virtual_team": 1410.0,
+          "software": 1549.58,
+          "affiliate": 0.0,
+          "other_operating": 118.61,
+          "stripe_debits": 479.3,
+          "distributions": 14640.0
+        },
+        "operating_outflows": 16218.33,
+        "outflows_total": 31337.63,
+        "ending_balance": 3781.75
+      },
+      {
+        "month": "2026-09",
+        "label": "Sep",
+        "status": "statement",
+        "beginning_balance": 3781.75,
+        "deposits_stripe_payouts": 28350.17,
+        "deposits_other": 0.0,
+        "deposits_total": 28350.17,
+        "outflows": {
+          "ghl": 11148.11,
+          "vendor_sa": 2843.4,
+          "vendor_l2l": 750.0,
+          "vendor_other": 0.0,
+          "india_partner": 451.5,
+          "virtual_team": 1035.0,
+          "software": 893.63,
+          "affiliate": 675.87,
+          "other_operating": 986.52,
+          "stripe_debits": 151.75,
+          "distributions": 11800.0
+        },
+        "operating_outflows": 18784.03,
+        "outflows_total": 30735.78,
+        "ending_balance": 1396.14
+      },
+      {
+        "month": "2026-10",
+        "label": "Oct",
+        "status": "statement",
+        "beginning_balance": 1396.14,
+        "deposits_stripe_payouts": 29480.82,
+        "deposits_other": 70.0,
+        "deposits_total": 29550.82,
+        "outflows": {
+          "ghl": 11418.82,
+          "vendor_sa": 2696.0,
+          "vendor_l2l": 750.0,
+          "vendor_other": 0.0,
+          "india_partner": 645.0,
+          "virtual_team": 960.0,
+          "software": 559.12,
+          "affiliate": 0.0,
+          "other_operating": 219.49,
+          "stripe_debits": 0.0,
+          "distributions": 10300.0
+        },
+        "operating_outflows": 17248.43,
+        "outflows_total": 27548.43,
+        "ending_balance": 3398.53
+      },
+      {
+        "month": "2026-11",
+        "label": "Nov",
+        "status": "statement",
+        "beginning_balance": 3398.53,
+        "deposits_stripe_payouts": 27020.86,
+        "deposits_other": 0.0,
+        "deposits_total": 27020.86,
+        "outflows": {
+          "ghl": 9496.54,
+          "vendor_sa": 2892.0,
+          "vendor_l2l": 750.0,
+          "vendor_other": 0.0,
+          "india_partner": 1290.0,
+          "virtual_team": 1110.0,
+          "software": 827.27,
+          "affiliate": 1790.08,
+          "other_operating": 284.48,
+          "stripe_debits": 0.0,
+          "distributions": 8650.0
+        },
+        "operating_outflows": 18440.37,
+        "outflows_total": 27090.37,
+        "ending_balance": 3329.02
+      },
+      {
+        "month": "2026-12",
+        "label": "Dec",
+        "status": "missing",
+        "note": "No TD statement yet (month in progress). Not filled in."
+      }
+    ],
+    "reported_balance_points": [
+      {
+        "date": "2026-12-14",
+        "time": "12:57 PM ET",
+        "balance": 473.82,
+        "sign": "positive (confirmed by Smarty)",
+        "source": "Reported by Smarty, not a statement"
+      }
+    ],
+    "totals_jan_nov": {
+      "deposits_stripe_payouts": 288788.41,
+      "deposits_other": 7006.3,
+      "outflows": {
+        "ghl": 88826.94,
+        "vendor_sa": 31003.6,
+        "vendor_l2l": 8250.0,
+        "vendor_other": 10833.32,
+        "india_partner": 3547.5,
+        "virtual_team": 14237.97,
+        "software": 11408.88,
+        "affiliate": 5103.1,
+        "other_operating": 5420.98,
+        "stripe_debits": 631.05,
+        "distributions": 111125.1
+      },
+      "operating_outflows": 178632.29
+    }
+  }
+}

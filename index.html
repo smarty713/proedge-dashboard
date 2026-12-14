@@ -152,6 +152,32 @@ html:has(#app:not([hidden])){background:#12161c}
   #app .kpi .value{font-size:2rem}
   #app .chart-box{height:420px}
 }
+#app .tabs{display:flex;gap:8px;margin:0 0 22px}
+#app .tabs button{font:inherit;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:#c8bfb2;background:transparent;border:1px solid rgba(198,164,106,.38);border-radius:999px;padding:8px 14px;cursor:pointer}
+#app .tabs button[aria-selected="true"]{color:#e6d3ae;background:rgba(198,164,106,.14);border-color:rgba(198,164,106,.7)}
+#app .tabs button:focus-visible{outline:2px solid #c6a46a;outline-offset:2px}
+#view-current[hidden],#view-2026[hidden]{display:none !important}
+#view-2026 .notes{margin:14px 0 0;padding:0 0 0 18px;color:#d9d0c2}
+#view-2026 .notes li{margin:6px 0;font-size:.9rem;line-height:1.45}
+#view-2026 .kpis{grid-template-columns:repeat(3,minmax(0,1fr))}
+#app #view-2026 .kpis .kpi{grid-column:auto}
+#view-2026 .xfer table{width:max-content;min-width:100%}
+#view-2026 .xfer th{white-space:normal;vertical-align:bottom;min-width:72px;max-width:148px;line-height:1.25}
+#view-2026 .xfer td{font-variant-numeric:tabular-nums}
+#view-2026 tr.total th,#view-2026 tr.total td{color:#e6d3ae;font-weight:600;border-top:1px solid rgba(198,164,106,.35)}
+#view-2026 tr.missing td{text-align:left;color:#e0b15c;white-space:normal}
+#view-2026 .chart-box{height:440px}
+#view-2026 .chart-box.tall{height:560px}
+#view-2026 .chart-box.line{height:280px}
+#view-2026 .meta{margin:10px 0 0;color:#c8bfb2;font-size:.9rem}
+#view-2026 .meta strong{color:#e6d3ae;font-weight:600}
+@media (max-width:900px){
+  #view-2026 .kpis{grid-template-columns:1fr 1fr}
+}
+@media (max-width:560px){
+  #view-2026 .kpis{grid-template-columns:1fr}
+  #view-2026 .chart-box.tall{height:640px}
+}
 </style>
 </head>
 <body>
@@ -166,9 +192,18 @@ html:has(#app:not([hidden])){background:#12161c}
 </div>
 <div id="app" hidden>
   <div class="wrap">
-    <header class="top" id="top"></header>
-    <main id="dashboard"><p class="loading">Loading the latest snapshot…</p></main>
-    <footer class="foot" id="foot"></footer>
+    <div class="tabs" role="tablist" aria-label="Dashboard view">
+      <button type="button" id="tab-current" role="tab" aria-selected="true" aria-controls="view-current">Current</button>
+      <button type="button" id="tab-2026" role="tab" aria-selected="false" aria-controls="view-2026">2026</button>
+    </div>
+    <div id="view-current" role="tabpanel">
+      <header class="top" id="top"></header>
+      <main id="dashboard"><p class="loading">Loading the latest snapshot…</p></main>
+      <footer class="foot" id="foot"></footer>
+    </div>
+    <div id="view-2026" role="tabpanel" hidden>
+      <div id="review-2026"></div>
+    </div>
   </div>
 </div>
 <script>
@@ -1158,6 +1193,251 @@ async function render(){
     root.textContent="The dashboard data could not be loaded.";
   }
 }
+let review2026State="idle";
+let reviewCharts=[];
+function cellMoney(value){
+  if(value===undefined||value===null||value==="") return "";
+  const n=Number(value);
+  if(!Number.isFinite(n)) return "";
+  return esc(usd(n));
+}
+function reportedTone(sign){
+  const s=String(sign||"").trim().toLowerCase();
+  if(s.indexOf("positive")===0) return "positive";
+  if(s.indexOf("negative")===0) return "negative";
+  return String(sign||"").trim();
+}
+function reportedPointLabel(p){
+  const parts=parseISO(p.date);
+  const when=MONTHS_SHORT[parts.m-1]+" "+parts.d+", "+parts.y+" "+String(p.time||"").trim();
+  return when.trim()+": "+usd(p.balance)+" (reported by Smarty, "+reportedTone(p.sign)+")";
+}
+function countOrMoneyTooltip(){
+  const tip=chartTooltip();
+  tip.callbacks={
+    label(ctx){
+      const name=ctx.dataset.label||"Value";
+      const raw=ctx.raw;
+      if(raw===null||raw===undefined) return name+": pending";
+      if(ctx.dataset.yAxisID==="y1") return name+": "+Number(raw).toLocaleString("en-US");
+      return name+": "+usd(raw);
+    }
+  };
+  return tip;
+}
+function review2026HTML(data){
+  const lines=data.product_lines||[];
+  const totals=data.totals||{};
+  const cash=data.cash||{};
+  const cats=cash.outflow_categories||[];
+  const dec=data.december||{};
+  const notes=(data.notes||[]).map(n=>`<li>${esc(n)}</li>`).join("");
+  const header=`<header class="top"><div><p class="eyebrow">2026 Review</p><h1>${esc(data.title)}</h1><p class="subhead">${esc(data.period)}</p></div><div class="asof-wrap"><p class="asof">${esc(data.generated_at)}</p></div></header>`;
+  const kpis=`<section class="kpis">
+    <article class="kpi"><p class="label">Net collected</p><p class="value">${cellMoney(totals.net)}</p></article>
+    <article class="kpi"><p class="label">Net after fees</p><p class="value">${cellMoney(totals.net_after_fees)}</p></article>
+    <article class="kpi"><p class="label">Refunds</p><p class="value">${cellMoney(totals.refunds)}</p></article>
+    <article class="kpi"><p class="label">Fees</p><p class="value">${cellMoney(totals.fees)}</p></article>
+    <article class="kpi"><p class="label">Failed</p><p class="value">${esc(Number(totals.failed_count).toLocaleString("en-US"))} groups</p><p class="hint">${cellMoney(totals.failed_dollars)}</p></article>
+    <article class="kpi"><p class="label">Projected full-year net</p><p class="value">${cellMoney(totals.projected_full_year_net)}</p></article>
+  </section>`;
+  const prodHead=lines.map(l=>`<th>${esc(l.label)}</th>`).join("");
+  const revRows=(data.revenue_by_month||[]).map(m=>{
+    const by=m.net_by_product||{};
+    const prod=lines.map(l=>`<td>${cellMoney(by[l.key])}</td>`).join("");
+    return `<tr><th>${esc(m.label)}</th>${prod}<td>${cellMoney(m.net)}</td><td>${cellMoney(m.gross)}</td><td>${cellMoney(m.refunds)}</td><td>${cellMoney(m.fees)}</td></tr>`;
+  }).join("");
+  const totBy=totals.net_by_product||{};
+  const revTotal=`<tr class="total"><th>Total</th>${lines.map(l=>`<td>${cellMoney(totBy[l.key])}</td>`).join("")}<td>${cellMoney(totals.net)}</td><td>${cellMoney(totals.gross)}</td><td>${cellMoney(totals.refunds)}</td><td>${cellMoney(totals.fees)}</td></tr>`;
+  const revenue=`<section class="panel"><p class="kicker">Collections</p><h2>Revenue by month and product</h2><div class="chart-box tall" role="img" aria-label="Stacked bar chart of net revenue by month and product."><canvas id="reviewRevenueChart"></canvas></div><div class="xfer"><table><thead><tr><th>Month</th>${prodHead}<th>Net</th><th>Gross</th><th>Refunds</th><th>Fees</th></tr></thead><tbody>${revRows}${revTotal}</tbody></table></div></section>`;
+  const failRows=(data.failed_by_month||[]).map(m=>`<tr><th>${esc(m.label)}</th><td>${esc(m.failed_count)}</td><td>${cellMoney(m.failed_dollars)}</td><td>${esc(m.failed_count_customer_now_paying)}</td><td>${cellMoney(m.failed_dollars_customer_now_paying)}</td></tr>`).join("");
+  const failed=`<section class="panel"><p class="kicker">Collections</p><h2>Failed payments by month</h2><p class="lede">Failed dollars are historical failed volume, not money owed.</p><div class="xfer"><table><thead><tr><th>Month</th><th>Failed count</th><th>Failed dollars</th><th>Customer now paying (count)</th><th>Customer now paying (dollars)</th></tr></thead><tbody>${failRows}</tbody></table></div><div class="chart-box" role="img" aria-label="Bar chart of failed payments by month."><canvas id="reviewFailedChart"></canvas></div></section>`;
+  const custRows=(data.customers_by_month||[]).map(m=>`<tr><th>${esc(m.label)}</th><td>${esc(m.paying_customers)}</td><td>${esc(m.gained)}</td><td>${esc(m.lost)}</td></tr>`).join("");
+  const customers=`<section class="panel"><p class="kicker">Customers</p><h2>Customers by month</h2><div class="xfer"><table><thead><tr><th>Month</th><th>Paying</th><th>Gained</th><th>Lost</th></tr></thead><tbody>${custRows}</tbody></table></div></section>`;
+  const actual=dec.actual_to_date_net_by_product||{};
+  const forecast=dec.forecast_by_product||{};
+  const decRows=lines.map(l=>{
+    const a=Number(actual[l.key]);
+    const f=Number(forecast[l.key]);
+    const sum=Number.isFinite(a)&&Number.isFinite(f)?Math.round((a+f)*100)/100:null;
+    return `<tr><th>${esc(l.label)}</th><td>${cellMoney(actual[l.key])}</td><td>${cellMoney(forecast[l.key])}</td><td>${cellMoney(sum)}</td></tr>`;
+  }).join("");
+  const december=`<section class="panel"><p class="kicker">Month to date</p><h2>December</h2><p class="lede">${esc(dec.forecast_window||"")}</p><div class="xfer"><table><thead><tr><th>Product</th><th>Actual to date</th><th>Forecast</th><th>Projected</th></tr></thead><tbody>${decRows}<tr class="total"><th>Total</th><td>${cellMoney(dec.actual_to_date_net)}</td><td>${cellMoney(dec.forecast_total)}</td><td>${cellMoney(dec.projected_december_total)}</td></tr></tbody></table></div><p class="meta"><strong>Renewals in forecast:</strong> ${esc(dec.renewals_in_forecast)}</p><p class="meta"><strong>Past due not counted:</strong> ${esc(dec.past_due_not_counted_subscriptions)} subscriptions, ${cellMoney(dec.past_due_not_counted_dollars)}</p><p class="meta"><strong>Excluded:</strong> ${esc(dec.excluded)}</p></section>`;
+  const statements=(cash.months||[]).filter(m=>m.status==="statement");
+  const spanText=statements.length?statements.length+" statement months ("+statements[0].label+" to "+statements[statements.length-1].label+").":"";
+  const cashHead=`<tr><th>Month</th><th>Beginning</th><th>Stripe payouts</th><th>Other deposits</th>${cats.map(c=>`<th>${esc(c.label)}</th>`).join("")}<th>Operating outflows</th><th>Ending balance</th></tr>`;
+  const cashRows=(cash.months||[]).map(m=>{
+    if(m.status==="missing"){
+      const span=5+cats.length;
+      return `<tr class="missing" data-cash-status="missing"><th>${esc(m.label)}</th><td colspan="${span}">${esc(m.note||"")}</td></tr>`;
+    }
+    const outs=m.outflows||{};
+    const catCells=cats.map(c=>`<td>${cellMoney(outs[c.key])}</td>`).join("");
+    return `<tr data-cash-status="statement"><th>${esc(m.label)}</th><td>${cellMoney(m.beginning_balance)}</td><td>${cellMoney(m.deposits_stripe_payouts)}</td><td>${cellMoney(m.deposits_other)}</td>${catCells}<td>${cellMoney(m.operating_outflows)}</td><td>${cellMoney(m.ending_balance)}</td></tr>`;
+  }).join("");
+  const t=cash.totals_jan_nov||{};
+  const tOut=t.outflows||{};
+  const cashTotal=`<tr class="total"><th>Jan–Nov</th><td></td><td>${cellMoney(t.deposits_stripe_payouts)}</td><td>${cellMoney(t.deposits_other)}</td>${cats.map(c=>`<td>${cellMoney(tOut[c.key])}</td>`).join("")}<td>${cellMoney(t.operating_outflows)}</td><td></td></tr>`;
+  const points=(cash.reported_balance_points||[]).map(p=>`<p class="note">${esc(reportedPointLabel(p))}</p>`).join("");
+  const cashSection=`<section class="panel"><p class="kicker">Operating account</p><h2>Cash (TD Bank x8215)</h2><p class="lede">${esc(cash.account||"")}${spanText?esc(". "+spanText):""}</p><div class="xfer"><table><thead>${cashHead}</thead><tbody>${cashRows}${cashTotal}</tbody></table></div><div class="chart-box line" role="img" aria-label="Line chart of ending balance by month. Missing months are skipped."><canvas id="reviewCashChart"></canvas></div><p class="fine">Ending balance by statement month. Missing months are skipped and not filled in.</p>${points}</section>`;
+  return `<div data-review="2026">${header}<ul class="notes">${notes}</ul>${kpis}${revenue}${failed}${customers}${december}${cashSection}</div>`;
+}
+function dropReviewCharts(){
+  while(reviewCharts.length){
+    const chart=reviewCharts.pop();
+    try{chart.destroy();}catch(e){}
+  }
+}
+function mountReviewChart(id,config){
+  const canvas=document.getElementById(id);
+  if(!canvas||!window.Chart) return;
+  try{reviewCharts.push(new Chart(canvas,config));}
+  catch(e){
+    const note=document.createElement("p");
+    note.className="chart-missing";
+    note.textContent="The chart could not be loaded.";
+    if(canvas.parentElement) canvas.parentElement.appendChild(note);
+  }
+}
+function paintReview2026(data){
+  if(!window.Chart) return;
+  dropReviewCharts();
+  Chart.defaults.color="#c8bfb2";
+  Chart.defaults.font.family='-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif';
+  Chart.defaults.font.size=12;
+  const lines=data.product_lines||[];
+  const months=data.revenue_by_month||[];
+  const colors=["#c6a46a","#7f97a6","#8fbfa3","#e0b15c","#6f8fbf","#d08b7e","#b7d7c4","#e6d3ae","#b7a6c9","#a39b8d"];
+  mountReviewChart("reviewRevenueChart",{
+    type:"bar",
+    data:{
+      labels:months.map(m=>m.label),
+      datasets:lines.map((line,i)=>({
+        label:line.label,
+        data:months.map(m=>Number((m.net_by_product||{})[line.key])||0),
+        backgroundColor:colors[i%colors.length],
+        stack:"net"
+      }))
+    },
+    options:{
+      responsive:true,
+      maintainAspectRatio:false,
+      animation:chartAnim(),
+      plugins:{legend:{position:"bottom",labels:{boxWidth:12,padding:8}},tooltip:chartTooltip()},
+      scales:{
+        x:{stacked:true,grid:{display:false},border:{display:false}},
+        y:{stacked:true,beginAtZero:true,grid:scaleGrid(),border:{display:false},ticks:{callback:axisMoney,maxTicksLimit:6}}
+      }
+    }
+  });
+  const failed=data.failed_by_month||[];
+  mountReviewChart("reviewFailedChart",{
+    type:"bar",
+    data:{
+      labels:failed.map(m=>m.label),
+      datasets:[
+        {label:"Failed dollars",data:failed.map(m=>m.failed_dollars),backgroundColor:"#e08b84",yAxisID:"y"},
+        {label:"Failed dollars, customer now paying",data:failed.map(m=>m.failed_dollars_customer_now_paying),backgroundColor:"#e0b15c",yAxisID:"y"},
+        {label:"Failed count",data:failed.map(m=>m.failed_count),backgroundColor:"#7f97a6",yAxisID:"y1"},
+        {label:"Failed count, customer now paying",data:failed.map(m=>m.failed_count_customer_now_paying),backgroundColor:"#8fbfa3",yAxisID:"y1"}
+      ]
+    },
+    options:{
+      responsive:true,
+      maintainAspectRatio:false,
+      animation:chartAnim(),
+      plugins:{legend:{position:"bottom",labels:{boxWidth:12,padding:8}},tooltip:countOrMoneyTooltip()},
+      scales:{
+        x:{grid:{display:false},border:{display:false}},
+        y:{position:"left",beginAtZero:true,grid:scaleGrid(),border:{display:false},ticks:{callback:axisMoney,maxTicksLimit:5},title:{display:true,text:"Dollars",color:"#c8bfb2"}},
+        y1:{position:"right",beginAtZero:true,grid:{drawOnChartArea:false},border:{display:false},ticks:{precision:0},title:{display:true,text:"Count",color:"#c8bfb2"}}
+      }
+    }
+  });
+  const cashMonths=(data.cash&&data.cash.months)||[];
+  mountReviewChart("reviewCashChart",{
+    type:"line",
+    data:{
+      labels:cashMonths.map(m=>m.label),
+      datasets:[{
+        label:"Ending balance",
+        data:cashMonths.map(m=>m.status==="missing"?null:m.ending_balance),
+        spanGaps:false,
+        borderColor:"#c6a46a",
+        backgroundColor:"rgba(198,164,106,.16)",
+        pointBackgroundColor:"#e6d3ae",
+        pointRadius:4,
+        tension:0,
+        borderWidth:2
+      }]
+    },
+    options:{
+      responsive:true,
+      maintainAspectRatio:false,
+      animation:chartAnim(),
+      plugins:{legend:{display:false},tooltip:chartTooltip()},
+      scales:{
+        x:{grid:{display:false},border:{display:false}},
+        y:{grid:scaleGrid(),border:{display:false},ticks:{callback:axisMoney,maxTicksLimit:6}}
+      }
+    }
+  });
+}
+function showTab(name){
+  const current=name!=="2026";
+  document.getElementById("view-current").hidden=!current;
+  document.getElementById("view-2026").hidden=current;
+  document.getElementById("tab-current").setAttribute("aria-selected",current?"true":"false");
+  document.getElementById("tab-2026").setAttribute("aria-selected",current?"false":"true");
+  if(current){
+    requestAnimationFrame(()=>{charts.forEach(c=>{try{c.resize();}catch(e){}});});
+    return;
+  }
+  ensureReview2026();
+}
+async function ensureReview2026(){
+  if(review2026State==="loading") return;
+  if(review2026State==="error") return;
+  if(review2026State==="ready"){
+    requestAnimationFrame(()=>{reviewCharts.forEach(c=>{try{c.resize();}catch(e){}});});
+    return;
+  }
+  review2026State="loading";
+  const root=document.getElementById("review-2026");
+  root.innerHTML='<p class="loading">Loading the 2026 review…</p>';
+  let data;
+  try{
+    data=await fetchJson("data/review-2026.json");
+  }catch(e){
+    review2026State="error";
+    root.textContent="2026 Review data not available";
+    return;
+  }
+  try{
+    root.innerHTML=review2026HTML(data);
+  }catch(e){
+    review2026State="error";
+    root.textContent="2026 Review data not available";
+    return;
+  }
+  review2026State="ready";
+  let chartsReady=true;
+  try{await loadChartJs();}catch(e){chartsReady=false;}
+  await new Promise(resolve=>requestAnimationFrame(resolve));
+  if(!chartsReady||!window.Chart){
+    document.querySelectorAll("#view-2026 .chart-box").forEach(box=>{
+      if(box.querySelector(".chart-missing")) return;
+      const note=document.createElement("p");
+      note.className="chart-missing";
+      note.textContent="The chart could not be loaded.";
+      box.appendChild(note);
+    });
+    return;
+  }
+  try{paintReview2026(data);}catch(e){}
+}
+document.getElementById("tab-current").addEventListener("click",()=>showTab("current"));
+document.getElementById("tab-2026").addEventListener("click",()=>showTab("2026"));
 if(sessionStorage.getItem("sbs_dash_ok")==="1") openApp();
 </script>
 </body>
