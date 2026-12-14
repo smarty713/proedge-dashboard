@@ -1,6 +1,6 @@
 {
   "title": "SP Smart Business Solutions LLC - 2026 Review",
-  "generated_at": "2026-12-14 14:56 ET",
+  "generated_at": "2026-12-14 15:03 ET",
   "period": "Jan 1 to Dec 14, 2026 (December is month to date plus forecast)",
   "notes": [
     "Revenue is Stripe collections, deduplicated by person, month and product. Failed payments are counted once per person, month and product; a later payment in the same month cancels the failure.",
@@ -9,7 +9,8 @@
     "Failed dollars are historical failed volume, not money owed. Anyone currently paying owes nothing for older periods.",
     "December forecast: live Stripe subscriptions renewing Dec 14 to Dec 31 at the last billed amount. Listing to Leads removed (L2L share dropped from bundles). Paused and past-due subscriptions not counted, except one past-due subscription confirmed as renewing, counted at its $79.00 subscription price.",
     "GHL invoice payments (Payment for invoice) are Services revenue. TD Venmo and PayPal debits are affiliate payouts, except the India partner PayPal payments, which are Seller Lead Engine cost of goods.",
-    "Cash is from TD Bank operating account x8215 statements. December has no statement yet."
+    "Cash is from TD Bank operating account x8215 statements. December has no statement yet.",
+    "Cash deposits exclude a $500.00 owner contribution (January), shown on its own line. A $77.76 vendor credit from Dubb (May) reduces software expense. Software includes Overall Agent development charges; AI Employee cost includes an AI Employee subscription paid by ACH."
   ],
   "product_lines": [
     {
@@ -579,6 +580,10 @@
         "label": "GHL / HighLevel (wallet, AI Employee, agency)"
       },
       {
+        "key": "ai_employee_cost",
+        "label": "AI Employee cost (ACH INVR# subscription)"
+      },
+      {
         "key": "vendor_sa",
         "label": "Vendor: iList / Seller Assist"
       },
@@ -600,7 +605,7 @@
       },
       {
         "key": "software",
-        "label": "Software / subscriptions"
+        "label": "Software / subscriptions / dev, net of vendor credits"
       },
       {
         "key": "affiliate",
@@ -622,22 +627,23 @@
         "status": "statement",
         "beginning_balance": -2077.25,
         "deposits_stripe_payouts": 21811.42,
-        "deposits_other": 1075.0,
-        "deposits_total": 22886.42,
+        "deposits_other": 575.0,
+        "owner_contribution": 500.0,
+        "deposits_total": 22386.42,
         "outflows": {
           "ghl": 4538.09,
+          "ai_employee_cost": 90.1,
           "vendor_sa": 2795.0,
           "vendor_l2l": 750.0,
           "vendor_other": 2116.0,
           "india_partner": 0.0,
           "virtual_team": 1360.0,
-          "software": 2254.46,
+          "software": 2264.46,
           "affiliate": 0.0,
-          "other_operating": 347.09,
+          "other_operating": 246.99,
           "stripe_debits": 0.0
         },
         "operating_outflows": 14160.64,
-        "outflows_total": 20660.64,
         "ending_balance": 148.53
       },
       {
@@ -647,21 +653,22 @@
         "beginning_balance": 148.53,
         "deposits_stripe_payouts": 21149.42,
         "deposits_other": 70.0,
+        "owner_contribution": 0.0,
         "deposits_total": 21219.42,
         "outflows": {
           "ghl": 4961.87,
+          "ai_employee_cost": 0.0,
           "vendor_sa": 2794.8,
           "vendor_l2l": 750.0,
           "vendor_other": 1577.0,
           "india_partner": 0.0,
           "virtual_team": 1385.0,
-          "software": 550.95,
+          "software": 560.95,
           "affiliate": 26.03,
-          "other_operating": 230.0,
+          "other_operating": 220.0,
           "stripe_debits": 0.0
         },
         "operating_outflows": 12275.65,
-        "outflows_total": 20075.65,
         "ending_balance": 1292.3
       },
       {
@@ -671,21 +678,22 @@
         "beginning_balance": 1292.3,
         "deposits_stripe_payouts": 21271.51,
         "deposits_other": 35.0,
+        "owner_contribution": 0.0,
         "deposits_total": 21306.51,
         "outflows": {
           "ghl": 6753.26,
+          "ai_employee_cost": 180.2,
           "vendor_sa": 2748.0,
           "vendor_l2l": 750.0,
           "vendor_other": 1898.81,
           "india_partner": 0.0,
           "virtual_team": 1385.0,
-          "software": 676.25,
+          "software": 687.25,
           "affiliate": 26.03,
-          "other_operating": 516.12,
+          "other_operating": 324.92,
           "stripe_debits": 0.0
         },
         "operating_outflows": 14753.47,
-        "outflows_total": 22953.47,
         "ending_balance": -354.66
       },
       {
@@ -695,21 +703,22 @@
         "beginning_balance": -354.66,
         "deposits_stripe_payouts": 25075.52,
         "deposits_other": 210.0,
+        "owner_contribution": 0.0,
         "deposits_total": 25285.52,
         "outflows": {
           "ghl": 8452.25,
+          "ai_employee_cost": 90.1,
           "vendor_sa": 2758.6,
           "vendor_l2l": 750.0,
           "vendor_other": 1852.43,
           "india_partner": 0.0,
           "virtual_team": 1360.0,
-          "software": 585.09,
+          "software": 700.09,
           "affiliate": 119.4,
-          "other_operating": 598.76,
+          "other_operating": 393.66,
           "stripe_debits": 0.0
         },
         "operating_outflows": 16476.53,
-        "outflows_total": 25076.53,
         "ending_balance": -145.67
       },
       {
@@ -718,22 +727,23 @@
         "status": "statement",
         "beginning_balance": -145.67,
         "deposits_stripe_payouts": 26195.24,
-        "deposits_other": 147.76,
-        "deposits_total": 26343.0,
+        "deposits_other": 70.0,
+        "owner_contribution": 0.0,
+        "deposits_total": 26265.24,
         "outflows": {
           "ghl": 5966.15,
+          "ai_employee_cost": 90.1,
           "vendor_sa": 2968.8,
           "vendor_l2l": 750.0,
           "vendor_other": 1528.0,
           "india_partner": 0.0,
           "virtual_team": 1410.99,
-          "software": 606.28,
+          "software": 663.53,
           "affiliate": 585.62,
-          "other_operating": 1077.22,
+          "other_operating": 852.11,
           "stripe_debits": 0.0
         },
-        "operating_outflows": 14893.06,
-        "outflows_total": 25358.16,
+        "operating_outflows": 14815.3,
         "ending_balance": 839.17
       },
       {
@@ -743,21 +753,22 @@
         "beginning_balance": 839.17,
         "deposits_stripe_payouts": 33037.05,
         "deposits_other": 35.0,
+        "owner_contribution": 0.0,
         "deposits_total": 33072.05,
         "outflows": {
           "ghl": 9742.27,
+          "ai_employee_cost": 90.1,
           "vendor_sa": 2917.0,
           "vendor_l2l": 750.0,
           "vendor_other": 1465.09,
           "india_partner": 0.0,
           "virtual_team": 1411.98,
-          "software": 1556.05,
+          "software": 2018.8,
           "affiliate": 1376.77,
-          "other_operating": 675.15,
+          "other_operating": 122.3,
           "stripe_debits": 0.0
         },
         "operating_outflows": 19894.31,
-        "outflows_total": 31764.31,
         "ending_balance": 2146.91
       },
       {
@@ -767,9 +778,11 @@
         "beginning_balance": 2146.91,
         "deposits_stripe_payouts": 26590.55,
         "deposits_other": 0.0,
+        "owner_contribution": 0.0,
         "deposits_total": 26590.55,
         "outflows": {
           "ghl": 7091.44,
+          "ai_employee_cost": 90.1,
           "vendor_sa": 2845.0,
           "vendor_l2l": 750.0,
           "vendor_other": 395.99,
@@ -777,11 +790,10 @@
           "virtual_team": 1410.0,
           "software": 1350.2,
           "affiliate": 747.52,
-          "other_operating": 123.32,
+          "other_operating": 33.22,
           "stripe_debits": 0.0
         },
         "operating_outflows": 15487.47,
-        "outflows_total": 27787.47,
         "ending_balance": 949.99
       },
       {
@@ -791,21 +803,22 @@
         "beginning_balance": 949.99,
         "deposits_stripe_payouts": 28805.85,
         "deposits_other": 5363.54,
+        "owner_contribution": 0.0,
         "deposits_total": 34169.39,
         "outflows": {
           "ghl": 9258.14,
+          "ai_employee_cost": 0.0,
           "vendor_sa": 2745.0,
           "vendor_l2l": 750.0,
           "vendor_other": 0.0,
           "india_partner": 387.0,
           "virtual_team": 1410.0,
-          "software": 1549.58,
+          "software": 1646.58,
           "affiliate": 0.0,
-          "other_operating": 118.61,
+          "other_operating": 21.61,
           "stripe_debits": 479.3
         },
         "operating_outflows": 16218.33,
-        "outflows_total": 31337.63,
         "ending_balance": 3781.75
       },
       {
@@ -815,21 +828,22 @@
         "beginning_balance": 3781.75,
         "deposits_stripe_payouts": 28350.17,
         "deposits_other": 0.0,
+        "owner_contribution": 0.0,
         "deposits_total": 28350.17,
         "outflows": {
           "ghl": 11148.11,
+          "ai_employee_cost": 0.0,
           "vendor_sa": 2843.4,
           "vendor_l2l": 750.0,
           "vendor_other": 0.0,
           "india_partner": 451.5,
           "virtual_team": 1035.0,
-          "software": 893.63,
+          "software": 924.83,
           "affiliate": 1587.31,
-          "other_operating": 75.08,
+          "other_operating": 43.88,
           "stripe_debits": 151.75
         },
         "operating_outflows": 18784.03,
-        "outflows_total": 30735.78,
         "ending_balance": 1396.14
       },
       {
@@ -839,21 +853,22 @@
         "beginning_balance": 1396.14,
         "deposits_stripe_payouts": 29480.82,
         "deposits_other": 70.0,
+        "owner_contribution": 0.0,
         "deposits_total": 29550.82,
         "outflows": {
           "ghl": 11418.82,
+          "ai_employee_cost": 0.0,
           "vendor_sa": 2696.0,
           "vendor_l2l": 750.0,
           "vendor_other": 0.0,
           "india_partner": 645.0,
           "virtual_team": 960.0,
-          "software": 559.12,
+          "software": 573.12,
           "affiliate": 0.0,
-          "other_operating": 219.49,
+          "other_operating": 205.49,
           "stripe_debits": 0.0
         },
         "operating_outflows": 17248.43,
-        "outflows_total": 27548.43,
         "ending_balance": 3398.53
       },
       {
@@ -863,21 +878,22 @@
         "beginning_balance": 3398.53,
         "deposits_stripe_payouts": 27020.86,
         "deposits_other": 0.0,
+        "owner_contribution": 0.0,
         "deposits_total": 27020.86,
         "outflows": {
           "ghl": 9496.54,
+          "ai_employee_cost": 0.0,
           "vendor_sa": 2892.0,
           "vendor_l2l": 750.0,
           "vendor_other": 0.0,
           "india_partner": 1290.0,
           "virtual_team": 1110.0,
-          "software": 827.27,
+          "software": 854.47,
           "affiliate": 1994.85,
-          "other_operating": 79.71,
+          "other_operating": 52.51,
           "stripe_debits": 0.0
         },
         "operating_outflows": 18440.37,
-        "outflows_total": 27090.37,
         "ending_balance": 3329.02
       },
       {
@@ -898,20 +914,23 @@
     ],
     "totals_jan_nov": {
       "deposits_stripe_payouts": 288788.41,
-      "deposits_other": 7006.3,
+      "deposits_other": 6428.54,
+      "owner_contribution": 500.0,
+      "deposits_total": 295216.95,
       "outflows": {
         "ghl": 88826.94,
+        "ai_employee_cost": 630.7,
         "vendor_sa": 31003.6,
         "vendor_l2l": 8250.0,
         "vendor_other": 10833.32,
         "india_partner": 3547.5,
         "virtual_team": 14237.97,
-        "software": 11408.88,
+        "software": 12244.28,
         "affiliate": 6463.53,
-        "other_operating": 4060.55,
+        "other_operating": 2516.69,
         "stripe_debits": 631.05
       },
-      "operating_outflows": 178632.29
+      "operating_outflows": 178554.53
     }
   }
 }

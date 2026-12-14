@@ -1265,19 +1265,19 @@ function review2026HTML(data){
   const december=`<section class="panel"><p class="kicker">Month to date</p><h2>December</h2><p class="lede">${esc(dec.forecast_window||"")}</p><div class="xfer"><table><thead><tr><th>Product</th><th>Actual to date</th><th>Forecast</th><th>Projected</th></tr></thead><tbody>${decRows}<tr class="total"><th>Total</th><td>${cellMoney(dec.actual_to_date_net)}</td><td>${cellMoney(dec.forecast_total)}</td><td>${cellMoney(dec.projected_december_total)}</td></tr></tbody></table></div><p class="meta"><strong>Renewals in forecast:</strong> ${esc(dec.renewals_in_forecast)}</p><p class="meta"><strong>Past due not counted:</strong> ${esc(dec.past_due_not_counted_subscriptions)} subscriptions, ${cellMoney(dec.past_due_not_counted_dollars)}</p><p class="meta"><strong>Excluded:</strong> ${esc(dec.excluded)}</p></section>`;
   const statements=(cash.months||[]).filter(m=>m.status==="statement");
   const spanText=statements.length?statements.length+" statement months ("+statements[0].label+" to "+statements[statements.length-1].label+").":"";
-  const cashHead=`<tr><th>Month</th><th>Beginning</th><th>Stripe payouts</th><th>Other deposits</th>${cats.map(c=>`<th>${esc(c.label)}</th>`).join("")}<th>Operating outflows</th><th>Ending balance</th></tr>`;
+  const cashHead=`<tr><th>Month</th><th>Beginning</th><th>Stripe payouts</th><th>Other deposits</th><th>Owner contribution</th>${cats.map(c=>`<th>${esc(c.label)}</th>`).join("")}<th>Operating outflows</th><th>Ending balance</th></tr>`;
   const cashRows=(cash.months||[]).map(m=>{
     if(m.status==="missing"){
-      const span=5+cats.length;
+      const span=6+cats.length;
       return `<tr class="missing" data-cash-status="missing"><th>${esc(m.label)}</th><td colspan="${span}">${esc(m.note||"")}</td></tr>`;
     }
     const outs=m.outflows||{};
     const catCells=cats.map(c=>`<td>${cellMoney(outs[c.key])}</td>`).join("");
-    return `<tr data-cash-status="statement"><th>${esc(m.label)}</th><td>${cellMoney(m.beginning_balance)}</td><td>${cellMoney(m.deposits_stripe_payouts)}</td><td>${cellMoney(m.deposits_other)}</td>${catCells}<td>${cellMoney(m.operating_outflows)}</td><td>${cellMoney(m.ending_balance)}</td></tr>`;
+    return `<tr data-cash-status="statement"><th>${esc(m.label)}</th><td>${cellMoney(m.beginning_balance)}</td><td>${cellMoney(m.deposits_stripe_payouts)}</td><td>${cellMoney(m.deposits_other)}</td><td>${cellMoney(m.owner_contribution)}</td>${catCells}<td>${cellMoney(m.operating_outflows)}</td><td>${cellMoney(m.ending_balance)}</td></tr>`;
   }).join("");
   const t=cash.totals_jan_nov||{};
   const tOut=t.outflows||{};
-  const cashTotal=`<tr class="total"><th>Jan–Nov</th><td></td><td>${cellMoney(t.deposits_stripe_payouts)}</td><td>${cellMoney(t.deposits_other)}</td>${cats.map(c=>`<td>${cellMoney(tOut[c.key])}</td>`).join("")}<td>${cellMoney(t.operating_outflows)}</td><td></td></tr>`;
+  const cashTotal=`<tr class="total"><th>Jan–Nov</th><td></td><td>${cellMoney(t.deposits_stripe_payouts)}</td><td>${cellMoney(t.deposits_other)}</td><td>${cellMoney(t.owner_contribution)}</td>${cats.map(c=>`<td>${cellMoney(tOut[c.key])}</td>`).join("")}<td>${cellMoney(t.operating_outflows)}</td><td></td></tr>`;
   const points=(cash.reported_balance_points||[]).map(p=>`<p class="note">${esc(reportedPointLabel(p))}</p>`).join("");
   const cashSection=`<section class="panel"><p class="kicker">Operating account</p><h2>Cash (TD Bank x8215)</h2><p class="lede">${esc(cash.account||"")}${spanText?esc(". "+spanText):""}</p><div class="xfer"><table><thead>${cashHead}</thead><tbody>${cashRows}${cashTotal}</tbody></table></div><div class="chart-box line" role="img" aria-label="Line chart of ending balance by month. Missing months are skipped."><canvas id="reviewCashChart"></canvas></div><p class="fine">Ending balance by statement month. Missing months are skipped and not filled in.</p>${points}</section>`;
   return `<div data-review="2026">${header}<ul class="notes">${notes}</ul>${kpis}${revenue}${failed}${customers}${december}${cashSection}</div>`;
