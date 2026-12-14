@@ -613,10 +613,6 @@
       {
         "key": "stripe_debits",
         "label": "Stripe debits (negative payouts)"
-      },
-      {
-        "key": "distributions",
-        "label": "Partner distributions (not an expense)"
       }
     ],
     "months": [
@@ -638,8 +634,7 @@
           "software": 2254.46,
           "affiliate": 0.0,
           "other_operating": 347.09,
-          "stripe_debits": 0.0,
-          "distributions": 6500.0
+          "stripe_debits": 0.0
         },
         "operating_outflows": 14160.64,
         "outflows_total": 20660.64,
@@ -663,8 +658,7 @@
           "software": 550.95,
           "affiliate": 26.03,
           "other_operating": 230.0,
-          "stripe_debits": 0.0,
-          "distributions": 7800.0
+          "stripe_debits": 0.0
         },
         "operating_outflows": 12275.65,
         "outflows_total": 20075.65,
@@ -688,8 +682,7 @@
           "software": 676.25,
           "affiliate": 26.03,
           "other_operating": 516.12,
-          "stripe_debits": 0.0,
-          "distributions": 8200.0
+          "stripe_debits": 0.0
         },
         "operating_outflows": 14753.47,
         "outflows_total": 22953.47,
@@ -713,8 +706,7 @@
           "software": 585.09,
           "affiliate": 119.4,
           "other_operating": 598.76,
-          "stripe_debits": 0.0,
-          "distributions": 8600.0
+          "stripe_debits": 0.0
         },
         "operating_outflows": 16476.53,
         "outflows_total": 25076.53,
@@ -738,8 +730,7 @@
           "software": 606.28,
           "affiliate": 585.62,
           "other_operating": 1077.22,
-          "stripe_debits": 0.0,
-          "distributions": 10465.1
+          "stripe_debits": 0.0
         },
         "operating_outflows": 14893.06,
         "outflows_total": 25358.16,
@@ -763,8 +754,7 @@
           "software": 1556.05,
           "affiliate": 1376.77,
           "other_operating": 675.15,
-          "stripe_debits": 0.0,
-          "distributions": 11870.0
+          "stripe_debits": 0.0
         },
         "operating_outflows": 19894.31,
         "outflows_total": 31764.31,
@@ -788,8 +778,7 @@
           "software": 1350.2,
           "affiliate": 747.52,
           "other_operating": 123.32,
-          "stripe_debits": 0.0,
-          "distributions": 12300.0
+          "stripe_debits": 0.0
         },
         "operating_outflows": 15487.47,
         "outflows_total": 27787.47,
@@ -813,8 +802,7 @@
           "software": 1549.58,
           "affiliate": 0.0,
           "other_operating": 118.61,
-          "stripe_debits": 479.3,
-          "distributions": 14640.0
+          "stripe_debits": 479.3
         },
         "operating_outflows": 16218.33,
         "outflows_total": 31337.63,
@@ -838,8 +826,7 @@
           "software": 893.63,
           "affiliate": 1587.31,
           "other_operating": 75.08,
-          "stripe_debits": 151.75,
-          "distributions": 11800.0
+          "stripe_debits": 151.75
         },
         "operating_outflows": 18784.03,
         "outflows_total": 30735.78,
@@ -863,8 +850,7 @@
           "software": 559.12,
           "affiliate": 0.0,
           "other_operating": 219.49,
-          "stripe_debits": 0.0,
-          "distributions": 10300.0
+          "stripe_debits": 0.0
         },
         "operating_outflows": 17248.43,
         "outflows_total": 27548.43,
@@ -888,8 +874,7 @@
           "software": 827.27,
           "affiliate": 1994.85,
           "other_operating": 79.71,
-          "stripe_debits": 0.0,
-          "distributions": 8650.0
+          "stripe_debits": 0.0
         },
         "operating_outflows": 18440.37,
         "outflows_total": 27090.37,
@@ -924,8 +909,7 @@
         "software": 11408.88,
         "affiliate": 6463.53,
         "other_operating": 4060.55,
-        "stripe_debits": 631.05,
-        "distributions": 111125.1
+        "stripe_debits": 631.05
       },
       "operating_outflows": 178632.29
     }
