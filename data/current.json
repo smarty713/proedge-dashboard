@@ -1,14 +1,14 @@
 {
   "title": "SP Smart Business Solutions LLC \u2014 Business health dashboard",
-  "version": "1.4-proposed-2026-12-14",
+  "version": "1.4-proposed-2026-12-16",
   "refresh": "weekly",
-  "as_of": "Monday, December 14, 2026, 3:20 PM America/New_York",
-  "as_of_iso": "2026-12-14T15:20:00-05:00",
+  "as_of": "Wednesday, December 16, 2026, 3:27 AM America/New_York",
+  "as_of_iso": "2026-12-16T03:27:51-05:00",
   "timezone": "America/New_York",
   "account": "acct_1Oz0mOExZ4v4AJs5",
   "read_only": true,
   "notes": [
-    "PROPOSED weekly snapshot, Monday, December 14, 2026, 3:20 PM America/New_York. Customer and MRR figures refreshed from Stripe; November closeout cash figures are unchanged from Dec 1.",
+    "Snapshot Wednesday, December 16, 2026, 3:27 AM America/New_York. Records the December BPO partner payment of $1,962.00, collected in Stripe Dec 15, 2026, 8:25 AM ET (one-off charge, CRM revenue). Customer and MRR figures are unchanged from the Dec 14 snapshot and were not rerun; November closeout cash figures are unchanged from Dec 1.",
     "TD is truth for aggregates. Stripe is truth for customer-level data and is read-only. Person-level counts roll Stripe IDs and emails for one person into one customer.",
     "Active MRR is the current subscription price net of ongoing coupons, annual prices divided by 12. $1 seats are excluded from the dollar total and shown on their own card. Paused subscriptions are $0 and not counted as paying. CRM is one combined total.",
     "Bundle dollars are split into their parts: Seller Assist and Listing to Leads shares inside CRM plans and L2L+Falcon bundles are moved out of CRM and into those lines, so no dollar is counted twice. iBuyer Offers counts as Seller Assist.",
@@ -40,7 +40,7 @@
         },
         "bpo": {
           "official_count_smarty": 71,
-          "official_source": "Smarty\u2019s official BPO count of 71 (not rerun).",
+          "official_source": "Smarty\u2019s official BPO count of 71 (not rerun). December BPO partner payment: $1,962.00 collected Dec 15, 2026 (Stripe fee $57.20, net $1,904.80). Paid per active CRM as a one-off charge, not a subscription, so not in Active MRR. Prior months: Oct $2,196.00, Nov $1,936.00.",
           "live_1_dollar_seats_stripe": {
             "subscriptions": 51,
             "unique_customers": 46,
@@ -51,6 +51,16 @@
             "unique_customers": null,
             "mrr": null,
             "source": "Not rerun for Dec 14; see the $1 seats card for the live total."
+          },
+          "december_payment": {
+            "amount": 1962.0,
+            "collected_et": "Dec 15, 2026, 8:25 AM ET",
+            "status": "succeeded",
+            "stripe_fee": 57.2,
+            "net_after_fee": 1904.8,
+            "basis": "BPO partner pays per active CRM for the month, charged as a one-off Stripe payment (December 2026 Active Users). Not a subscription, so not in Active MRR.",
+            "prior_months": "Oct $2,196.00, Nov $1,936.00.",
+            "source": "Stripe read-only, checked Dec 16, 2026. Counted as December CRM collected on the 2026 tab."
           }
         },
         "chris_partner_billed": {

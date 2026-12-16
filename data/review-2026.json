@@ -1,7 +1,7 @@
 {
   "title": "SP Smart Business Solutions LLC - 2026 Review",
-  "generated_at": "2026-12-14 15:11 ET",
-  "period": "Jan 1 to Dec 14, 2026 (December is month to date plus forecast)",
+  "generated_at": "2026-12-16 03:26 ET",
+  "period": "Jan 1 to Dec 14, 2026, plus the Dec 15 BPO partner payment (December is month to date plus forecast)",
   "notes": [
     "Revenue is Stripe collections, deduplicated by person, month and product. Failed payments are counted once per person, month and product; a later payment in the same month cancels the failure.",
     "Never-paid wallet recharge retries that ran across months are counted once, at the highest amount, in that month.",
@@ -10,6 +10,7 @@
     "December forecast: live Stripe subscriptions renewing Dec 14 to Dec 31 at the last billed amount. Listing to Leads removed (L2L share dropped from bundles). Paused and past-due subscriptions not counted, except one past-due subscription confirmed as renewing, counted at its $79.00 subscription price.",
     "GHL invoice payments (Payment for invoice) are Services revenue. TD Venmo and PayPal debits are affiliate payouts, except the India partner PayPal payments, which are Seller Lead Engine cost of goods.",
     "Cash is from TD Bank operating account x8215 statements. December has no statement yet.",
+    "December actual includes the BPO partner payment for December active users, $1,962.00, collected Dec 15 and counted in CRM. It was not in the December forecast, so the forecast is unchanged.",
     "Cash deposits exclude a $500.00 owner contribution (January), shown on its own line. A $77.76 vendor credit from Dubb (May) reduces software expense. Software includes Overall Agent development charges; AI Employee cost includes an AI Employee subscription paid by ACH."
   ],
   "product_lines": [
@@ -288,9 +289,9 @@
     },
     {
       "month": "2026-12",
-      "label": "Dec (to Dec 14)",
+      "label": "Dec (to Dec 14 + BPO Dec 15)",
       "net_by_product": {
-        "crm": 3563.0,
+        "crm": 5525.0,
         "sa": 1197.36,
         "lead": 903.0,
         "l2l": 226.64,
@@ -301,11 +302,11 @@
         "mixed": 0.0,
         "other": 129.0
       },
-      "gross": 9337.63,
+      "gross": 11299.63,
       "refunds": 79.0,
-      "net": 9258.63,
-      "fees": 315.43,
-      "net_after_fees": 8943.2
+      "net": 11220.63,
+      "fees": 372.63,
+      "net_after_fees": 10848.0
     }
   ],
   "failed_by_month": [
@@ -426,8 +427,8 @@
       "failed_dollars": 1606.72,
       "failed_count_customer_now_paying": 4,
       "failed_dollars_customer_now_paying": 337.92,
-      "paid_charges": 149,
-      "paid_count": 117
+      "paid_charges": 150,
+      "paid_count": 118
     }
   ],
   "customers_by_month": [
@@ -511,14 +512,14 @@
     {
       "month": "2026-12",
       "label": "Dec",
-      "paying_customers": 41,
+      "paying_customers": 42,
       "gained": 1,
-      "lost": 4
+      "lost": 3
     }
   ],
   "december": {
     "actual_to_date_net_by_product": {
-      "crm": 3563.0,
+      "crm": 5525.0,
       "sa": 1197.36,
       "lead": 903.0,
       "l2l": 226.64,
@@ -529,7 +530,7 @@
       "mixed": 0.0,
       "other": 129.0
     },
-    "actual_to_date_net": 9258.63,
+    "actual_to_date_net": 11220.63,
     "forecast_window": "Dec 14 to Dec 31, 2026",
     "forecast_by_product": {
       "crm": 5596.0,
@@ -544,20 +545,20 @@
       "other": 0.0
     },
     "forecast_total": 9671.5,
-    "projected_december_total": 18930.13,
+    "projected_december_total": 20892.13,
     "renewals_in_forecast": 81,
     "past_due_not_counted_subscriptions": 6,
     "past_due_not_counted_dollars": 759.5,
     "excluded": "Listing to Leads (canceling), $750 L2L vendor charge, paused subscriptions, $1 seats, wallet recharges (not forecast)"
   },
   "totals": {
-    "gross": 324693.65,
+    "gross": 326655.65,
     "refunds": 11368.91,
-    "net": 313324.74,
-    "fees": 10950.05,
-    "net_after_fees": 302374.69,
+    "net": 315286.74,
+    "fees": 11007.25,
+    "net_after_fees": 304279.49,
     "net_by_product": {
-      "crm": 150519.51,
+      "crm": 152481.51,
       "sa": 26817.66,
       "lead": 11158.5,
       "l2l": 6874.03,
@@ -570,7 +571,7 @@
     },
     "failed_count": 227,
     "failed_dollars": 25495.73,
-    "projected_full_year_net": 322996.24
+    "projected_full_year_net": 324958.24
   },
   "cash": {
     "account": "TD Bank operating x8215",
