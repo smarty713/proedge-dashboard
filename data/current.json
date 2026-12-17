@@ -1083,18 +1083,18 @@
       "64 subscription renewals, $7,588.50 gross, $7,349.28 after card fees. Listing to Leads removed, paused and past due not counted (same rules as the 2026 forecast).",
       "Wallet recharges at the December pace ($184.39 a day after fees); best uses the November pace ($286.96 a day).",
       "Worst takes off the December failure rate (7.18%) on renewals.",
-      "Costs: Listing to Leads vendor $750 (L2L stays for December), HighLevel agency sub $536.76, GHL wallet run rate, Remitly, India partner, recurring software, affiliates. Ranges come from Oct and Nov actuals."
+      "Costs: no Listing to Leads vendor charge (Listing to Leads is canceled, Smarty Dec 14 and Dec 17). HighLevel agency sub $536.76, GHL wallet run rate, Remitly, India partner, recurring software, affiliates. Ranges come from Oct and Nov actuals."
     ],
     "cases": {
       "best": {
-        "profit": 9464.8,
-        "smarty": 6732.4,
-        "tom": 2732.4,
-        "smarty_remaining": 4932.4,
-        "tom_remaining": 2232.4,
+        "profit": 10214.8,
+        "smarty": 7107.4,
+        "tom": 3107.4,
+        "smarty_remaining": 5307.4,
+        "tom_remaining": 2607.4,
         "deposits_to_come": 12704.77,
-        "costs_to_come": 5003.42,
-        "dec31_td_before_remaining_draws": 10493.82,
+        "costs_to_come": 4253.42,
+        "dec31_td_before_remaining_draws": 11243.82,
         "dec31_td_after_remaining_draws": 3329.02,
         "deposit_lines": {
           "in_transit": 1022.24,
@@ -1103,7 +1103,7 @@
           "wallet": 4017.5
         },
         "cost_lines": {
-          "l2l_vendor": 750.0,
+          "l2l_vendor": 0.0,
           "ghl_agency_sub": 536.76,
           "ghl_wallet": 2436.22,
           "remitly": 480.0,
@@ -1113,14 +1113,14 @@
         }
       },
       "expected": {
-        "profit": 6244.89,
-        "smarty": 5122.45,
-        "tom": 1122.44,
-        "smarty_remaining": 3322.45,
-        "tom_remaining": 622.44,
+        "profit": 6994.89,
+        "smarty": 5497.45,
+        "tom": 1497.44,
+        "smarty_remaining": 3697.45,
+        "tom_remaining": 997.44,
         "deposits_to_come": 11268.76,
-        "costs_to_come": 6787.32,
-        "dec31_td_before_remaining_draws": 7273.91,
+        "costs_to_come": 6037.32,
+        "dec31_td_before_remaining_draws": 8023.91,
         "dec31_td_after_remaining_draws": 3329.02,
         "deposit_lines": {
           "in_transit": 1022.24,
@@ -1129,7 +1129,7 @@
           "wallet": 2581.49
         },
         "cost_lines": {
-          "l2l_vendor": 750.0,
+          "l2l_vendor": 0.0,
           "ghl_agency_sub": 536.76,
           "ghl_wallet": 2727.12,
           "remitly": 480.0,
@@ -1139,15 +1139,15 @@
         }
       },
       "worst": {
-        "profit": 3595.07,
-        "smarty": 3595.07,
-        "tom": 0.0,
-        "smarty_remaining": 1795.07,
-        "tom_remaining": -500.0,
+        "profit": 4345.07,
+        "smarty": 4172.54,
+        "tom": 172.53,
+        "smarty_remaining": 2372.54,
+        "tom_remaining": -327.47,
         "deposits_to_come": 10644.63,
-        "costs_to_come": 8813.01,
-        "dec31_td_before_remaining_draws": 4624.09,
-        "dec31_td_after_remaining_draws": 2829.02,
+        "costs_to_come": 8063.01,
+        "dec31_td_before_remaining_draws": 5374.09,
+        "dec31_td_after_remaining_draws": 3001.55,
         "deposit_lines": {
           "in_transit": 1022.24,
           "stripe_balance": 315.75,
@@ -1155,7 +1155,7 @@
           "wallet": 2581.49
         },
         "cost_lines": {
-          "l2l_vendor": 750.0,
+          "l2l_vendor": 0.0,
           "ghl_agency_sub": 536.76,
           "ghl_wallet": 3525.18,
           "remitly": 630.0,
