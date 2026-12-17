@@ -1,9 +1,9 @@
 {
   "title": "SP Smart Business Solutions LLC \u2014 Business health dashboard",
-  "version": "1.5-proposed-2026-12-17",
+  "version": "1.6-proposed-2026-12-17",
   "refresh": "weekly",
-  "as_of": "Thursday, December 17, 2026, 3:30 AM America/New_York",
-  "as_of_iso": "2026-12-17T03:30:00-05:00",
+  "as_of": "Thursday, December 17, 2026, 8:45 AM America/New_York",
+  "as_of_iso": "2026-12-17T08:45:00-05:00",
   "timezone": "America/New_York",
   "account": "acct_1Oz0mOExZ4v4AJs5",
   "read_only": true,
@@ -15,9 +15,10 @@
     "Seller Assist and Listing to Leads customer counts come from the Nov 11 vendor account lists, plus Stripe payers not on those lists, minus internal accounts. The vendor lists are stale: no newer vendor export is available.",
     "Past due covers Sep 14 to Dec 14, 2026. Fresh Start: a later successful charge, including a manual charge with no invoice, counts as paid. Owed is the latest open invoice on each live past-due subscription; older open invoices are reference only and are never voided. $1 seats are not in the past-due list.",
     "One Seller Assist account counted as canceled on Dec 10 is renewing, per Smarty on Dec 14. It is counted again as a customer, and its past-due $79 is on the past-due list.",
-    "Partner draws are distributions, not expenses. November draws: Smarty $6,350.00 (CK x9917), Tom $2,300.00 (CK x7328).",
-    "Nov 30 TD balance $2,205.55 is derived from the confirmed Nov 22 $1,063 plus the Nov 23 to 30 statement rows. The statement has no running-balance column.",
-    "Dec 17: December cash to date from the TD x8215 export (Dec 1 to 16), draws by partner, and the December profit forecast and split. November closeout is unchanged and still shown."
+    "Partner draws are distributions, not expenses. November draws: Smarty $7,350.00 (CK x9917), Tom $2,800.00 (CK x7328), including the Dec 1 draws (Smarty $1,000.00, Tom $500.00) paid from November profit.",
+    "Nov 30 TD balance $3,329.02 is the TD November statement ending balance.",
+    "Dec 17: December cash to date from the TD x8215 export (Dec 1 to 16), draws by partner, and the December profit forecast and split. November closeout restated Dec 17 (see next note).",
+    "Dec 17, Smarty answers: November restated (profit $8,580.49; shares Smarty $6,290.25, Tom $2,290.24; draws Smarty $7,350.00, Tom $2,800.00). The $31.40 Stripe transfer on Dec 14 is a GHL refund, netted against GHL expense. Bexley forecast as three subscriptions, $337.00. The $970.07 of SmartytheRealtor / Smarty Home Solutions wallet recharges is Agent Recharge revenue and stays in revenue."
   ],
   "sections": [
     {
@@ -850,33 +851,33 @@
     "count_note": "86 people have recurring MRR other than a $1 seat. 46 people have a live $1 seat (some overlap). 120 is everyone with a live, unpaused subscription."
   },
   "november_cash": {
-    "as_of": "Tuesday, December 1, 2026, 5:20 AM America/New_York",
+    "as_of": "Thursday, December 17, 2026, 8:45 AM America/New_York",
     "closed": true,
-    "status": "November closed on the final TD statement. Best, expected and worst all equal the actual.",
-    "td_balance_derived_nov30": 2205.55,
-    "td_balance_method": "DERIVED: confirmed available $1,063 on Nov 22 plus all Nov 23 to 30 statement rows. Not a bank balance.",
+    "status": "November restated from the final TD November statement (Smarty approved Dec 17). Best, expected and worst all equal the actual.",
+    "td_balance_derived_nov30": 3329.02,
+    "td_balance_method": "TD November statement ending balance, $3,329.02.",
     "stripe_in_transit": 875.08,
     "stripe_in_transit_november_share": 602.33,
     "stripe_in_transit_december_share": 272.75,
     "nov_deposits": 27020.86,
-    "nov_operating_expenses": 19330.09,
+    "nov_operating_expenses": 18440.37,
     "nov_expenses_by_group": {
-      "GHL / HighLevel": 9756.26,
+      "GHL / HighLevel": 9496.54,
       "Product vendors and COGS": 4959.2,
-      "VA payroll (Remitly)": 1740.0,
+      "VA payroll (Remitly)": 1110.0,
       "Affiliate payouts": 1994.85,
       "Software and tools": 827.27,
       "Bank fees": 52.51
     },
     "nov_expenses_by_category": {
-      "ghl_wallet_topup": 6720.35,
+      "ghl_wallet_topup": 6470.35,
       "ilist_falcon": 2892.0,
       "ghl_ai_employee_bill": 1926.85,
       "affiliate_venmo": 1790.08,
-      "va_payroll_remitly": 1740.0,
+      "va_payroll_remitly": 1110.0,
       "india_leads": 1290.0,
       "l2l_vendor": 750.0,
-      "ghl_card_addon_usage": 572.3,
+      "ghl_card_addon_usage": 562.58,
       "ghl_agency_sub": 536.76,
       "affiliate_paypal": 204.77,
       "overallagent": 199.0,
@@ -895,26 +896,26 @@
       "td_service_charge": 10.0,
       "godaddy": 3.17
     },
-    "nov_draws": 8650.0,
-    "nov_draws_smarty": 6350.0,
-    "nov_draws_tom": 2300.0,
-    "nov_operating_profit": 7690.77,
+    "nov_draws": 10150.0,
+    "nov_draws_smarty": 7350.0,
+    "nov_draws_tom": 2800.0,
+    "nov_operating_profit": 8580.49,
     "headline_mrr_ex_1": 18859.66,
     "split_rounding": "remainder has an odd cent: Tom half rounded down, Smarty share = total minus Tom, so Smarty gets the extra $0.01",
     "draws_over_share": {
-      "smarty_drew": 6350.0,
-      "smarty_share": 5845.39,
-      "smarty_over": 504.61,
-      "tom_drew": 2300.0,
-      "tom_share": 1845.38,
-      "tom_over": 454.62,
-      "total_over": 959.23
+      "smarty_drew": 7350.0,
+      "smarty_share": 6290.25,
+      "smarty_over": 1059.75,
+      "tom_drew": 2800.0,
+      "tom_share": 2290.24,
+      "tom_over": 509.76,
+      "total_over": 1569.51
     },
     "vs_nov28_expected": {
       "cash_profit": {
         "projected": 8573.37,
-        "actual": 7690.77,
-        "delta": -882.6
+        "actual": 8580.49,
+        "delta": 7.12
       },
       "pre_draw_nov30_balance": {
         "projected": 4888.15,
@@ -923,8 +924,8 @@
       },
       "collected_basis_profit": {
         "projected": 9574.02,
-        "actual": 8293.1,
-        "delta": -1280.92
+        "actual": 9182.82,
+        "delta": -391.2
       },
       "bridge": {
         "nov28_30_deposits": {
@@ -946,52 +947,53 @@
         },
         "check": "199.32 - 1,081.92 = -882.60"
       },
-      "tom_draw": "Tom drew $800 on Nov 30, not the $1,000 assumed. Smarty also drew $1,000 on Nov 30, which the Nov 28 run did not assume."
+      "tom_draw": "Tom drew $800 on Nov 30, not the $1,000 assumed. Smarty also drew $1,000 on Nov 30, which the Nov 28 run did not assume.",
+      "restated_note": "Actuals restated Dec 17 to the TD November statement. The pre-draw Nov 30 balance comparison is left on the Dec 1 basis."
     },
     "cases": {
       "best": {
-        "cash_profit": 7690.77,
+        "cash_profit": 8580.49,
         "cash_split": {
-          "smarty": 5845.39,
-          "tom": 1845.38
+          "smarty": 6290.25,
+          "tom": 2290.24
         },
-        "nov30_before_further_draws": 4005.55,
+        "nov30_before_further_draws": 5129.02,
         "nov30_after_tom_1000": null,
-        "nov30_after_nov30_draws": 2205.55,
-        "collected_basis_profit": 8293.1,
+        "nov30_after_nov30_draws": 3329.02,
+        "collected_basis_profit": 9182.82,
         "collected_basis_split": {
-          "smarty": 6146.55,
-          "tom": 2146.55
+          "smarty": 6591.41,
+          "tom": 2591.41
         }
       },
       "expected": {
-        "cash_profit": 7690.77,
+        "cash_profit": 8580.49,
         "cash_split": {
-          "smarty": 5845.39,
-          "tom": 1845.38
+          "smarty": 6290.25,
+          "tom": 2290.24
         },
-        "nov30_before_further_draws": 4005.55,
+        "nov30_before_further_draws": 5129.02,
         "nov30_after_tom_1000": null,
-        "nov30_after_nov30_draws": 2205.55,
-        "collected_basis_profit": 8293.1,
+        "nov30_after_nov30_draws": 3329.02,
+        "collected_basis_profit": 9182.82,
         "collected_basis_split": {
-          "smarty": 6146.55,
-          "tom": 2146.55
+          "smarty": 6591.41,
+          "tom": 2591.41
         }
       },
       "worst": {
-        "cash_profit": 7690.77,
+        "cash_profit": 8580.49,
         "cash_split": {
-          "smarty": 5845.39,
-          "tom": 1845.38
+          "smarty": 6290.25,
+          "tom": 2290.24
         },
-        "nov30_before_further_draws": 4005.55,
+        "nov30_before_further_draws": 5129.02,
         "nov30_after_tom_1000": null,
-        "nov30_after_nov30_draws": 2205.55,
-        "collected_basis_profit": 8293.1,
+        "nov30_after_nov30_draws": 3329.02,
+        "collected_basis_profit": 9182.82,
         "collected_basis_split": {
-          "smarty": 6146.55,
-          "tom": 2146.55
+          "smarty": 6591.41,
+          "tom": 2591.41
         }
       }
     },
@@ -1000,7 +1002,19 @@
     "nov1_27_draws": 6850.0,
     "nov1_27_operating_profit": 6267.94,
     "td_balance_derived_nov27": 2582.72,
-    "nov1_27_note": "Restated from the final statement. Hetzner $38.09 posted Nov 30, not Nov 27, so Nov 1 to 27 expenses are $38.09 lower than the Nov 28 file."
+    "nov1_27_note": "Restated from the final statement. Hetzner $38.09 posted Nov 30, not Nov 27, so Nov 1 to 27 expenses are $38.09 lower than the Nov 28 file.",
+    "restatement": "Restated Dec 17: four Dec 1 card charges ($889.72: HighLevel $9.72 and $250.00, Remitly $480.00 and $150.00) are December costs, not November. The Dec 1 partner draws (Smarty $1,000.00, Tom $500.00) were paid from November profit and count as November draws (Smarty, Dec 17).",
+    "nov_draws_detail": {
+      "november_statement_draws": {
+        "smarty": 6350.0,
+        "tom": 2300.0
+      },
+      "dec1_draws_counted_as_november": {
+        "smarty": 1000.0,
+        "tom": 500.0
+      }
+    },
+    "over_draw_note": "November over-draws are shown separately and are not netted against the December split. Before the Dec 1 draws were moved, November over-draws were Smarty $59.75 and Tom $9.76."
   },
   "active_mrr": {
     "headline_ex_1_dollar": 16619.16,
@@ -1011,14 +1025,14 @@
     "note": "CRM is one total. The per-rate split is not shown."
   },
   "december_cash": {
-    "as_of": "Thursday, December 17, 2026, 3:30 AM America/New_York",
+    "as_of": "Thursday, December 17, 2026, 8:45 AM America/New_York",
     "period": "Dec 1 to Dec 16, 2026 (TD x8215 transaction export; no December statement yet)",
     "td_balance_dec16": 2792.47,
     "td_balance_check": "Matches. Nov statement end $3,329.02 + Dec 1 to 16 rows = $2,792.47, the balance Smarty reported.",
     "nov30_statement_balance": 3329.02,
-    "deposits": 12189.26,
-    "deposits_note": "All Stripe payouts. The $70 overdraft fee on Dec 14 was refunded Dec 15; both are left out.",
-    "operating_expenses": 10425.81,
+    "deposits": 12157.86,
+    "deposits_note": "Stripe payouts. The $31.40 Stripe transfer on Dec 14 is a GHL refund (Smarty, Dec 17): taken out of deposits and netted against GHL expense. The $70 overdraft fee on Dec 14 was refunded Dec 15; both are left out.",
+    "operating_expenses": 10394.41,
     "expenses": [
       {
         "label": "GHL / HighLevel: AI Employee bill (Dec 4)",
@@ -1027,6 +1041,10 @@
       {
         "label": "GHL / HighLevel: wallet and other",
         "amount": 3635.79
+      },
+      {
+        "label": "GHL refund (Stripe transfer Dec 14), netted against GHL",
+        "amount": -31.4
       },
       {
         "label": "iList / Seller Assist vendor",
@@ -1052,16 +1070,6 @@
     "operating_profit_mtd": 1763.45,
     "draws": [
       {
-        "date": "2026-12-01",
-        "partner": "Tom",
-        "amount": 500.0
-      },
-      {
-        "date": "2026-12-01",
-        "partner": "Smarty",
-        "amount": 1000.0
-      },
-      {
         "date": "2026-12-07",
         "partner": "Smarty",
         "amount": 400.0
@@ -1073,33 +1081,35 @@
       }
     ],
     "draws_by_partner": {
-      "smarty": 1800.0,
-      "tom": 500.0
+      "smarty": 800.0,
+      "tom": 0.0
     },
-    "draws_note": "Draws are distributions, not expenses. Smarty CK x9917, Tom CK x7328.",
+    "draws_note": "Draws are distributions, not expenses. Smarty CK x9917, Tom CK x7328. The Dec 1 draws (Smarty $1,000.00, Tom $500.00) were paid from November profit and count as November draws (Smarty, Dec 17).",
     "forecast_window": "Dec 17 to Dec 31. Stripe renewals through Dec 30 (they reach TD by Dec 31); Dec 31 renewals land in January.",
     "forecast_basis": [
       "Stripe in transit $1,022.24 (posts Dec 17) and Stripe balance $315.75.",
-      "64 subscription renewals, $7,588.50 gross, $7,349.28 after card fees. Listing to Leads removed, paused and past due not counted (same rules as the 2026 forecast).",
+      "Subscription renewals Dec 17 to 30, $7,618.50 gross, $7,378.11 after card fees. Listing to Leads removed, paused and past due not counted (same rules as the 2026 forecast).",
+      "Bill Bexley counted as three subscriptions per Smarty (Dec 17): CRM $99.00 (Dec 22), Leads $129.00 and Seller Assist + Listing to Leads $109.00 (Dec 25). Stripe shows no active $129 Leads subscription for him.",
       "Wallet recharges at the December pace ($184.39 a day after fees); best uses the November pace ($286.96 a day).",
       "Worst takes off the December failure rate (7.18%) on renewals.",
-      "Costs: no Listing to Leads vendor charge (Listing to Leads is canceled, Smarty Dec 14 and Dec 17). HighLevel agency sub $536.76, GHL wallet run rate, Remitly, India partner, recurring software, affiliates. Ranges come from Oct and Nov actuals."
+      "Costs: no Listing to Leads vendor charge (Listing to Leads is canceled, Smarty Dec 14 and Dec 17). HighLevel agency sub $536.76, GHL wallet run rate, Remitly, India partner, recurring software, affiliates. Ranges come from Oct and Nov actuals.",
+      "Drawn this month: Smarty $800.00, Tom $0.00. The Dec 1 draws count as November draws. November over-draws are not netted against December."
     ],
     "cases": {
       "best": {
-        "profit": 10214.8,
-        "smarty": 7107.4,
-        "tom": 3107.4,
-        "smarty_remaining": 5307.4,
-        "tom_remaining": 2607.4,
-        "deposits_to_come": 12704.77,
+        "profit": 10243.63,
+        "smarty": 7121.82,
+        "tom": 3121.81,
+        "smarty_remaining": 6321.82,
+        "tom_remaining": 3121.81,
+        "deposits_to_come": 12733.6,
         "costs_to_come": 4253.42,
-        "dec31_td_before_remaining_draws": 11243.82,
-        "dec31_td_after_remaining_draws": 3329.02,
+        "dec31_td_before_remaining_draws": 11272.65,
+        "dec31_td_after_remaining_draws": 1829.02,
         "deposit_lines": {
           "in_transit": 1022.24,
           "stripe_balance": 315.75,
-          "renewals": 7349.28,
+          "renewals": 7378.11,
           "wallet": 4017.5
         },
         "cost_lines": {
@@ -1113,19 +1123,19 @@
         }
       },
       "expected": {
-        "profit": 6994.89,
-        "smarty": 5497.45,
-        "tom": 1497.44,
-        "smarty_remaining": 3697.45,
-        "tom_remaining": 997.44,
-        "deposits_to_come": 11268.76,
+        "profit": 7023.72,
+        "smarty": 5511.86,
+        "tom": 1511.86,
+        "smarty_remaining": 4711.86,
+        "tom_remaining": 1511.86,
+        "deposits_to_come": 11297.59,
         "costs_to_come": 6037.32,
-        "dec31_td_before_remaining_draws": 8023.91,
-        "dec31_td_after_remaining_draws": 3329.02,
+        "dec31_td_before_remaining_draws": 8052.74,
+        "dec31_td_after_remaining_draws": 1829.02,
         "deposit_lines": {
           "in_transit": 1022.24,
           "stripe_balance": 315.75,
-          "renewals": 7349.28,
+          "renewals": 7378.11,
           "wallet": 2581.49
         },
         "cost_lines": {
@@ -1139,19 +1149,19 @@
         }
       },
       "worst": {
-        "profit": 4345.07,
-        "smarty": 4172.54,
-        "tom": 172.53,
-        "smarty_remaining": 2372.54,
-        "tom_remaining": -327.47,
-        "deposits_to_come": 10644.63,
+        "profit": 4467.96,
+        "smarty": 4233.98,
+        "tom": 233.98,
+        "smarty_remaining": 3433.98,
+        "tom_remaining": 233.98,
+        "deposits_to_come": 10767.52,
         "costs_to_come": 8063.01,
-        "dec31_td_before_remaining_draws": 5374.09,
-        "dec31_td_after_remaining_draws": 3001.55,
+        "dec31_td_before_remaining_draws": 5496.98,
+        "dec31_td_after_remaining_draws": 1829.02,
         "deposit_lines": {
           "in_transit": 1022.24,
           "stripe_balance": 315.75,
-          "renewals": 6725.15,
+          "renewals": 6848.04,
           "wallet": 2581.49
         },
         "cost_lines": {
@@ -1165,6 +1175,44 @@
         }
       }
     },
-    "split_rule": "First $4,000 of monthly profit to Smarty, the rest 50/50, no carryforward. Under $4,000, all of it goes to Smarty."
+    "split_rule": "First $4,000 of monthly profit to Smarty, the rest 50/50, no carryforward. Under $4,000, all of it goes to Smarty.",
+    "ghl_refund_dec14": 31.4,
+    "november_draws_paid_dec1": [
+      {
+        "date": "2026-12-01",
+        "partner": "Smarty",
+        "amount": 1000.0
+      },
+      {
+        "date": "2026-12-01",
+        "partner": "Tom",
+        "amount": 500.0
+      }
+    ],
+    "sensitivity_bexley_stripe": {
+      "note": "If Bexley is counted only as Stripe shows today (CRM $99.00 + $109.00 after the CRM109 coupon; no active $129 Leads subscription), December profit is lower by the $129.00 Leads renewal less fees.",
+      "cases": {
+        "worst": {
+          "profit": 4351.97,
+          "smarty": 4175.99,
+          "tom": 175.98
+        },
+        "expected": {
+          "profit": 6898.76,
+          "smarty": 5449.38,
+          "tom": 1449.38
+        },
+        "best": {
+          "profit": 10118.67,
+          "smarty": 7059.34,
+          "tom": 3059.33
+        }
+      }
+    },
+    "november_over_draws_flag": {
+      "smarty": 1059.75,
+      "tom": 509.76,
+      "note": "November over-draws, shown separately. Not deducted from the December shares."
+    }
   }
 }

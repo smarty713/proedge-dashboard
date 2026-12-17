@@ -9,9 +9,10 @@
     "Failed dollars are historical failed volume, not money owed. Anyone currently paying owes nothing for older periods.",
     "December forecast: live Stripe subscriptions renewing Dec 14 to Dec 31 at the last billed amount. Listing to Leads removed (L2L share dropped from bundles). Paused and past-due subscriptions not counted, except one past-due subscription confirmed as renewing, counted at its $79.00 subscription price.",
     "GHL invoice payments (Payment for invoice) are Services revenue. TD Venmo and PayPal debits are affiliate payouts, except the India partner PayPal payments, which are Seller Lead Engine cost of goods.",
-    "Cash is from TD Bank operating account x8215 statements, Jan to Nov. December (Dec 1 to 16) is from a TD transaction export, not a statement, and is not in the Jan to Nov totals. A $70 overdraft fee on Dec 14 was refunded Dec 15.",
+    "Cash is from TD Bank operating account x8215 statements, Jan to Nov. December (Dec 1 to 16) is from a TD transaction export, not a statement, and is not in the Jan to Nov totals. A $70 overdraft fee on Dec 14 was refunded Dec 15. The $31.40 Stripe transfer on Dec 14 is a GHL refund, taken out of December deposits and netted against GHL (Smarty, Dec 17).",
     "December actual includes the BPO partner payment for December active users, $1,962.00, collected Dec 15 and counted in CRM. It was not in the December forecast, so the forecast is unchanged.",
-    "Cash deposits exclude a $500.00 owner contribution (January), shown on its own line. A $77.76 vendor credit from Dubb (May) reduces software expense. Software includes Overall Agent development charges; AI Employee cost includes an AI Employee subscription paid by ACH."
+    "Cash deposits exclude a $500.00 owner contribution (January), shown on its own line. A $77.76 vendor credit from Dubb (May) reduces software expense. Software includes Overall Agent development charges; AI Employee cost includes an AI Employee subscription paid by ACH.",
+    "Smarty, Dec 17: the $970.07 of wallet recharges on the SmartytheRealtor / Smarty Home Solutions sub-accounts is Agent Recharge revenue. It stays in revenue; net collected is unchanged."
   ],
   "product_lines": [
     {
@@ -904,12 +905,12 @@
         "source": "TD x8215 transaction export, Dec 1 to Dec 16 (no statement yet)",
         "as_of": "2026-12-16",
         "beginning_balance": 3329.02,
-        "deposits_stripe_payouts": 12189.26,
+        "deposits_stripe_payouts": 12157.86,
         "deposits_other": 70.0,
         "owner_contribution": 0.0,
-        "deposits_total": 12259.26,
+        "deposits_total": 12227.86,
         "outflows": {
-          "ghl": 5562.31,
+          "ghl": 5530.91,
           "ai_employee_cost": 0.0,
           "vendor_sa": 2843.0,
           "vendor_l2l": 0.0,
@@ -921,7 +922,7 @@
           "other_operating": 125.09,
           "stripe_debits": 0.0
         },
-        "operating_outflows": 10495.81,
+        "operating_outflows": 10464.41,
         "ending_balance": 2792.47
       }
     ],

@@ -1127,20 +1127,20 @@ function adaptCloseout(d){
       expected_cash_label:"November cash profit",
       expected_cash_best:nc.cases.best.cash_profit,
       expected_cash_worst:nc.cases.worst.cash_profit,
-      hero_note:"Deposits "+usd(nc.nov_deposits)+". Operating expenses "+usd(nc.nov_operating_expenses)+". Operating profit "+usd(nc.nov_operating_profit)+". Draws "+usd(nc.nov_draws)+". Derived TD balance "+usd(nc.td_balance_derived_nov30)+". Stripe in transit "+usd(nc.stripe_in_transit)+". Active MRR "+usd(mrr.headline_ex_1_dollar)+" from "+mrr.paying_people_ex_1+" people. Paying CRM "+usd(mrr.crm_one_total)+" from "+mrr.crm_customers+" people, one combined total.",
+      hero_note:"Deposits "+usd(nc.nov_deposits)+". Operating expenses "+usd(nc.nov_operating_expenses)+". Operating profit "+usd(nc.nov_operating_profit)+". Draws "+usd(nc.nov_draws)+". Nov 30 TD balance "+usd(nc.td_balance_derived_nov30)+". Stripe in transit "+usd(nc.stripe_in_transit)+". Active MRR "+usd(mrr.headline_ex_1_dollar)+" from "+mrr.paying_people_ex_1+" people. Paying CRM "+usd(mrr.crm_one_total)+" from "+mrr.crm_customers+" people, one combined total.",
       accrual_view:"Counting November collections that land in December, profit is "+usd(exp.collected_basis_profit)+" (Smarty "+usd(exp.collected_basis_split.smarty)+", Tom "+usd(exp.collected_basis_split.tom)+").",
       owed:(d.failed_plans&&d.failed_plans.owed_total)||0
     },
     cash_runway:{
       balance:nc.td_balance_derived_nov30,
       balance_label:"TD balance",
-      balance_note:"Derived Nov 30 balance, from $1,063 on Nov 22 plus later rows. Not a bank statement balance.",
+      balance_note:"TD November statement ending balance.",
       best_low:nc.cases.best.nov30_before_further_draws,
       best_low_label:"Before Nov 30 draws",
       best_low_note:"Same on best, expected, and worst.",
       expected_low:nc.td_balance_derived_nov30,
       expected_low_label:"After Nov 30 draws",
-      expected_low_note:"Derived ending balance.",
+      expected_low_note:"TD November statement ending balance.",
       worst_low:nc.stripe_in_transit,
       worst_low_label:"Stripe in transit",
       worst_low_note:"November share "+usd(nc.stripe_in_transit_november_share)+". December share "+usd(nc.stripe_in_transit_december_share)+".",
@@ -1148,7 +1148,7 @@ function adaptCloseout(d){
       payout_note:"Operating expenses "+usd(nc.nov_operating_expenses)+": "+groupText+"."
     },
     products:products,
-    products_note:"Customer and MRR figures refreshed Dec 14 from Stripe. December BPO partner payment of $1,962.00 collected Dec 15 (one-off charge, not part of Active MRR). Seller Assist and Listing to Leads counts use the Nov 11 vendor lists. November cash figures are from the Dec 1 closeout.",
+    products_note:"Customer and MRR figures refreshed Dec 14 from Stripe. December BPO partner payment of $1,962.00 collected Dec 15 (one-off charge, not part of Active MRR). Seller Assist and Listing to Leads counts use the Nov 11 vendor lists. November cash figures are restated from the TD November statement (Dec 17).",
     unique_customers:(d.unique_customers&&d.unique_customers.count)||0,
     unique_customer_note:(d.unique_customers&&d.unique_customers.count_note)||"",
     customer_status:[
