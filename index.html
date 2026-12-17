@@ -1166,16 +1166,46 @@ function adaptCloseout(d){
     snapshots:null
   };
 }
+function decemberCashHTML(raw){
+  const dc=raw&&raw.december_cash;
+  if(!dc) return "";
+  const money=n=>(n===null||n===undefined)?"":usd(n);
+  const exp=(dc.expenses||[]).map(e=>"<tr><th>"+esc(e.label)+"</th><td>"+money(e.amount)+"</td></tr>").join("");
+  const draws=(dc.draws||[]).map(d=>"<tr><th>"+esc(d.date)+"</th><td>"+esc(d.partner)+"</td><td>"+money(d.amount)+"</td></tr>").join("");
+  const ids=["worst","expected","best"];
+  const lab={worst:"Worst",expected:"Expected",best:"Best"};
+  const cs=dc.cases||{};
+  const row=(label,key)=>"<tr><th>"+esc(label)+"</th>"+ids.map(i=>"<td>"+money(cs[i]&&cs[i][key])+"</td>").join("")+"</tr>";
+  const caseTable="<table><thead><tr><th>Through Dec 31</th>"+ids.map(i=>"<th>"+lab[i]+"</th>").join("")+"</tr></thead><tbody>"+
+    row("Deposits still to land","deposits_to_come")+row("Costs still to hit","costs_to_come")+row("December profit","profit")+
+    row("Smarty share","smarty")+row("Tom share","tom")+row("Smarty left to draw","smarty_remaining")+row("Tom left to draw","tom_remaining")+
+    row("TD Dec 31, before those draws","dec31_td_before_remaining_draws")+row("TD Dec 31, after those draws","dec31_td_after_remaining_draws")+"</tbody></table>";
+  const basis=(dc.forecast_basis||[]).map(b=>"<p class=\"fine\">"+esc(b)+"</p>").join("");
+  const db=dc.draws_by_partner||{};
+  return "<section class=\"panel\" id=\"december-cash\"><p class=\"kicker\">December to date</p><h2>December cash and split</h2>"+
+    "<p class=\"lede\">"+esc(dc.period||"")+"</p>"+
+    "<div class=\"xfer\"><table><tbody><tr><th>Deposits</th><td>"+money(dc.deposits)+"</td></tr>"+exp+
+    "<tr class=\"total\"><th>Operating expenses</th><td>"+money(dc.operating_expenses)+"</td></tr>"+
+    "<tr class=\"total\"><th>Operating profit to date</th><td>"+money(dc.operating_profit_mtd)+"</td></tr>"+
+    "<tr><th>TD balance Dec 16</th><td>"+money(dc.td_balance_dec16)+"</td></tr></tbody></table></div>"+
+    "<p class=\"fine\">"+esc(dc.deposits_note||"")+" "+esc(dc.td_balance_check||"")+"</p>"+
+    "<h2 style=\"margin-top:18px\">Draws this month</h2><div class=\"xfer\"><table><thead><tr><th>Date</th><th>Partner</th><th>Amount</th></tr></thead><tbody>"+draws+
+    "<tr class=\"total\"><th>Total</th><td>Smarty "+money(db.smarty)+", Tom "+money(db.tom)+"</td><td>"+money((db.smarty||0)+(db.tom||0))+"</td></tr></tbody></table></div>"+
+    "<p class=\"fine\">"+esc(dc.draws_note||"")+"</p>"+
+    "<h2 style=\"margin-top:18px\">December forecast and split</h2><p class=\"lede\">"+esc(dc.forecast_window||"")+"</p><div class=\"xfer\">"+caseTable+"</div>"+
+    "<p class=\"note\">"+esc(dc.split_rule||"")+"</p>"+basis+"</section>";
+}
 async function render(){
   const root=document.getElementById("dashboard");
   try{
-    const current=adaptCloseout(await fetchJson("data/current.json"));
+    const raw=await fetchJson("data/current.json");
+    const current=adaptCloseout(raw);
     const history=await loadHistory(current);
     let chartsReady=true;
     try{await loadChartJs();}catch(e){chartsReady=false;}
     dropCharts();
     document.getElementById("top").innerHTML=headerHTML(current);
-    root.innerHTML=kpisHTML(current)+tieHTML(current)+partnerRevenueHTML(current)+runwayHTML(current)+splitHTML(current)+productChartHTML()+productCardsHTML(current)+statusHTML(current)+trendHTML(current)+weeklyActualsHTML(current);
+    root.innerHTML=decemberCashHTML(raw)+kpisHTML(current)+tieHTML(current)+partnerRevenueHTML(current)+runwayHTML(current)+splitHTML(current)+productChartHTML()+productCardsHTML(current)+statusHTML(current)+trendHTML(current)+weeklyActualsHTML(current);
     const foot=document.getElementById("foot");
     if(foot) foot.textContent=current.company||"";
     try{paintCharts(current,history,chartsReady);}

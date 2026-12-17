@@ -1,6 +1,6 @@
 {
   "title": "SP Smart Business Solutions LLC - 2026 Review",
-  "generated_at": "2026-12-16 03:26 ET",
+  "generated_at": "2026-12-17 03:11 ET",
   "period": "Jan 1 to Dec 14, 2026, plus the Dec 15 BPO partner payment (December is month to date plus forecast)",
   "notes": [
     "Revenue is Stripe collections, deduplicated by person, month and product. Failed payments are counted once per person, month and product; a later payment in the same month cancels the failure.",
@@ -9,7 +9,7 @@
     "Failed dollars are historical failed volume, not money owed. Anyone currently paying owes nothing for older periods.",
     "December forecast: live Stripe subscriptions renewing Dec 14 to Dec 31 at the last billed amount. Listing to Leads removed (L2L share dropped from bundles). Paused and past-due subscriptions not counted, except one past-due subscription confirmed as renewing, counted at its $79.00 subscription price.",
     "GHL invoice payments (Payment for invoice) are Services revenue. TD Venmo and PayPal debits are affiliate payouts, except the India partner PayPal payments, which are Seller Lead Engine cost of goods.",
-    "Cash is from TD Bank operating account x8215 statements. December has no statement yet.",
+    "Cash is from TD Bank operating account x8215 statements, Jan to Nov. December (Dec 1 to 16) is from a TD transaction export, not a statement, and is not in the Jan to Nov totals. A $70 overdraft fee on Dec 14 was refunded Dec 15.",
     "December actual includes the BPO partner payment for December active users, $1,962.00, collected Dec 15 and counted in CRM. It was not in the December forecast, so the forecast is unchanged.",
     "Cash deposits exclude a $500.00 owner contribution (January), shown on its own line. A $77.76 vendor credit from Dubb (May) reduces software expense. Software includes Overall Agent development charges; AI Employee cost includes an AI Employee subscription paid by ACH."
   ],
@@ -899,9 +899,30 @@
       },
       {
         "month": "2026-12",
-        "label": "Dec",
-        "status": "missing",
-        "note": "No TD statement yet (month in progress). Not filled in."
+        "label": "Dec 1 to 16",
+        "status": "partial",
+        "source": "TD x8215 transaction export, Dec 1 to Dec 16 (no statement yet)",
+        "as_of": "2026-12-16",
+        "beginning_balance": 3329.02,
+        "deposits_stripe_payouts": 12189.26,
+        "deposits_other": 70.0,
+        "owner_contribution": 0.0,
+        "deposits_total": 12259.26,
+        "outflows": {
+          "ghl": 5562.31,
+          "ai_employee_cost": 0.0,
+          "vendor_sa": 2843.0,
+          "vendor_l2l": 0.0,
+          "vendor_other": 0.0,
+          "india_partner": 0.0,
+          "virtual_team": 630.0,
+          "software": 933.32,
+          "affiliate": 402.09,
+          "other_operating": 125.09,
+          "stripe_debits": 0.0
+        },
+        "operating_outflows": 10495.81,
+        "ending_balance": 2792.47
       }
     ],
     "reported_balance_points": [
@@ -910,6 +931,13 @@
         "time": "12:57 PM ET",
         "balance": 473.82,
         "sign": "positive (confirmed by Smarty)",
+        "source": "Reported by Smarty, not a statement"
+      },
+      {
+        "date": "2026-12-16",
+        "time": "end of day",
+        "balance": 2792.47,
+        "sign": "positive (reported by Smarty Dec 17; matches the TD export)",
         "source": "Reported by Smarty, not a statement"
       }
     ],

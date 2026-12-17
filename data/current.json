@@ -1,9 +1,9 @@
 {
   "title": "SP Smart Business Solutions LLC \u2014 Business health dashboard",
-  "version": "1.4-proposed-2026-12-16",
+  "version": "1.5-proposed-2026-12-17",
   "refresh": "weekly",
-  "as_of": "Wednesday, December 16, 2026, 3:27 AM America/New_York",
-  "as_of_iso": "2026-12-16T03:27:51-05:00",
+  "as_of": "Thursday, December 17, 2026, 3:30 AM America/New_York",
+  "as_of_iso": "2026-12-17T03:30:00-05:00",
   "timezone": "America/New_York",
   "account": "acct_1Oz0mOExZ4v4AJs5",
   "read_only": true,
@@ -16,7 +16,8 @@
     "Past due covers Sep 14 to Dec 14, 2026. Fresh Start: a later successful charge, including a manual charge with no invoice, counts as paid. Owed is the latest open invoice on each live past-due subscription; older open invoices are reference only and are never voided. $1 seats are not in the past-due list.",
     "One Seller Assist account counted as canceled on Dec 10 is renewing, per Smarty on Dec 14. It is counted again as a customer, and its past-due $79 is on the past-due list.",
     "Partner draws are distributions, not expenses. November draws: Smarty $6,350.00 (CK x9917), Tom $2,300.00 (CK x7328).",
-    "Nov 30 TD balance $2,205.55 is derived from the confirmed Nov 22 $1,063 plus the Nov 23 to 30 statement rows. The statement has no running-balance column."
+    "Nov 30 TD balance $2,205.55 is derived from the confirmed Nov 22 $1,063 plus the Nov 23 to 30 statement rows. The statement has no running-balance column.",
+    "Dec 17: December cash to date from the TD x8215 export (Dec 1 to 16), draws by partner, and the December profit forecast and split. November closeout is unchanged and still shown."
   ],
   "sections": [
     {
@@ -1008,5 +1009,162 @@
     "crm_one_total": 8754.33,
     "crm_customers": 67,
     "note": "CRM is one total. The per-rate split is not shown."
+  },
+  "december_cash": {
+    "as_of": "Thursday, December 17, 2026, 3:30 AM America/New_York",
+    "period": "Dec 1 to Dec 16, 2026 (TD x8215 transaction export; no December statement yet)",
+    "td_balance_dec16": 2792.47,
+    "td_balance_check": "Matches. Nov statement end $3,329.02 + Dec 1 to 16 rows = $2,792.47, the balance Smarty reported.",
+    "nov30_statement_balance": 3329.02,
+    "deposits": 12189.26,
+    "deposits_note": "All Stripe payouts. The $70 overdraft fee on Dec 14 was refunded Dec 15; both are left out.",
+    "operating_expenses": 10425.81,
+    "expenses": [
+      {
+        "label": "GHL / HighLevel: AI Employee bill (Dec 4)",
+        "amount": 1926.52
+      },
+      {
+        "label": "GHL / HighLevel: wallet and other",
+        "amount": 3635.79
+      },
+      {
+        "label": "iList / Seller Assist vendor",
+        "amount": 2843.0
+      },
+      {
+        "label": "Virtual Team (Remitly)",
+        "amount": 630.0
+      },
+      {
+        "label": "Software, subscriptions and dev",
+        "amount": 933.32
+      },
+      {
+        "label": "Affiliate payouts (PayPal)",
+        "amount": 402.09
+      },
+      {
+        "label": "Other operating (bank fee, postage, one-time food)",
+        "amount": 55.09
+      }
+    ],
+    "operating_profit_mtd": 1763.45,
+    "draws": [
+      {
+        "date": "2026-12-01",
+        "partner": "Tom",
+        "amount": 500.0
+      },
+      {
+        "date": "2026-12-01",
+        "partner": "Smarty",
+        "amount": 1000.0
+      },
+      {
+        "date": "2026-12-07",
+        "partner": "Smarty",
+        "amount": 400.0
+      },
+      {
+        "date": "2026-12-14",
+        "partner": "Smarty",
+        "amount": 400.0
+      }
+    ],
+    "draws_by_partner": {
+      "smarty": 1800.0,
+      "tom": 500.0
+    },
+    "draws_note": "Draws are distributions, not expenses. Smarty CK x9917, Tom CK x7328.",
+    "forecast_window": "Dec 17 to Dec 31. Stripe renewals through Dec 30 (they reach TD by Dec 31); Dec 31 renewals land in January.",
+    "forecast_basis": [
+      "Stripe in transit $1,022.24 (posts Dec 17) and Stripe balance $315.75.",
+      "64 subscription renewals, $7,588.50 gross, $7,349.28 after card fees. Listing to Leads removed, paused and past due not counted (same rules as the 2026 forecast).",
+      "Wallet recharges at the December pace ($184.39 a day after fees); best uses the November pace ($286.96 a day).",
+      "Worst takes off the December failure rate (7.18%) on renewals.",
+      "Costs: Listing to Leads vendor $750 (L2L stays for December), HighLevel agency sub $536.76, GHL wallet run rate, Remitly, India partner, recurring software, affiliates. Ranges come from Oct and Nov actuals."
+    ],
+    "cases": {
+      "best": {
+        "profit": 9464.8,
+        "smarty": 6732.4,
+        "tom": 2732.4,
+        "smarty_remaining": 4932.4,
+        "tom_remaining": 2232.4,
+        "deposits_to_come": 12704.77,
+        "costs_to_come": 5003.42,
+        "dec31_td_before_remaining_draws": 10493.82,
+        "dec31_td_after_remaining_draws": 3329.02,
+        "deposit_lines": {
+          "in_transit": 1022.24,
+          "stripe_balance": 315.75,
+          "renewals": 7349.28,
+          "wallet": 4017.5
+        },
+        "cost_lines": {
+          "l2l_vendor": 750.0,
+          "ghl_agency_sub": 536.76,
+          "ghl_wallet": 2436.22,
+          "remitly": 480.0,
+          "india": 664.35,
+          "software": 136.09,
+          "affiliates": 0.0
+        }
+      },
+      "expected": {
+        "profit": 6244.89,
+        "smarty": 5122.45,
+        "tom": 1122.44,
+        "smarty_remaining": 3322.45,
+        "tom_remaining": 622.44,
+        "deposits_to_come": 11268.76,
+        "costs_to_come": 6787.32,
+        "dec31_td_before_remaining_draws": 7273.91,
+        "dec31_td_after_remaining_draws": 3329.02,
+        "deposit_lines": {
+          "in_transit": 1022.24,
+          "stripe_balance": 315.75,
+          "renewals": 7349.28,
+          "wallet": 2581.49
+        },
+        "cost_lines": {
+          "l2l_vendor": 750.0,
+          "ghl_agency_sub": 536.76,
+          "ghl_wallet": 2727.12,
+          "remitly": 480.0,
+          "india": 1328.7,
+          "software": 136.09,
+          "affiliates": 828.65
+        }
+      },
+      "worst": {
+        "profit": 3595.07,
+        "smarty": 3595.07,
+        "tom": 0.0,
+        "smarty_remaining": 1795.07,
+        "tom_remaining": -500.0,
+        "deposits_to_come": 10644.63,
+        "costs_to_come": 8813.01,
+        "dec31_td_before_remaining_draws": 4624.09,
+        "dec31_td_after_remaining_draws": 2829.02,
+        "deposit_lines": {
+          "in_transit": 1022.24,
+          "stripe_balance": 315.75,
+          "renewals": 6725.15,
+          "wallet": 2581.49
+        },
+        "cost_lines": {
+          "l2l_vendor": 750.0,
+          "ghl_agency_sub": 536.76,
+          "ghl_wallet": 3525.18,
+          "remitly": 630.0,
+          "india": 1328.7,
+          "software": 252.29,
+          "affiliates": 1790.08
+        }
+      }
+    },
+    "split_rule": "First $4,000 of monthly profit to Smarty, the rest 50/50, no carryforward. Under $4,000, all of it goes to Smarty."
   }
 }
