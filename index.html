@@ -1188,6 +1188,8 @@ function decemberCashHTML(raw){
     "<tr class=\"total\"><th>Operating expenses</th><td>"+money(dc.operating_expenses)+"</td></tr>"+
     "<tr class=\"total\"><th>Operating profit to date</th><td>"+money(dc.operating_profit_mtd)+"</td></tr>"+
     "<tr><th>TD balance Dec 16</th><td>"+money(dc.td_balance_dec16)+"</td></tr></tbody></table></div>"+
+    (dc.td_balance_dec27==null?"":"<div class=\"xfer\"><table><tbody><tr><th>TD balance Dec 27</th><td>"+money(dc.td_balance_dec27)+"</td></tr>"+(dc.incoming?"<tr><th>"+esc(dc.incoming.label||"Incoming (pending, not yet in TD)")+"</th><td>"+money(dc.incoming.amount)+"</td></tr>":"")+"</tbody></table></div><p class=\"fine\">"+esc(dc.td_balance_dec27_note||"")+" "+esc((dc.incoming&&dc.incoming.note)||"")+"</p>")+
+
     "<p class=\"fine\">"+esc(dc.deposits_note||"")+" "+esc(dc.td_balance_check||"")+"</p>"+
     "<h2 style=\"margin-top:18px\">Draws this month</h2><div class=\"xfer\"><table><thead><tr><th>Date</th><th>Partner</th><th>Amount</th></tr></thead><tbody>"+draws+
     "<tr class=\"total\"><th>Total</th><td>Smarty "+money(db.smarty)+", Tom "+money(db.tom)+"</td><td>"+money((db.smarty||0)+(db.tom||0))+"</td></tr></tbody></table></div>"+
@@ -1283,7 +1285,7 @@ function review2026HTML(data){
   const failRows=(data.failed_by_month||[]).map(m=>`<tr><th>${esc(m.label)}</th><td>${esc(m.failed_count)}</td><td>${cellMoney(m.failed_dollars)}</td><td>${esc(m.failed_count_customer_now_paying)}</td><td>${cellMoney(m.failed_dollars_customer_now_paying)}</td></tr>`).join("");
   const failed=`<section class="panel"><p class="kicker">Collections</p><h2>Failed payments by month</h2><p class="lede">Failed dollars are historical failed volume, not money owed.</p><div class="xfer"><table><thead><tr><th>Month</th><th>Failed count</th><th>Failed dollars</th><th>Customer now paying (count)</th><th>Customer now paying (dollars)</th></tr></thead><tbody>${failRows}</tbody></table></div><div class="chart-box" role="img" aria-label="Bar chart of failed payments by month."><canvas id="reviewFailedChart"></canvas></div></section>`;
   const custRows=(data.customers_by_month||[]).map(m=>`<tr><th>${esc(m.label)}</th><td>${esc(m.paying_customers)}</td><td>${esc(m.gained)}</td><td>${esc(m.lost)}</td></tr>`).join("");
-  const customers=`<section class="panel"><p class="kicker">Customers</p><h2>Customers by month</h2><div class="xfer"><table><thead><tr><th>Month</th><th>Paying</th><th>Gained</th><th>Lost</th></tr></thead><tbody>${custRows}</tbody></table></div></section>`;
+  const customers=`<section class="panel"><p class="kicker">Customers</p><h2>Customers by month</h2>${data.customers_note?`<p class="lede">${esc(data.customers_note)}</p>`:""}<div class="xfer"><table><thead><tr><th>Month</th><th>Paying</th><th>Gained</th><th>Lost</th></tr></thead><tbody>${custRows}</tbody></table></div></section>`;
   const actual=dec.actual_to_date_net_by_product||{};
   const forecast=dec.forecast_by_product||{};
   const decRows=lines.map(l=>{

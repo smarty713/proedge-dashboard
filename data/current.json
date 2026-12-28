@@ -18,7 +18,8 @@
     "Partner draws are distributions, not expenses. November draws: Smarty $7,350.00 (CK x9917), Tom $2,800.00 (CK x7328), including the Dec 1 draws (Smarty $1,000.00, Tom $500.00) paid from November profit.",
     "Nov 30 TD balance $3,329.02 is the TD November statement ending balance.",
     "Dec 17: December cash to date from the TD x8215 export (Dec 1 to 16), draws by partner, and the December profit forecast and split. November closeout restated Dec 17 (see next note).",
-    "Dec 17, Smarty answers: November restated (profit $8,580.49; shares Smarty $6,290.25, Tom $2,290.24; draws Smarty $7,350.00, Tom $2,800.00). The $31.40 Stripe transfer on Dec 14 is a GHL refund, netted against GHL expense. Bexley forecast as three subscriptions, $337.00. The $970.07 of SmartytheRealtor / Smarty Home Solutions wallet recharges is Agent Recharge revenue and stays in revenue."
+    "Dec 17, Smarty answers: November restated (profit $8,580.49; shares Smarty $6,290.25, Tom $2,290.24; draws Smarty $7,350.00, Tom $2,800.00). The $31.40 Stripe transfer on Dec 14 is a GHL refund, netted against GHL expense. Bexley forecast as three subscriptions, $337.00. The $970.07 of SmartytheRealtor / Smarty Home Solutions wallet recharges is Agent Recharge revenue and stays in revenue.",
+    "Dec 27: TD x8215 balance -$79.01 (reported and confirmed by Smarty). Incoming $2,575.03 is a Stripe payout in transit, not yet in TD; it matches Stripe exactly. December figures to Dec 16 and the December forecast are unchanged from Dec 17."
   ],
   "sections": [
     {
@@ -1213,6 +1214,17 @@
       "smarty": 1059.75,
       "tom": 509.76,
       "note": "November over-draws, shown separately. Not deducted from the December shares."
+    },
+    "td_balance_dec27": -79.01,
+    "td_balance_dec27_note": "TD x8215 balance on Sunday, Dec 27, 2026, reported and confirmed by Smarty as the real current balance. Not a statement.",
+    "incoming": {
+      "amount": 2575.03,
+      "label": "Incoming (pending, not yet in TD)",
+      "status": "Stripe payout in transit",
+      "stripe_payout_created": "Sunday, Dec 27, 2026, 7:07 PM ET",
+      "stripe_arrival_date": "Sunday, Dec 27, 2026",
+      "note": "Matches Stripe exactly: one payout of $2,575.03, status in transit, created Dec 27, 7:07 PM ET, Stripe arrival date Dec 27. Not yet posted to TD x8215 (Smarty, Dec 27). Stripe pending balance is $9.69 more (available Dec 28, 7:00 PM ET); it is not part of this payout. Stripe available balance $0.00.",
+      "stripe_pending_balance_not_included": 9.69
     }
   }
 }
