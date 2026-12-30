@@ -2,7 +2,7 @@
   "title": "SP Smart Business Solutions LLC \u2014 Business health dashboard",
   "version": "1.6-proposed-2026-12-17",
   "refresh": "weekly",
-  "as_of": "Thursday, December 17, 2026, 8:45 AM America/New_York",
+  "as_of": "Wednesday, December 30, 2026, 5:12 AM America/New_York",
   "as_of_iso": "2026-12-17T08:45:00-05:00",
   "timezone": "America/New_York",
   "account": "acct_1Oz0mOExZ4v4AJs5",
@@ -19,7 +19,8 @@
     "Nov 30 TD balance $3,329.02 is the TD November statement ending balance.",
     "Dec 17: December cash to date from the TD x8215 export (Dec 1 to 16), draws by partner, and the December profit forecast and split. November closeout restated Dec 17 (see next note).",
     "Dec 17, Smarty answers: November restated (profit $8,580.49; shares Smarty $6,290.25, Tom $2,290.24; draws Smarty $7,350.00, Tom $2,800.00). The $31.40 Stripe transfer on Dec 14 is a GHL refund, netted against GHL expense. Bexley forecast as three subscriptions, $337.00. The $970.07 of SmartytheRealtor / Smarty Home Solutions wallet recharges is Agent Recharge revenue and stays in revenue.",
-    "Dec 27: TD x8215 balance -$79.01 (reported and confirmed by Smarty). Incoming $2,575.03 is a Stripe payout in transit, not yet in TD; it matches Stripe exactly. December figures to Dec 16 and the December forecast are unchanged from Dec 17."
+    "Dec 27: TD x8215 balance -$79.01 (reported and confirmed by Smarty). Incoming $2,575.03 is a Stripe payout in transit, not yet in TD; it matches Stripe exactly. December figures to Dec 16 and the December forecast are unchanged from Dec 17.",
+    "Dec 30: December cash to date from the TD x8215 export, Dec 1 to 30. Deposits $21,756.43, operating expenses $15,959.96, operating profit $5,796.47. TD x8215 balance $1,325.49 at 5:12 AM ET Dec 30, reported by Smarty; matches the export. The $2,575.03 Stripe payout landed Dec 28. December draws: Smarty $5,800.00, Tom $500.00. The December forecast is not updated."
   ],
   "sections": [
     {
@@ -1026,14 +1027,14 @@
     "note": "CRM is one total. The per-rate split is not shown."
   },
   "december_cash": {
-    "as_of": "Thursday, December 17, 2026, 8:45 AM America/New_York",
-    "period": "Dec 1 to Dec 16, 2026 (TD x8215 transaction export; no December statement yet)",
+    "as_of": "Wednesday, December 30, 2026, 5:12 AM America/New_York",
+    "period": "Dec 1 to Dec 30, 2026 (TD x8215 transaction export sent by Smarty Dec 30; no December statement yet)",
     "td_balance_dec16": 2792.47,
-    "td_balance_check": "Matches. Nov statement end $3,329.02 + Dec 1 to 16 rows = $2,792.47, the balance Smarty reported.",
+    "td_balance_check": "Matches. Nov 30 statement end $3,329.02 + Dec 1 to 30 rows = $1,325.49, the balance Smarty reported at 5:12 AM ET Dec 30.",
     "nov30_statement_balance": 3329.02,
-    "deposits": 12157.86,
-    "deposits_note": "Stripe payouts. The $31.40 Stripe transfer on Dec 14 is a GHL refund (Smarty, Dec 17): taken out of deposits and netted against GHL expense. The $70 overdraft fee on Dec 14 was refunded Dec 15; both are left out.",
-    "operating_expenses": 10394.41,
+    "deposits": 21756.43,
+    "deposits_note": "Stripe payouts, Dec 1 to 30. The $31.40 Stripe transfer on Dec 14 is a GHL refund (Smarty, Dec 17): taken out of deposits and netted against GHL expense. The $70 overdraft fee on Dec 14 was refunded Dec 15; both are left out. The $252.45 WAVV refund on Dec 29 is netted against software, not counted as a deposit. The Dec 16 HighLevel $10.80 charge in the Dec 16 export is dated Dec 30 in this export.",
+    "operating_expenses": 15959.96,
     "expenses": [
       {
         "label": "GHL / HighLevel: AI Employee bill (Dec 4)",
@@ -1041,7 +1042,11 @@
       },
       {
         "label": "GHL / HighLevel: wallet and other",
-        "amount": 3635.79
+        "amount": 5574.56
+      },
+      {
+        "label": "GHL / HighLevel: agency subscription (Dec 28)",
+        "amount": 536.76
       },
       {
         "label": "GHL refund (Stripe transfer Dec 14), netted against GHL",
@@ -1052,23 +1057,35 @@
         "amount": 2843.0
       },
       {
+        "label": "Listing to Leads vendor (Dec 22)",
+        "amount": 750.0
+      },
+      {
+        "label": "India partner COGS, Seller Lead Engine (Dec 18)",
+        "amount": 1290.0
+      },
+      {
         "label": "Virtual Team (Remitly)",
-        "amount": 630.0
+        "amount": 1260.0
       },
       {
         "label": "Software, subscriptions and dev",
-        "amount": 933.32
+        "amount": 1565.95
+      },
+      {
+        "label": "WAVV refund (Dec 29), netted against software",
+        "amount": -252.45
       },
       {
         "label": "Affiliate payouts (PayPal)",
         "amount": 402.09
       },
       {
-        "label": "Other operating (bank fee, postage, one-time food)",
-        "amount": 55.09
+        "label": "Other operating (bank fees, postage, one-time food)",
+        "amount": 94.93
       }
     ],
-    "operating_profit_mtd": 1763.45,
+    "operating_profit_mtd": 5796.47,
     "draws": [
       {
         "date": "2026-12-07",
@@ -1079,13 +1096,33 @@
         "date": "2026-12-14",
         "partner": "Smarty",
         "amount": 400.0
+      },
+      {
+        "date": "2026-12-17",
+        "partner": "Smarty",
+        "amount": 1000.0
+      },
+      {
+        "date": "2026-12-23",
+        "partner": "Smarty",
+        "amount": 2000.0
+      },
+      {
+        "date": "2026-12-23",
+        "partner": "Tom",
+        "amount": 500.0
+      },
+      {
+        "date": "2026-12-29",
+        "partner": "Smarty",
+        "amount": 2000.0
       }
     ],
     "draws_by_partner": {
-      "smarty": 800.0,
-      "tom": 0.0
+      "smarty": 5800.0,
+      "tom": 500.0
     },
-    "draws_note": "Draws are distributions, not expenses. Smarty CK x9917, Tom CK x7328. The Dec 1 draws (Smarty $1,000.00, Tom $500.00) were paid from November profit and count as November draws (Smarty, Dec 17).",
+    "draws_note": "Draws are distributions, not expenses. Smarty CK x9917, Tom CK x7328. The Dec 1 draws (Smarty $1,000.00, Tom $500.00) were paid from November profit and count as November draws (Smarty, Dec 17). December draws to Dec 30: Smarty $5,800.00, Tom $500.00.",
     "forecast_window": "Dec 17 to Dec 31. Stripe renewals through Dec 30 (they reach TD by Dec 31); Dec 31 renewals land in January.",
     "forecast_basis": [
       "Stripe in transit $1,022.24 (posts Dec 17) and Stripe balance $315.75.",
@@ -1225,6 +1262,25 @@
       "stripe_arrival_date": "Sunday, Dec 27, 2026",
       "note": "Matches Stripe exactly: one payout of $2,575.03, status in transit, created Dec 27, 7:07 PM ET, Stripe arrival date Dec 27. Not yet posted to TD x8215 (Smarty, Dec 27). Stripe pending balance is $9.69 more (available Dec 28, 7:00 PM ET); it is not part of this payout. Stripe available balance $0.00.",
       "stripe_pending_balance_not_included": 9.69
-    }
+    },
+    "split_to_date": {
+      "profit": 5796.47,
+      "smarty_share": 4898.24,
+      "tom_share": 898.23,
+      "smarty_drawn": 5800.0,
+      "tom_drawn": 500.0,
+      "smarty_over": 901.76,
+      "tom_left": 398.23,
+      "note": "Split on December profit to date, Dec 1 to 30. First $4,000 to Smarty, rest 50/50, odd cent to Smarty. December is not closed. November over-draws are not netted."
+    },
+    "td_balance_dec30": 1325.49,
+    "td_balance_dec30_note": "TD x8215 balance on Wednesday, Dec 30, 2026, 5:12 AM ET, reported by Smarty as the real current balance. Matches the export: Nov 30 statement $3,329.02 + Dec 1 to 30 rows = $1,325.49.",
+    "incoming_landed": {
+      "amount": 2575.03,
+      "label": "Stripe payout $2,575.03 (was incoming Dec 27)",
+      "status": "Landed in TD x8215 on Dec 28",
+      "note": "The $2,575.03 Stripe payout that was in transit on Dec 27 posted to TD x8215 on Dec 28."
+    },
+    "forecast_status": "Not updated Dec 30. The Dec 17 forecast below is kept for reference only. A new full-month forecast needs live Stripe payouts and renewals after Dec 27, which were not available on Dec 30 (Stripe sign-in unavailable)."
   }
 }

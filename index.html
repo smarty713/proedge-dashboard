@@ -1187,14 +1187,14 @@ function decemberCashHTML(raw){
     "<div class=\"xfer\"><table><tbody><tr><th>Deposits</th><td>"+money(dc.deposits)+"</td></tr>"+exp+
     "<tr class=\"total\"><th>Operating expenses</th><td>"+money(dc.operating_expenses)+"</td></tr>"+
     "<tr class=\"total\"><th>Operating profit to date</th><td>"+money(dc.operating_profit_mtd)+"</td></tr>"+
-    "<tr><th>TD balance Dec 16</th><td>"+money(dc.td_balance_dec16)+"</td></tr></tbody></table></div>"+
-    (dc.td_balance_dec27==null?"":"<div class=\"xfer\"><table><tbody><tr><th>TD balance Dec 27</th><td>"+money(dc.td_balance_dec27)+"</td></tr>"+(dc.incoming?"<tr><th>"+esc(dc.incoming.label||"Incoming (pending, not yet in TD)")+"</th><td>"+money(dc.incoming.amount)+"</td></tr>":"")+"</tbody></table></div><p class=\"fine\">"+esc(dc.td_balance_dec27_note||"")+" "+esc((dc.incoming&&dc.incoming.note)||"")+"</p>")+
+
+    (dc.td_balance_dec30==null?"":"<div class=\"xfer\"><table><tbody><tr><th>TD balance Dec 30</th><td>"+money(dc.td_balance_dec30)+"</td></tr>"+(dc.incoming_landed?"<tr><th>"+esc(dc.incoming_landed.label||"Incoming (pending, not yet in TD)")+"</th><td>"+esc(dc.incoming_landed.status)+"</td></tr>":"")+"</tbody></table></div><p class=\"fine\">"+esc(dc.td_balance_dec30_note||"")+" "+esc((dc.incoming_landed&&dc.incoming_landed.note)||"")+"</p>")+
 
     "<p class=\"fine\">"+esc(dc.deposits_note||"")+" "+esc(dc.td_balance_check||"")+"</p>"+
     "<h2 style=\"margin-top:18px\">Draws this month</h2><div class=\"xfer\"><table><thead><tr><th>Date</th><th>Partner</th><th>Amount</th></tr></thead><tbody>"+draws+
     "<tr class=\"total\"><th>Total</th><td>Smarty "+money(db.smarty)+", Tom "+money(db.tom)+"</td><td>"+money((db.smarty||0)+(db.tom||0))+"</td></tr></tbody></table></div>"+
     "<p class=\"fine\">"+esc(dc.draws_note||"")+"</p>"+
-    "<h2 style=\"margin-top:18px\">December forecast and split</h2><p class=\"lede\">"+esc(dc.forecast_window||"")+"</p><div class=\"xfer\">"+caseTable+"</div>"+
+    (dc.split_to_date?"<h2 style=\"margin-top:18px\">Split on profit to date</h2><div class=\"xfer\"><table><tbody>"+[["December profit to date","profit"],["Smarty share","smarty_share"],["Tom share","tom_share"],["Smarty drawn","smarty_drawn"],["Tom drawn","tom_drawn"],["Smarty over share","smarty_over"],["Tom left to draw","tom_left"]].map(x=>"<tr><th>"+x[0]+"</th><td>"+money(dc.split_to_date[x[1]])+"</td></tr>").join("")+"</tbody></table></div><p class=\"fine\">"+esc(dc.split_to_date.note||"")+"</p>":"")+"<h2 style=\"margin-top:18px\">December forecast and split</h2>"+(dc.forecast_status?"<p class=\"note\">"+esc(dc.forecast_status)+"</p>":"")+"<p class=\"lede\">"+esc(dc.forecast_window||"")+"</p><div class=\"xfer\">"+caseTable+"</div>"+
     "<p class=\"note\">"+esc(dc.split_rule||"")+"</p>"+basis+"</section>";
 }
 async function render(){

@@ -13,7 +13,8 @@
     "December actual includes the BPO partner payment for December active users, $1,962.00, collected Dec 15 and counted in CRM. It was not in the December forecast, so the forecast is unchanged.",
     "Cash deposits exclude a $500.00 owner contribution (January), shown on its own line. A $77.76 vendor credit from Dubb (May) reduces software expense. Software includes Overall Agent development charges; AI Employee cost includes an AI Employee subscription paid by ACH.",
     "Smarty, Dec 17: the $970.07 of wallet recharges on the SmartytheRealtor / Smarty Home Solutions sub-accounts is Agent Recharge revenue. It stays in revenue; net collected is unchanged.",
-    "Dec 27: December paying customers corrected from 42 to 75, month to date through Dec 27 from live Stripe. The 42 used Stripe data only through Dec 14. TD x8215 balance -$79.01 on Dec 27, reported by Smarty."
+    "Dec 27: December paying customers corrected from 42 to 75, month to date through Dec 27 from live Stripe. The 42 used Stripe data only through Dec 14. TD x8215 balance -$79.01 on Dec 27, reported by Smarty.",
+    "Dec 30: December cash updated to Dec 1 to 30 from the TD x8215 export. Stripe payouts $21,756.43, operating outflows $16,282.41, derived ending balance $1,325.49, matching the balance Smarty reported. December paying customers stay at 75 through Dec 27 because Stripe data after Dec 27 was not available."
   ],
   "product_lines": [
     {
@@ -517,7 +518,7 @@
       "paying_customers": 75,
       "gained": 1,
       "lost": 3,
-      "basis": "Month to date through Dec 27, 2026, from live Stripe (paid subscription invoices and manual subscription payments, Dec 1 to 27)."
+      "basis": "Month to date through Dec 27, 2026, from live Stripe (paid subscription invoices and manual subscription payments, Dec 1 to 27). Not extended to Dec 30: no Stripe data after Dec 27 was available on Dec 30. Paused-only customers are not active."
     }
   ],
   "december": {
@@ -902,30 +903,31 @@
       },
       {
         "month": "2026-12",
-        "label": "Dec 1 to 16",
+        "label": "Dec 1 to 30",
         "status": "partial",
-        "source": "TD x8215 transaction export, Dec 1 to Dec 16 (no statement yet)",
-        "as_of": "2026-12-16",
+        "source": "TD x8215 transaction export, Dec 1 to Dec 30 (no statement yet)",
+        "as_of": "2026-12-30",
         "beginning_balance": 3329.02,
-        "deposits_stripe_payouts": 12157.86,
-        "deposits_other": 70.0,
+        "deposits_stripe_payouts": 21756.43,
+        "deposits_other": 322.45,
         "owner_contribution": 0.0,
-        "deposits_total": 12227.86,
+        "deposits_total": 22078.88,
         "outflows": {
-          "ghl": 5530.91,
+          "ghl": 8006.44,
           "ai_employee_cost": 0.0,
           "vendor_sa": 2843.0,
-          "vendor_l2l": 0.0,
+          "vendor_l2l": 750.0,
           "vendor_other": 0.0,
-          "india_partner": 0.0,
-          "virtual_team": 630.0,
-          "software": 933.32,
+          "india_partner": 1290.0,
+          "virtual_team": 1260.0,
+          "software": 1565.95,
           "affiliate": 402.09,
-          "other_operating": 125.09,
+          "other_operating": 164.93,
           "stripe_debits": 0.0
         },
-        "operating_outflows": 10464.41,
-        "ending_balance": 2792.47
+        "operating_outflows": 16282.41,
+        "ending_balance": 1325.49,
+        "ending_balance_note": "Derived: Nov 30 statement $3,329.02 + Dec 1 to 30 rows. Matches the $1,325.49 balance Smarty reported at 5:12 AM ET Dec 30. Other deposits: $70.00 overdraft fee refund and $252.45 WAVV refund. Other operating includes the $70.00 overdraft fee."
       }
     ],
     "reported_balance_points": [
@@ -948,6 +950,13 @@
         "time": "evening",
         "balance": -79.01,
         "sign": "negative (reported and confirmed by Smarty Dec 27)",
+        "source": "Reported by Smarty, not a statement"
+      },
+      {
+        "date": "2026-12-30",
+        "time": "5:12 AM ET",
+        "balance": 1325.49,
+        "sign": "positive (reported by Smarty Dec 30; matches the TD export)",
         "source": "Reported by Smarty, not a statement"
       }
     ],
@@ -972,5 +981,5 @@
       "operating_outflows": 178554.53
     }
   },
-  "customers_note": "Paying = distinct customers (one person, all Stripe IDs and emails rolled up) with a paid recurring-product payment in the month. $1 seats, wallet recharges and Smarty's own accounts are excluded. December is month to date through Dec 27; renewals scheduled Dec 28 to 31 are not in it yet. Customers with an annual plan are counted only in the month they pay. The earlier December figure of 42 used Stripe data only through Dec 14."
+  "customers_note": "Paying = distinct customers (one person, all Stripe IDs and emails rolled up) with a paid recurring-product payment in the month. $1 seats, wallet recharges and Smarty's own accounts are excluded. Customers whose only subscription is paused are not active. December is month to date through Dec 27; Stripe data after Dec 27 was not available on Dec 30, so renewals paid Dec 28 to 30 are not in it yet. Customers with an annual plan are counted only in the month they pay. The earlier December figure of 42 used Stripe data only through Dec 14."
 }
