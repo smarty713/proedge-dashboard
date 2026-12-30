@@ -1171,7 +1171,7 @@ function decemberCashHTML(raw){
   if(!dc) return "";
   const money=n=>(n===null||n===undefined)?"":usd(n);
   const exp=(dc.expenses||[]).map(e=>"<tr><th>"+esc(e.label)+"</th><td>"+money(e.amount)+"</td></tr>").join("");
-  const draws=(dc.draws||[]).map(d=>"<tr><th>"+esc(d.date)+"</th><td>"+esc(d.partner)+"</td><td>"+money(d.amount)+"</td></tr>").join("");
+  const draws=(dc.draws||[]).map(d=>"<tr><th>"+esc(d.date)+"</th><td>"+esc(d.partner)+(d.confirmation==="unconfirmed"?" (unconfirmed)":"")+"</td><td>"+money(d.amount)+"</td></tr>").join("");
   const ids=["worst","expected","best"];
   const lab={worst:"Worst",expected:"Expected",best:"Best"};
   const cs=dc.cases||{};
@@ -1189,6 +1189,7 @@ function decemberCashHTML(raw){
     "<tr class=\"total\"><th>Operating profit to date</th><td>"+money(dc.operating_profit_mtd)+"</td></tr>"+
 
     (dc.td_balance_dec30==null?"":"<div class=\"xfer\"><table><tbody><tr><th>TD balance Dec 30</th><td>"+money(dc.td_balance_dec30)+"</td></tr>"+(dc.incoming_landed?"<tr><th>"+esc(dc.incoming_landed.label||"Incoming (pending, not yet in TD)")+"</th><td>"+esc(dc.incoming_landed.status)+"</td></tr>":"")+"</tbody></table></div><p class=\"fine\">"+esc(dc.td_balance_dec30_note||"")+" "+esc((dc.incoming_landed&&dc.incoming_landed.note)||"")+"</p>")+
+    (dc.stripe_incoming_dec30?"<div class=\"xfer\"><table><tbody><tr><th>Stripe payout in transit (arrival Dec 30)</th><td>"+money(dc.stripe_incoming_dec30.in_transit.amount)+"</td></tr><tr><th>Stripe pending balance</th><td>"+money(dc.stripe_incoming_dec30.pending_balance)+"</td></tr><tr><th>Stripe available balance</th><td>"+money(dc.stripe_incoming_dec30.available_balance)+"</td></tr></tbody></table></div><p class=\"fine\">"+esc(dc.stripe_incoming_dec30.note||"")+" "+esc(dc.stripe_incoming_dec30.expected_dec31_payout_note||"")+"</p>":"")+
 
     "<p class=\"fine\">"+esc(dc.deposits_note||"")+" "+esc(dc.td_balance_check||"")+"</p>"+
     "<h2 style=\"margin-top:18px\">Draws this month</h2><div class=\"xfer\"><table><thead><tr><th>Date</th><th>Partner</th><th>Amount</th></tr></thead><tbody>"+draws+

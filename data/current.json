@@ -20,7 +20,8 @@
     "Dec 17: December cash to date from the TD x8215 export (Dec 1 to 16), draws by partner, and the December profit forecast and split. November closeout restated Dec 17 (see next note).",
     "Dec 17, Smarty answers: November restated (profit $8,580.49; shares Smarty $6,290.25, Tom $2,290.24; draws Smarty $7,350.00, Tom $2,800.00). The $31.40 Stripe transfer on Dec 14 is a GHL refund, netted against GHL expense. Bexley forecast as three subscriptions, $337.00. The $970.07 of SmartytheRealtor / Smarty Home Solutions wallet recharges is Agent Recharge revenue and stays in revenue.",
     "Dec 27: TD x8215 balance -$79.01 (reported and confirmed by Smarty). Incoming $2,575.03 is a Stripe payout in transit, not yet in TD; it matches Stripe exactly. December figures to Dec 16 and the December forecast are unchanged from Dec 17.",
-    "Dec 30: December cash to date from the TD x8215 export, Dec 1 to 30. Deposits $21,756.43, operating expenses $15,959.96, operating profit $5,796.47. TD x8215 balance $1,325.49 at 5:12 AM ET Dec 30, reported by Smarty; matches the export. The $2,575.03 Stripe payout landed Dec 28. December draws: Smarty $5,800.00, Tom $500.00. The December forecast is not updated."
+    "Dec 30: December cash to date from the TD x8215 export, Dec 1 to 30. Deposits $21,756.43, operating expenses $15,959.96, operating profit $5,796.47. TD x8215 balance $1,325.49 at 5:12 AM ET Dec 30, reported by Smarty; matches the export. The $2,575.03 Stripe payout landed Dec 28. December draws: Smarty $5,800.00, Tom $500.00. The December forecast is not updated.",
+    "Dec 30, live Stripe: $930.32 payout in transit, Stripe arrival Dec 30. Pending balance $81.48, available balance -$7.17. December paying customers through Dec 30: 77. Live active paying customers excluding paused-only: 86. Unconfirmed, not yet confirmed by Smarty: Smarty draws Dec 17 $1,000.00, Dec 23 $2,000.00, Dec 29 $2,000.00; Tom draw Dec 23 $500.00; WAVV refund Dec 29 $252.45."
   ],
   "sections": [
     {
@@ -1073,8 +1074,9 @@
         "amount": 1565.95
       },
       {
-        "label": "WAVV refund (Dec 29), netted against software",
-        "amount": -252.45
+        "label": "WAVV refund (Dec 29), netted against software (unconfirmed)",
+        "amount": -252.45,
+        "confirmation": "unconfirmed"
       },
       {
         "label": "Affiliate payouts (PayPal)",
@@ -1090,39 +1092,45 @@
       {
         "date": "2026-12-07",
         "partner": "Smarty",
-        "amount": 400.0
+        "amount": 400.0,
+        "confirmation": "confirmed"
       },
       {
         "date": "2026-12-14",
         "partner": "Smarty",
-        "amount": 400.0
+        "amount": 400.0,
+        "confirmation": "confirmed"
       },
       {
         "date": "2026-12-17",
         "partner": "Smarty",
-        "amount": 1000.0
+        "amount": 1000.0,
+        "confirmation": "unconfirmed"
       },
       {
         "date": "2026-12-23",
         "partner": "Smarty",
-        "amount": 2000.0
+        "amount": 2000.0,
+        "confirmation": "unconfirmed"
       },
       {
         "date": "2026-12-23",
         "partner": "Tom",
-        "amount": 500.0
+        "amount": 500.0,
+        "confirmation": "unconfirmed"
       },
       {
         "date": "2026-12-29",
         "partner": "Smarty",
-        "amount": 2000.0
+        "amount": 2000.0,
+        "confirmation": "unconfirmed"
       }
     ],
     "draws_by_partner": {
       "smarty": 5800.0,
       "tom": 500.0
     },
-    "draws_note": "Draws are distributions, not expenses. Smarty CK x9917, Tom CK x7328. The Dec 1 draws (Smarty $1,000.00, Tom $500.00) were paid from November profit and count as November draws (Smarty, Dec 17). December draws to Dec 30: Smarty $5,800.00, Tom $500.00.",
+    "draws_note": "Draws are distributions, not expenses. Smarty CK x9917, Tom CK x7328. The Dec 1 draws (Smarty $1,000.00, Tom $500.00) were paid from November profit and count as November draws (Smarty, Dec 17). December draws to Dec 30: Smarty $5,800.00, Tom $500.00. Unconfirmed: the Dec 17 ($1,000.00), Dec 23 ($2,000.00) and Dec 29 ($2,000.00) Smarty draws and the Dec 23 ($500.00) Tom draw have not been confirmed by Smarty. Dec 7 and Dec 14 Smarty draws ($400.00 each) are not in question.",
     "forecast_window": "Dec 17 to Dec 31. Stripe renewals through Dec 30 (they reach TD by Dec 31); Dec 31 renewals land in January.",
     "forecast_basis": [
       "Stripe in transit $1,022.24 (posts Dec 17) and Stripe balance $315.75.",
@@ -1281,6 +1289,47 @@
       "status": "Landed in TD x8215 on Dec 28",
       "note": "The $2,575.03 Stripe payout that was in transit on Dec 27 posted to TD x8215 on Dec 28."
     },
-    "forecast_status": "Not updated Dec 30. The Dec 17 forecast below is kept for reference only. A new full-month forecast needs live Stripe payouts and renewals after Dec 27, which were not available on Dec 30 (Stripe sign-in unavailable)."
+    "forecast_status": "Not updated to a full-month forecast. Known Stripe money still to land in TD x8215 by Dec 31: $930.32 in transit (Dec 30) and $74.31 known for the Dec 31 payout, plus Dec 30 renewals and wallet recharges not yet charged. Remaining GHL wallet costs for Dec 30 and 31 are not known, so expected, worst and best full-month profit are not stated. The Dec 17 forecast below is kept for reference only.",
+    "unconfirmed_items": [
+      {
+        "item": "Smarty draw Dec 17",
+        "amount": 1000.0,
+        "status": "unconfirmed"
+      },
+      {
+        "item": "Smarty draw Dec 23",
+        "amount": 2000.0,
+        "status": "unconfirmed"
+      },
+      {
+        "item": "Smarty draw Dec 29",
+        "amount": 2000.0,
+        "status": "unconfirmed"
+      },
+      {
+        "item": "Tom draw Dec 23",
+        "amount": 500.0,
+        "status": "unconfirmed"
+      },
+      {
+        "item": "WAVV refund Dec 29, netted against software",
+        "amount": 252.45,
+        "status": "unconfirmed"
+      }
+    ],
+    "stripe_incoming_dec30": {
+      "as_of": "Live Stripe, Wednesday, Dec 30, 2026, about 5:29 AM ET",
+      "available_balance": -7.17,
+      "pending_balance": 81.48,
+      "in_transit": {
+        "amount": 930.32,
+        "created": "Tuesday, Dec 29, 2026, 7:40 PM ET",
+        "stripe_arrival_date": "Wednesday, Dec 30, 2026",
+        "expected_td": "Dec 30"
+      },
+      "expected_dec31_payout_known": 74.31,
+      "expected_dec31_payout_note": "Pending $81.48 less the negative available balance $7.17 = $74.31, plus any Stripe charges from about 5:29 AM to 7:00 PM ET Dec 30 (Dec 30 renewals and wallet recharges), less fees. Not yet known.",
+      "note": "Not yet in TD x8215 as of the Dec 30, 5:12 AM ET export. The Dec 29 payout of $930.32 is in transit, Stripe arrival date Dec 30. The $129.00 duplicate refund on Dec 29 is already deducted from it."
+    }
   }
 }

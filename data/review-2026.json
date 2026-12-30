@@ -14,7 +14,8 @@
     "Cash deposits exclude a $500.00 owner contribution (January), shown on its own line. A $77.76 vendor credit from Dubb (May) reduces software expense. Software includes Overall Agent development charges; AI Employee cost includes an AI Employee subscription paid by ACH.",
     "Smarty, Dec 17: the $970.07 of wallet recharges on the SmartytheRealtor / Smarty Home Solutions sub-accounts is Agent Recharge revenue. It stays in revenue; net collected is unchanged.",
     "Dec 27: December paying customers corrected from 42 to 75, month to date through Dec 27 from live Stripe. The 42 used Stripe data only through Dec 14. TD x8215 balance -$79.01 on Dec 27, reported by Smarty.",
-    "Dec 30: December cash updated to Dec 1 to 30 from the TD x8215 export. Stripe payouts $21,756.43, operating outflows $16,282.41, derived ending balance $1,325.49, matching the balance Smarty reported. December paying customers stay at 75 through Dec 27 because Stripe data after Dec 27 was not available."
+    "Dec 30: December cash updated to Dec 1 to 30 from the TD x8215 export. Stripe payouts $21,756.43, operating outflows $16,282.41, derived ending balance $1,325.49, matching the balance Smarty reported. December paying customers stay at 75 through Dec 27 because Stripe data after Dec 27 was not available.",
+    "Dec 30, live Stripe: December paying customers through Dec 30: 77 (75 through Dec 27, plus Jeffery Bolling and Christian Bolling). Live active paying customers excluding paused-only: 86."
   ],
   "product_lines": [
     {
@@ -514,11 +515,11 @@
     },
     {
       "month": "2026-12",
-      "label": "Dec (to Dec 27)",
-      "paying_customers": 75,
+      "label": "Dec (to Dec 30)",
+      "paying_customers": 77,
       "gained": 1,
       "lost": 3,
-      "basis": "Month to date through Dec 27, 2026, from live Stripe (paid subscription invoices and manual subscription payments, Dec 1 to 27). Not extended to Dec 30: no Stripe data after Dec 27 was available on Dec 30. Paused-only customers are not active."
+      "basis": "Month to date through Dec 30, 2026, from live Stripe (paid subscription invoices and manual subscription payments, Dec 1 to 30). New since Dec 27: Jeffery Bolling ($199 CRM, Dec 29) and Christian Bolling ($5 Extra CRM, Dec 29). Paused-only customers are not active. Gained and lost are as of Dec 27 and were not recomputed."
     }
   ],
   "december": {
@@ -981,5 +982,5 @@
       "operating_outflows": 178554.53
     }
   },
-  "customers_note": "Paying = distinct customers (one person, all Stripe IDs and emails rolled up) with a paid recurring-product payment in the month. $1 seats, wallet recharges and Smarty's own accounts are excluded. Customers whose only subscription is paused are not active. December is month to date through Dec 27; Stripe data after Dec 27 was not available on Dec 30, so renewals paid Dec 28 to 30 are not in it yet. Customers with an annual plan are counted only in the month they pay. The earlier December figure of 42 used Stripe data only through Dec 14."
+  "customers_note": "Paying = distinct customers (one person, all Stripe IDs and emails rolled up) with a paid recurring-product payment in the month. $1 seats, wallet recharges and Smarty's own accounts are excluded. Customers whose only subscription is paused are not active. December is month to date through Dec 30, from live Stripe pulled Dec 30, about 5:29 AM ET. Customers with an annual plan are counted only in the month they pay. The earlier December figure of 42 used Stripe data only through Dec 14."
 }
