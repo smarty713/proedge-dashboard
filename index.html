@@ -1176,10 +1176,10 @@ function decemberCashHTML(raw){
   const lab={worst:"Worst",expected:"Expected",best:"Best"};
   const cs=dc.cases||{};
   const row=(label,key)=>"<tr><th>"+esc(label)+"</th>"+ids.map(i=>"<td>"+money(cs[i]&&cs[i][key])+"</td>").join("")+"</tr>";
-  const caseTable="<table><thead><tr><th>Through Dec 31</th>"+ids.map(i=>"<th>"+lab[i]+"</th>").join("")+"</tr></thead><tbody>"+
+  const caseTable="<table><thead><tr><th>Dec 30 to 31</th>"+ids.map(i=>"<th>"+lab[i]+"</th>").join("")+"</tr></thead><tbody>"+
     row("Deposits still to land","deposits_to_come")+row("Costs still to hit","costs_to_come")+row("December profit","profit")+
     row("Smarty share","smarty")+row("Tom share","tom")+row("Smarty left to draw","smarty_remaining")+row("Tom left to draw","tom_remaining")+
-    row("TD Dec 31, before those draws","dec31_td_before_remaining_draws")+row("TD Dec 31, after those draws","dec31_td_after_remaining_draws")+"</tbody></table>";
+    row("TD ending balance Dec 31 (no further draws)","dec31_td_before_remaining_draws")+"</tbody></table>";
   const basis=(dc.forecast_basis||[]).map(b=>"<p class=\"fine\">"+esc(b)+"</p>").join("");
   const db=dc.draws_by_partner||{};
   return "<section class=\"panel\" id=\"december-cash\"><p class=\"kicker\">December to date</p><h2>December cash and split</h2>"+

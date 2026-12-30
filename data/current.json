@@ -1131,92 +1131,95 @@
       "tom": 500.0
     },
     "draws_note": "Draws are distributions, not expenses. Smarty CK x9917, Tom CK x7328. December draws to Dec 30: Smarty $5,800.00, Tom $500.00.",
-    "forecast_window": "Dec 17 to Dec 31. Stripe renewals through Dec 30 (they reach TD by Dec 31); Dec 31 renewals land in January.",
+    "forecast_window": "Dec 30 to Dec 31 only, after the TD x8215 export at 5:12 AM ET Dec 30. Stripe checked Dec 30, 8:03 AM ET.",
     "forecast_basis": [
-      "Stripe in transit $1,022.24 (posts Dec 17) and Stripe balance $315.75.",
-      "Subscription renewals Dec 17 to 30, $7,618.50 gross, $7,378.11 after card fees. Listing to Leads removed, paused and past due not counted (same rules as the 2026 forecast).",
-      "Bill Bexley counted as three subscriptions per Smarty (Dec 17): CRM $99.00 (Dec 22), Leads $129.00 and Seller Assist + Listing to Leads $109.00 (Dec 25). Stripe shows no active $129 Leads subscription for him.",
-      "Wallet recharges at the December pace ($184.39 a day after fees); best uses the prior-month pace ($286.96 a day).",
-      "Worst takes off the December failure rate (7.18%) on renewals.",
-      "Costs: no Listing to Leads vendor charge (Listing to Leads is canceled, Smarty Dec 14 and Dec 17). HighLevel agency sub $536.76, GHL wallet run rate, Remitly, India partner, recurring software, affiliates. Ranges come from October and the prior month."
+      "Known Stripe money not yet in TD: $930.32 in transit, arrival Dec 30, and $83.72 for the Dec 31 payout (pending $90.89 less the negative available balance $7.17). This replaces the earlier 5:29 AM figure of $74.31 because another Stripe transaction was added at 6:05 AM ET.",
+      "Assumption: the three Dec 30 CRM renewals (Schoenly 8:18 AM, Parwez 9:03 AM, Naimi 11:05 AM ET), $297.00 gross in total, were not yet paid at 8:03 AM ET. If paid before about 7:00 PM ET Dec 30, they land Dec 31 as $287.49 after card fees of 2.9% + $0.30 per charge. Expected and best include all three; worst includes none.",
+      "Dec 31 renewals and Stripe payments after about 7:00 PM ET Dec 30 are excluded because they land in January. Jan 1, 2027 is a bank holiday; the next banking day is Jan 4, 2027. No instant payouts, past-due recoveries, or future customer wallet recharges are counted.",
+      "GHL wallet, assumed run rate for Dec 30 and 31, less the $10.80 HighLevel debit already in TD on Dec 30 (the only Dec 30 row). Expected: December pace, $5,574.56 over 30 days = $185.82 a day, giving $371.64 less $10.80 = $360.84. Worst: prior-month pace, November $7,032.93 over 30 days = $234.43 a day, giving $458.06. Best: Dec 17 to 29 pace, $1,938.77 over 13 days = $149.14 a day, giving $287.47. No month-end GHL wallet true-up.",
+      "All three cases include the TD $10.00 month-end service charge, which posted at the end of every month from January to November 2026. Other known December vendor charges are already in TD, including Hetzner and its international fee on Dec 29. Early-January bills (Virtual Team, GHL AI Employee) are assumed to post in January.",
+      "Partner draws are distributions, not operating costs. Negative amounts left to draw are over-draws."
     ],
     "cases": {
-      "best": {
-        "profit": 10243.63,
-        "smarty": 7121.82,
-        "tom": 3121.81,
-        "smarty_remaining": 6321.82,
-        "tom_remaining": 3121.81,
-        "deposits_to_come": 12733.6,
-        "costs_to_come": 4253.42,
-        "dec31_td_before_remaining_draws": 11272.65,
-        "dec31_td_after_remaining_draws": 1829.02,
+      "worst": {
+        "profit": 6342.45,
+        "smarty": 5171.23,
+        "tom": 1171.22,
+        "smarty_remaining": -628.77,
+        "tom_remaining": 671.22,
+        "deposits_to_come": 1014.04,
+        "costs_to_come": 468.06,
+        "dec31_td_before_remaining_draws": 1871.47,
+        "dec31_td_after_remaining_draws": 1871.47,
         "deposit_lines": {
-          "in_transit": 1022.24,
-          "stripe_balance": 315.75,
-          "renewals": 7378.11,
-          "wallet": 4017.5
+          "in_transit": 930.32,
+          "stripe_balance": 83.72,
+          "renewals": 0.0,
+          "wallet": 0.0
         },
         "cost_lines": {
           "l2l_vendor": 0.0,
-          "ghl_agency_sub": 536.76,
-          "ghl_wallet": 2436.22,
-          "remitly": 480.0,
-          "india": 664.35,
-          "software": 136.09,
-          "affiliates": 0.0
+          "ghl_agency_sub": 0.0,
+          "ghl_wallet": 458.06,
+          "remitly": 0.0,
+          "india": 0.0,
+          "software": 0.0,
+          "affiliates": 0.0,
+          "bank_fee": 10.0
         }
       },
       "expected": {
-        "profit": 7023.72,
-        "smarty": 5511.86,
-        "tom": 1511.86,
-        "smarty_remaining": 4711.86,
-        "tom_remaining": 1511.86,
-        "deposits_to_come": 11297.59,
-        "costs_to_come": 6037.32,
-        "dec31_td_before_remaining_draws": 8052.74,
-        "dec31_td_after_remaining_draws": 1829.02,
+        "profit": 6727.16,
+        "smarty": 5363.58,
+        "tom": 1363.58,
+        "smarty_remaining": -436.42,
+        "tom_remaining": 863.58,
+        "deposits_to_come": 1301.53,
+        "costs_to_come": 370.84,
+        "dec31_td_before_remaining_draws": 2256.18,
+        "dec31_td_after_remaining_draws": 2256.18,
         "deposit_lines": {
-          "in_transit": 1022.24,
-          "stripe_balance": 315.75,
-          "renewals": 7378.11,
-          "wallet": 2581.49
+          "in_transit": 930.32,
+          "stripe_balance": 83.72,
+          "renewals": 287.49,
+          "wallet": 0.0
         },
         "cost_lines": {
           "l2l_vendor": 0.0,
-          "ghl_agency_sub": 536.76,
-          "ghl_wallet": 2727.12,
-          "remitly": 480.0,
-          "india": 1328.7,
-          "software": 136.09,
-          "affiliates": 828.65
+          "ghl_agency_sub": 0.0,
+          "ghl_wallet": 360.84,
+          "remitly": 0.0,
+          "india": 0.0,
+          "software": 0.0,
+          "affiliates": 0.0,
+          "bank_fee": 10.0
         }
       },
-      "worst": {
-        "profit": 4467.96,
-        "smarty": 4233.98,
-        "tom": 233.98,
-        "smarty_remaining": 3433.98,
-        "tom_remaining": 233.98,
-        "deposits_to_come": 10767.52,
-        "costs_to_come": 8063.01,
-        "dec31_td_before_remaining_draws": 5496.98,
-        "dec31_td_after_remaining_draws": 1829.02,
+      "best": {
+        "profit": 6800.53,
+        "smarty": 5400.27,
+        "tom": 1400.26,
+        "smarty_remaining": -399.73,
+        "tom_remaining": 900.26,
+        "deposits_to_come": 1301.53,
+        "costs_to_come": 297.47,
+        "dec31_td_before_remaining_draws": 2329.55,
+        "dec31_td_after_remaining_draws": 2329.55,
         "deposit_lines": {
-          "in_transit": 1022.24,
-          "stripe_balance": 315.75,
-          "renewals": 6848.04,
-          "wallet": 2581.49
+          "in_transit": 930.32,
+          "stripe_balance": 83.72,
+          "renewals": 287.49,
+          "wallet": 0.0
         },
         "cost_lines": {
           "l2l_vendor": 0.0,
-          "ghl_agency_sub": 536.76,
-          "ghl_wallet": 3525.18,
-          "remitly": 630.0,
-          "india": 1328.7,
-          "software": 252.29,
-          "affiliates": 1790.08
+          "ghl_agency_sub": 0.0,
+          "ghl_wallet": 287.47,
+          "remitly": 0.0,
+          "india": 0.0,
+          "software": 0.0,
+          "affiliates": 0.0,
+          "bank_fee": 10.0
         }
       }
     },
@@ -1288,7 +1291,7 @@
       "status": "Landed in TD x8215 on Dec 28",
       "note": "The $2,575.03 Stripe payout that was in transit on Dec 27 posted to TD x8215 on Dec 28."
     },
-    "forecast_status": "Not updated to a full-month forecast. Known Stripe money still to land in TD x8215 by Dec 31: $930.32 in transit (Dec 30) and $74.31 known for the Dec 31 payout, plus Dec 30 renewals and wallet recharges not yet charged. Remaining GHL wallet costs for Dec 30 and 31 are not known, so expected, worst and best full-month profit are not stated. The Dec 17 forecast below is kept for reference only.",
+    "forecast_status": "Projected Dec 31 ending TD x8215 balance: $1,871.47 to $2,329.55 (expected $2,256.18), starting from $1,325.49. No further partner draws are known or deducted.",
     "unconfirmed_items": [
       {
         "item": "Smarty draw Dec 17",
