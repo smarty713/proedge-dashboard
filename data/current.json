@@ -1031,7 +1031,7 @@
     "as_of": "Wednesday, December 30, 2026, 5:12 AM America/New_York",
     "period": "Dec 1 to Dec 30, 2026 (TD x8215 transaction export sent by Smarty Dec 30; no December statement yet)",
     "td_balance_dec16": 2792.47,
-    "td_balance_check": "Matches. Nov 30 statement end $3,329.02 + Dec 1 to 30 rows = $1,325.49, the balance Smarty reported at 5:12 AM ET Dec 30.",
+    "td_balance_check": "Matches. Prior month-end statement $3,329.02 + Dec 1 to 30 rows = $1,325.49, the balance Smarty reported at 5:12 AM ET Dec 30.",
     "nov30_statement_balance": 3329.02,
     "deposits": 21756.43,
     "deposits_note": "Stripe payouts, Dec 1 to 30. The $31.40 Stripe transfer on Dec 14 is a GHL refund (Smarty, Dec 17): taken out of deposits and netted against GHL expense. The $70 overdraft fee on Dec 14 was refunded Dec 15; both are left out. The $252.45 WAVV refund on Dec 29 is netted against software, not counted as a deposit. The Dec 16 HighLevel $10.80 charge in the Dec 16 export is dated Dec 30 in this export.",
@@ -1130,16 +1130,15 @@
       "smarty": 5800.0,
       "tom": 500.0
     },
-    "draws_note": "Draws are distributions, not expenses. Smarty CK x9917, Tom CK x7328. The Dec 1 draws (Smarty $1,000.00, Tom $500.00) were paid from November profit and count as November draws (Smarty, Dec 17). December draws to Dec 30: Smarty $5,800.00, Tom $500.00.",
+    "draws_note": "Draws are distributions, not expenses. Smarty CK x9917, Tom CK x7328. December draws to Dec 30: Smarty $5,800.00, Tom $500.00.",
     "forecast_window": "Dec 17 to Dec 31. Stripe renewals through Dec 30 (they reach TD by Dec 31); Dec 31 renewals land in January.",
     "forecast_basis": [
       "Stripe in transit $1,022.24 (posts Dec 17) and Stripe balance $315.75.",
       "Subscription renewals Dec 17 to 30, $7,618.50 gross, $7,378.11 after card fees. Listing to Leads removed, paused and past due not counted (same rules as the 2026 forecast).",
       "Bill Bexley counted as three subscriptions per Smarty (Dec 17): CRM $99.00 (Dec 22), Leads $129.00 and Seller Assist + Listing to Leads $109.00 (Dec 25). Stripe shows no active $129 Leads subscription for him.",
-      "Wallet recharges at the December pace ($184.39 a day after fees); best uses the November pace ($286.96 a day).",
+      "Wallet recharges at the December pace ($184.39 a day after fees); best uses the prior-month pace ($286.96 a day).",
       "Worst takes off the December failure rate (7.18%) on renewals.",
-      "Costs: no Listing to Leads vendor charge (Listing to Leads is canceled, Smarty Dec 14 and Dec 17). HighLevel agency sub $536.76, GHL wallet run rate, Remitly, India partner, recurring software, affiliates. Ranges come from Oct and Nov actuals.",
-      "Drawn this month: Smarty $800.00, Tom $0.00. The Dec 1 draws count as November draws. November over-draws are not netted against December."
+      "Costs: no Listing to Leads vendor charge (Listing to Leads is canceled, Smarty Dec 14 and Dec 17). HighLevel agency sub $536.76, GHL wallet run rate, Remitly, India partner, recurring software, affiliates. Ranges come from October and the prior month."
     ],
     "cases": {
       "best": {
@@ -1279,10 +1278,10 @@
       "tom_drawn": 500.0,
       "smarty_over": 901.76,
       "tom_left": 398.23,
-      "note": "Split on December profit to date, Dec 1 to 30. First $4,000 to Smarty, rest 50/50, odd cent to Smarty. December is not closed. November over-draws are not netted."
+      "note": "Split on December profit to date, Dec 1 to 30. First $4,000 to Smarty, rest 50/50, odd cent to Smarty. December is not closed."
     },
     "td_balance_dec30": 1325.49,
-    "td_balance_dec30_note": "TD x8215 balance on Wednesday, Dec 30, 2026, 5:12 AM ET, reported by Smarty as the real current balance. Matches the export: Nov 30 statement $3,329.02 + Dec 1 to 30 rows = $1,325.49.",
+    "td_balance_dec30_note": "TD x8215 balance on Wednesday, Dec 30, 2026, 5:12 AM ET, reported by Smarty as the real current balance. Matches the export: prior month-end statement $3,329.02 + Dec 1 to 30 rows = $1,325.49.",
     "incoming_landed": {
       "amount": 2575.03,
       "label": "Stripe payout $2,575.03 (was incoming Dec 27)",
@@ -1329,7 +1328,7 @@
       },
       "expected_dec31_payout_known": 74.31,
       "expected_dec31_payout_note": "Pending $81.48 less the negative available balance $7.17 = $74.31, plus any Stripe charges from about 5:29 AM to 7:00 PM ET Dec 30 (Dec 30 renewals and wallet recharges), less fees. Not yet known.",
-      "note": "Not yet in TD x8215 as of the Dec 30, 5:12 AM ET export. The Dec 29 payout of $930.32 is in transit, Stripe arrival date Dec 30. The $129.00 duplicate refund on Dec 29 is already deducted from it."
+      "note": "Not yet in TD x8215 as of the Dec 30, 5:12 AM ET export. The Dec 29 payout of $930.32 is in transit, Stripe arrival date Dec 30. The $129.00 refund on Dec 29 was a single legitimate refund and is already deducted from it."
     }
   }
 }

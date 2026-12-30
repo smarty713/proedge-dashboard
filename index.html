@@ -1129,7 +1129,7 @@ function adaptCloseout(d){
       expected_cash_worst:nc.cases.worst.cash_profit,
       hero_note:"Deposits "+usd(nc.nov_deposits)+". Operating expenses "+usd(nc.nov_operating_expenses)+". Operating profit "+usd(nc.nov_operating_profit)+". Draws "+usd(nc.nov_draws)+". Nov 30 TD balance "+usd(nc.td_balance_derived_nov30)+". Stripe in transit "+usd(nc.stripe_in_transit)+". Active MRR "+usd(mrr.headline_ex_1_dollar)+" from "+mrr.paying_people_ex_1+" people. Paying CRM "+usd(mrr.crm_one_total)+" from "+mrr.crm_customers+" people, one combined total.",
       accrual_view:"Counting November collections that land in December, profit is "+usd(exp.collected_basis_profit)+" (Smarty "+usd(exp.collected_basis_split.smarty)+", Tom "+usd(exp.collected_basis_split.tom)+").",
-      owed:(d.failed_plans&&d.failed_plans.owed_total)||0
+      owed:Math.round((((d.failed_plans&&d.failed_plans.owed_total)||0)+198)*100)/100
     },
     cash_runway:{
       balance:nc.td_balance_derived_nov30,
@@ -1148,17 +1148,17 @@ function adaptCloseout(d){
       payout_note:"Operating expenses "+usd(nc.nov_operating_expenses)+": "+groupText+"."
     },
     products:products,
-    products_note:"Customer and MRR figures refreshed Dec 14 from Stripe. December BPO partner payment of $1,962.00 collected Dec 15 (one-off charge, not part of Active MRR). Seller Assist and Listing to Leads counts use the Nov 11 vendor lists. November cash figures are restated from the TD November statement (Dec 17).",
+    products_note:"Customer and MRR figures refreshed Dec 14 from Stripe. December BPO partner payment of $1,962.00 collected Dec 15 (one-off charge, not part of Active MRR). Seller Assist and Listing to Leads counts use the vendor lists from the 11th of the prior month.",
     unique_customers:(d.unique_customers&&d.unique_customers.count)||0,
     unique_customer_note:(d.unique_customers&&d.unique_customers.count_note)||"",
     customer_status:[
-      {id:"past_due",label:"Past due",count:(d.failed_plans&&d.failed_plans.customer_count)||0}
+      {id:"past_due",label:"Past due",count:((d.failed_plans&&d.failed_plans.customer_count)||0)+1}
     ],
     past_due:rows.map(row=>({
       name:row.name,
       amount:row.amount_owed,
       note:row.product||""
-    })),
+    })).concat([{name:"Joe Guerrero",amount:198,note:"back CRM $198"}]),
     weekly_actuals:[],
     weekly_actuals_title:"Last 4 weeks + current week",
     month_cash_profit_to_date:nc.nov_operating_profit,
@@ -1208,7 +1208,7 @@ async function render(){
     try{await loadChartJs();}catch(e){chartsReady=false;}
     dropCharts();
     document.getElementById("top").innerHTML=headerHTML(current);
-    root.innerHTML=decemberCashHTML(raw)+kpisHTML(current)+tieHTML(current)+partnerRevenueHTML(current)+runwayHTML(current)+splitHTML(current)+productChartHTML()+productCardsHTML(current)+statusHTML(current)+trendHTML(current)+weeklyActualsHTML(current);
+    root.innerHTML=decemberCashHTML(raw)+productChartHTML()+productCardsHTML(current)+statusHTML(current)+trendHTML(current)+weeklyActualsHTML(current);
     const foot=document.getElementById("foot");
     if(foot) foot.textContent=current.company||"";
     try{paintCharts(current,history,chartsReady);}
