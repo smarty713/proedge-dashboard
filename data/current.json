@@ -653,12 +653,12 @@
     "data_source": "Proposed Dec 14. Live ProEdge SAAS Plan $1 subscriptions, person-level, Stripe read-only, live Stripe API pulled Dec 14, 2026, 3:10 PM ET (charges through Dec 14, 3:12 PM ET). 4 seats are past due at $1 each."
   },
   "failed_plans": {
-    "window": "Sep 14 to Dec 14, 2026 (ET). Live past-due subscriptions as of the Stripe pull Dec 14, 2026, 3:10 PM ET.",
-    "source": "Stripe read-only. Status from live subscriptions plus actual charges (including manual charges with no invoice). Fresh Start applied. Invoices are reference only and were not voided.",
-    "owed_total": 758.5,
-    "owed_total_note": "Latest open invoice on each of the 7 live past-due subscriptions (6 people). $1 seats are not listed (see the $1 card). Dec 10 was 4 rows / $520.50.",
-    "row_count": 7,
-    "customer_count": 6,
+    "window": "Live Stripe, as of Dec 30, 9:17 AM ET, live Stripe. Replaces the Dec 14, 2026 past-due list.",
+    "source": "Stripe read-only, pulled Dec 30, 2026, 9:17 AM ET: past_due subscriptions, open invoices, and charges since Sep 1. Person-level, matched by name across Stripe IDs and emails. Fresh Start applied. One distinct failed amount per subscription; retries and older open invoices of the same amount are not added. $1 seats, wallet recharges and Smarty's own accounts excluded.",
+    "owed_total": 811.0,
+    "owed_total_note": "7 people currently past due, $613.00, plus Joe Guerrero's $198.00 back CRM on its own line: $811.00 across 8 people.",
+    "row_count": 8,
+    "customer_count": 8,
     "rows": [
       {
         "name": "Chris DiCristo",
@@ -666,74 +666,39 @@
         "product": "CRM (partner-billed line)",
         "plan": "CRM (partner-billed line)",
         "amount_owed": 119.0,
-        "mrr_at_risk": 119.0,
-        "mrr_note": "Live past-due subscription. Owed is the latest open invoice (Fresh Start; older open invoices are reference only and are never voided).",
-        "last_failure_et": "2026-12-13 2:03 PM ET",
+        "since": "Dec 13, 2026",
         "invoice_or_payment_id": "in_1UmH7RExZ4v4AJs5rOakiyq6",
-        "billing_period": "2027-01-13 1:02 PM ET",
-        "attempts": 1,
-        "next_retry": "2026-12-16 5:03 AM ET",
-        "older_open_invoices_reference_only": []
+        "evidence": "Subscription past_due. Invoice open, $119.00 remaining, 9 attempts, last failed charge Dec 27. No later payment."
       },
       {
-        "name": "Jarvis Gandy",
+        "name": "Tom Micheletti",
         "email": null,
-        "product": "Seller Assist",
-        "plan": "Seller Assist",
-        "amount_owed": 79.0,
-        "mrr_at_risk": 79.0,
-        "mrr_note": "Live past-due subscription. Owed is the latest open invoice (Fresh Start; older open invoices are reference only and are never voided).",
-        "last_failure_et": "2026-10-17 1:09 PM ET",
-        "invoice_or_payment_id": "in_1UcI9eExZ4v4AJs5BaqAJcJQ",
-        "billing_period": "2026-12-16 12:08 AM ET",
-        "attempts": 9,
-        "next_retry": null,
-        "older_open_invoices_reference_only": []
+        "product": "Seller Assist $49.00 + Seller Lead Engine $64.50",
+        "plan": "Seller Assist $49.00 + Seller Lead Engine $64.50",
+        "amount_owed": 113.5,
+        "since": "Dec 24, 2026",
+        "invoice_or_payment_id": "in_1UqL6pExZ4v4AJs58Mx8knqg, in_1UqL8tExZ4v4AJs5qVmKTbX5",
+        "evidence": "Two subscriptions past_due, two open invoices dated Dec 24: $49.00 and $64.50. Next retry Dec 31. His two $1 seats are excluded.",
+        "components": [
+          {
+            "product": "Seller Assist",
+            "amount": 49.0
+          },
+          {
+            "product": "Seller Lead Engine",
+            "amount": 64.5
+          }
+        ]
       },
       {
-        "name": "Lisa Flannigan",
+        "name": "Bill Bexley",
         "email": null,
-        "product": "Seller Lead Engine",
-        "plan": "Seller Lead Engine",
-        "amount_owed": 64.5,
-        "mrr_at_risk": 64.5,
-        "mrr_note": "Live past-due subscription. Owed is the latest open invoice (Fresh Start; older open invoices are reference only and are never voided).",
-        "last_failure_et": "2026-12-14 3:54 AM ET",
-        "invoice_or_payment_id": "in_1Ujr88ExZ4v4AJs53JANnzdw",
-        "billing_period": "2027-01-06 8:54 PM ET",
-        "attempts": 4,
-        "next_retry": "2026-12-16 4:54 AM ET",
-        "older_open_invoices_reference_only": []
-      },
-      {
-        "name": "Mike Giancanelli",
-        "email": null,
-        "product": "L2L+Falcon bundle (Seller Assist + Listing to Leads)",
-        "plan": "L2L+Falcon bundle (Seller Assist + Listing to Leads)",
-        "amount_owed": 119.0,
-        "mrr_at_risk": 119.0,
-        "mrr_note": "Live past-due subscription. Owed is the latest open invoice (Fresh Start; older open invoices are reference only and are never voided).",
-        "last_failure_et": "2026-12-14 3:12 PM ET",
-        "invoice_or_payment_id": "in_1UlryAExZ4v4AJs59XUKM8BG",
-        "billing_period": "2027-01-12 10:11 AM ET",
-        "attempts": 2,
-        "next_retry": "2026-12-16 7:12 PM ET",
-        "older_open_invoices_reference_only": []
-      },
-      {
-        "name": "Mike Giancanelli",
-        "email": null,
-        "product": "CRM",
-        "plan": "CRM",
-        "amount_owed": 99.0,
-        "mrr_at_risk": 99.0,
-        "mrr_note": "Live past-due subscription. Owed is the latest open invoice (Fresh Start; older open invoices are reference only and are never voided).",
-        "last_failure_et": "2026-12-14 3:09 PM ET",
-        "invoice_or_payment_id": "in_1UlrunExZ4v4AJs5ePiqpNSx",
-        "billing_period": "2027-01-12 10:08 AM ET",
-        "attempts": 2,
-        "next_retry": "2026-12-16 7:09 PM ET",
-        "older_open_invoices_reference_only": []
+        "product": "Leads + Falcon",
+        "plan": "Leads + Falcon",
+        "amount_owed": 109.0,
+        "since": "Dec 25, 2026",
+        "invoice_or_payment_id": "in_1UqbngExZ4v4AJs5gZunONiV",
+        "evidence": "Subscription past_due. Invoice open, $109.00 remaining, failed Dec 25, 27 and 29. His CRM subscription is active and paid Dec 23. Older open invoices (Oct 5 $138, Nov 22 $79) are reference only."
       },
       {
         "name": "Stacio Castillo",
@@ -741,37 +706,199 @@
         "product": "Seller Assist",
         "plan": "Seller Assist",
         "amount_owed": 79.0,
-        "mrr_at_risk": 79.0,
-        "mrr_note": "Live past-due subscription. Owed is the latest open invoice (Fresh Start; older open invoices are reference only and are never voided).",
-        "last_failure_et": "2026-12-10 10:18 PM ET",
+        "since": "Nov 30, 2026",
         "invoice_or_payment_id": "in_1UhVOhExZ4v4AJs5opJVhmfv",
-        "billing_period": "2026-12-30 9:16 AM ET",
-        "attempts": 9,
-        "next_retry": null,
-        "older_open_invoices_reference_only": [
-          {
-            "id": "in_1UWGbwExZ4v4AJs5XY7kdZwh",
-            "remaining": 79.0,
-            "created": "2026-10-30 10:16 AM ET"
-          }
-        ]
+        "evidence": "Subscription past_due. Invoice open, $79.00 remaining. Older open invoice Oct 30 $79 is the same amount and is not added. Dec 30 renewal invoice is still a draft."
+      },
+      {
+        "name": "Jarvis Gandy",
+        "email": null,
+        "product": "Seller Assist",
+        "plan": "Seller Assist",
+        "amount_owed": 79.0,
+        "since": "Nov 16, 2026",
+        "invoice_or_payment_id": "in_1UnASDExZ4v4AJs5lJBKFCbF",
+        "evidence": "Subscription past_due. Latest open invoice Dec 16, $79.00. Nov 16 open invoice $79 is the same amount and is not added. Renewing per Smarty; counted as past due."
+      },
+      {
+        "name": "Lisa Flannigan",
+        "email": null,
+        "product": "Seller Lead Engine",
+        "plan": "Seller Lead Engine",
+        "amount_owed": 64.5,
+        "since": "Dec 6, 2026",
+        "invoice_or_payment_id": "in_1Ujr88ExZ4v4AJs53JANnzdw",
+        "evidence": "Subscription past_due. Invoice open, $64.50 remaining, 9 attempts. Her L2L+Falcon bundle is active (paid Dec 29, $39.00)."
+      },
+      {
+        "name": "Daniel Dawson",
+        "email": null,
+        "product": "Seller Assist",
+        "plan": "Seller Assist",
+        "amount_owed": 49.0,
+        "since": "Dec 22, 2026",
+        "invoice_or_payment_id": "in_1UpUeAExZ4v4AJs5y2As6dNw",
+        "evidence": "Subscription past_due. Invoice open, $49.00 remaining, failed Dec 22, 24, 27 and 28. Next retry Dec 30, 9:07 PM ET."
+      },
+      {
+        "name": "Joe Guerrero",
+        "email": null,
+        "product": "back CRM $198",
+        "plan": "back CRM $198",
+        "amount_owed": 198.0,
+        "since": "Dec 30, 2026",
+        "invoice_or_payment_id": "ch_3UsKoMExZ4v4AJs51kn9qnsB",
+        "evidence": "Smarty, Dec 30: Joe Guerrero owes $198 in back CRM, shown on its own line. Charge 'November & December CRM' $198.00 failed Dec 30, 6:12 AM ET. His current invoice (Dec 25, $79.00) was paid Dec 28, so he has no current past due.",
+        "back_crm": true
+      }
+    ],
+    "as_of": "as of Dec 30, 9:17 AM ET, live Stripe",
+    "owed_total_current_past_due": 613.0,
+    "owed_total_back_crm": 198.0,
+    "removed_since_dec14_list": [
+      {
+        "name": "Mike Giancanelli",
+        "product": "L2L+Falcon bundle",
+        "amount": 119.0,
+        "reason": "Paid Dec 16, 7:12 PM ET. Invoice in_1UlryAExZ4v4AJs59XUKM8BG paid. Subscription active."
+      },
+      {
+        "name": "Mike Giancanelli",
+        "product": "CRM",
+        "amount": 99.0,
+        "reason": "Paid Dec 16, 7:09 PM ET. Invoice in_1UlrunExZ4v4AJs5ePiqpNSx paid. Subscription active."
       },
       {
         "name": "Thom Tillier",
-        "email": null,
         "product": "CRM (plan includes Seller Assist)",
-        "plan": "CRM (plan includes Seller Assist)",
-        "amount_owed": 199.0,
-        "mrr_at_risk": 199.0,
-        "mrr_note": "Live past-due subscription. Owed is the latest open invoice (Fresh Start; older open invoices are reference only and are never voided).",
-        "last_failure_et": "2026-12-13 4:38 PM ET",
-        "invoice_or_payment_id": "in_1UlaZgExZ4v4AJs5lseT6TfT",
-        "billing_period": "2027-01-11 3:37 PM ET",
-        "attempts": 2,
-        "next_retry": "2026-12-16 4:38 AM ET",
-        "older_open_invoices_reference_only": []
+        "amount": 199.0,
+        "reason": "Paid Dec 16, 4:38 AM ET. Invoice in_1UlaZgExZ4v4AJs5lseT6TfT paid. Subscription active."
       }
-    ]
+    ],
+    "not_listed": [
+      "Camille Haynes: new signup Dec 29, $99.00 failed, subscription incomplete. Not a past-due renewal; not counted.",
+      "Cee Rhodes: paid $99.00 Dec 29, 6:43 PM ET; CRM subscription active. Two incomplete duplicate signups and an open invoice on a canceled subscription are not owed.",
+      "$1 seat past-due subscriptions (Christina Johnson, Saida Gomez, Pamela Jackson, Leslie Meneus, two for Tom Micheletti) are excluded.",
+      "Old open invoices on active or canceled subscriptions for people who are paying now are not owed (Fresh Start)."
+    ],
+    "previous_dec14_list": {
+      "owed_total": 758.5,
+      "row_count": 7,
+      "customer_count": 6,
+      "rows": [
+        {
+          "name": "Chris DiCristo",
+          "email": null,
+          "product": "CRM (partner-billed line)",
+          "plan": "CRM (partner-billed line)",
+          "amount_owed": 119.0,
+          "mrr_at_risk": 119.0,
+          "mrr_note": "Live past-due subscription. Owed is the latest open invoice (Fresh Start; older open invoices are reference only and are never voided).",
+          "last_failure_et": "2026-12-13 2:03 PM ET",
+          "invoice_or_payment_id": "in_1UmH7RExZ4v4AJs5rOakiyq6",
+          "billing_period": "2027-01-13 1:02 PM ET",
+          "attempts": 1,
+          "next_retry": "2026-12-16 5:03 AM ET",
+          "older_open_invoices_reference_only": []
+        },
+        {
+          "name": "Jarvis Gandy",
+          "email": null,
+          "product": "Seller Assist",
+          "plan": "Seller Assist",
+          "amount_owed": 79.0,
+          "mrr_at_risk": 79.0,
+          "mrr_note": "Live past-due subscription. Owed is the latest open invoice (Fresh Start; older open invoices are reference only and are never voided).",
+          "last_failure_et": "2026-10-17 1:09 PM ET",
+          "invoice_or_payment_id": "in_1UcI9eExZ4v4AJs5BaqAJcJQ",
+          "billing_period": "2026-12-16 12:08 AM ET",
+          "attempts": 9,
+          "next_retry": null,
+          "older_open_invoices_reference_only": []
+        },
+        {
+          "name": "Lisa Flannigan",
+          "email": null,
+          "product": "Seller Lead Engine",
+          "plan": "Seller Lead Engine",
+          "amount_owed": 64.5,
+          "mrr_at_risk": 64.5,
+          "mrr_note": "Live past-due subscription. Owed is the latest open invoice (Fresh Start; older open invoices are reference only and are never voided).",
+          "last_failure_et": "2026-12-14 3:54 AM ET",
+          "invoice_or_payment_id": "in_1Ujr88ExZ4v4AJs53JANnzdw",
+          "billing_period": "2027-01-06 8:54 PM ET",
+          "attempts": 4,
+          "next_retry": "2026-12-16 4:54 AM ET",
+          "older_open_invoices_reference_only": []
+        },
+        {
+          "name": "Mike Giancanelli",
+          "email": null,
+          "product": "L2L+Falcon bundle (Seller Assist + Listing to Leads)",
+          "plan": "L2L+Falcon bundle (Seller Assist + Listing to Leads)",
+          "amount_owed": 119.0,
+          "mrr_at_risk": 119.0,
+          "mrr_note": "Live past-due subscription. Owed is the latest open invoice (Fresh Start; older open invoices are reference only and are never voided).",
+          "last_failure_et": "2026-12-14 3:12 PM ET",
+          "invoice_or_payment_id": "in_1UlryAExZ4v4AJs59XUKM8BG",
+          "billing_period": "2027-01-12 10:11 AM ET",
+          "attempts": 2,
+          "next_retry": "2026-12-16 7:12 PM ET",
+          "older_open_invoices_reference_only": []
+        },
+        {
+          "name": "Mike Giancanelli",
+          "email": null,
+          "product": "CRM",
+          "plan": "CRM",
+          "amount_owed": 99.0,
+          "mrr_at_risk": 99.0,
+          "mrr_note": "Live past-due subscription. Owed is the latest open invoice (Fresh Start; older open invoices are reference only and are never voided).",
+          "last_failure_et": "2026-12-14 3:09 PM ET",
+          "invoice_or_payment_id": "in_1UlrunExZ4v4AJs5ePiqpNSx",
+          "billing_period": "2027-01-12 10:08 AM ET",
+          "attempts": 2,
+          "next_retry": "2026-12-16 7:09 PM ET",
+          "older_open_invoices_reference_only": []
+        },
+        {
+          "name": "Stacio Castillo",
+          "email": null,
+          "product": "Seller Assist",
+          "plan": "Seller Assist",
+          "amount_owed": 79.0,
+          "mrr_at_risk": 79.0,
+          "mrr_note": "Live past-due subscription. Owed is the latest open invoice (Fresh Start; older open invoices are reference only and are never voided).",
+          "last_failure_et": "2026-12-10 10:18 PM ET",
+          "invoice_or_payment_id": "in_1UhVOhExZ4v4AJs5opJVhmfv",
+          "billing_period": "2026-12-30 9:16 AM ET",
+          "attempts": 9,
+          "next_retry": null,
+          "older_open_invoices_reference_only": [
+            {
+              "id": "in_1UWGbwExZ4v4AJs5XY7kdZwh",
+              "remaining": 79.0,
+              "created": "2026-10-30 10:16 AM ET"
+            }
+          ]
+        },
+        {
+          "name": "Thom Tillier",
+          "email": null,
+          "product": "CRM (plan includes Seller Assist)",
+          "plan": "CRM (plan includes Seller Assist)",
+          "amount_owed": 199.0,
+          "mrr_at_risk": 199.0,
+          "mrr_note": "Live past-due subscription. Owed is the latest open invoice (Fresh Start; older open invoices are reference only and are never voided).",
+          "last_failure_et": "2026-12-13 4:38 PM ET",
+          "invoice_or_payment_id": "in_1UlaZgExZ4v4AJs5lseT6TfT",
+          "billing_period": "2027-01-11 3:37 PM ET",
+          "attempts": 2,
+          "next_retry": "2026-12-16 4:38 AM ET",
+          "older_open_invoices_reference_only": []
+        }
+      ]
+    }
   },
   "unsourced_figures": [
     "TD statement has no running balance, so the $2,205.55 Nov 30 ending balance is derived.",
