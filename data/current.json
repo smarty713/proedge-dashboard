@@ -1,9 +1,9 @@
 {
-  "title": "SP Smart Business Solutions LLC \u2014 Business health dashboard",
-  "version": "v13",
+  "title": "SP Smart Business Solutions LLC: Business health dashboard",
+  "version": "v14",
   "refresh": "weekly",
-  "as_of": "Wednesday, December 30, 2026, 1:55 PM America/New_York",
-  "as_of_iso": "2026-12-30T13:55:00-05:00",
+  "as_of": "Saturday, January 2, 2027, 11:36 AM America/New_York",
+  "as_of_iso": "2027-01-02T11:36:00-05:00",
   "timezone": "America/New_York",
   "account": "acct_1Oz0mOExZ4v4AJs5",
   "read_only": true,
@@ -45,7 +45,7 @@
         },
         "bpo": {
           "official_count_smarty": 71,
-          "official_source": "Smarty\u2019s official BPO count of 71 (not rerun). December BPO partner payment: $1,962.00 collected Dec 15, 2026 (Stripe fee $57.20, net $1,904.80). Paid per active CRM as a one-off charge, not a subscription, so not in Active MRR. Prior months: Oct $2,196.00, Nov $1,936.00.",
+          "official_source": "Smarty’s official BPO count of 71 (not rerun). December BPO partner payment: $1,962.00 collected Dec 15, 2026 (Stripe fee $57.20, net $1,904.80). Paid per active CRM as a one-off charge, not a subscription, so not in Active MRR. Prior months: Oct $2,196.00, Nov $1,936.00.",
           "live_1_dollar_seats_stripe": {
             "subscriptions": 52,
             "unique_customers": 46,
@@ -102,7 +102,7 @@
       "vendor_comparison": {
         "label": "Stripe collected vs Listing to Leads vendor paid (TD)",
         "collected_definition": "Stripe collections on standalone Listing to Leads only (historical method; bundle shares are not in these collected figures).",
-        "paid_definition": "TD LISTINGSTOLEADS debits, $750.00 each month January\u2013October 2026. TD is truth for payouts. November is not in the file through Nov 9 (typically posts around the 20th).",
+        "paid_definition": "TD LISTINGSTOLEADS debits, $750.00 each month January–October 2026. TD is truth for payouts. November is not in the file through Nov 9 (typically posts around the 20th).",
         "jan_oct": {
           "collected": 3869,
           "paid": 7500,
@@ -393,7 +393,7 @@
       "people_total": 19,
       "seat_total_including_free": 20,
       "customer_total_including_free": 19,
-      "count_gap": "16 paying seats (15 people) + 3 free + 1 paused = 20 seats, against Smarty\u2019s count of 21 users. Not reconciled to the vendor list for Dec 14.",
+      "count_gap": "16 paying seats (15 people) + 3 free + 1 paused = 20 seats, against Smarty’s count of 21 users. Not reconciled to the vendor list for Dec 14.",
       "mrr_basis_note": "MRR uses the current Stripe price net of ongoing coupons. Half-price eXp seats now carry their coupon in Stripe, so the Smarty-rate and Stripe-billed figures are the same ($1,849.00). At list price the same seats would be $2,042.50.",
       "partner_payout": {
         "label": "India partner payout (PAYPAL IPROSERVICE)",
@@ -520,25 +520,25 @@
         "rows": [
           {
             "when": "2026-09-29T11:01:05-04:00",
-            "description": "CRM Performance Audit\u2122",
+            "description": "CRM Performance Audit™",
             "amount": 99,
             "name": null
           },
           {
             "when": "2026-09-30T13:56:38-04:00",
-            "description": "CRM Performance Audit\u2122",
+            "description": "CRM Performance Audit™",
             "amount": 99,
             "name": null
           },
           {
             "when": "2026-10-01T11:11:49-04:00",
-            "description": "CRM Performance Audit\u2122",
+            "description": "CRM Performance Audit™",
             "amount": 99,
             "name": null
           },
           {
             "when": "2026-10-04T11:22:44-04:00",
-            "description": "ProEdge AI Accelerator\u2122 Light Setup",
+            "description": "ProEdge AI Accelerator™ Light Setup",
             "amount": 449,
             "name": null
           },
@@ -550,67 +550,67 @@
           },
           {
             "when": "2026-10-15T07:37:08-04:00",
-            "description": "CRM Performance Audit\u2122 AI Launch\u2122",
+            "description": "CRM Performance Audit™ AI Launch™",
             "amount": 496,
             "name": null
           },
           {
             "when": "2026-10-19T08:18:40-04:00",
-            "description": "CRM Performance Audit\u2122",
+            "description": "CRM Performance Audit™",
             "amount": 99,
             "name": null
           },
           {
             "when": "2026-10-21T16:01:19-04:00",
-            "description": "AI Launch\u2122",
+            "description": "AI Launch™",
             "amount": 397,
             "name": null
           },
           {
             "when": "2026-10-22T09:50:00-04:00",
-            "description": "CRM Performance Audit\u2122",
+            "description": "CRM Performance Audit™",
             "amount": 99,
             "name": null
           },
           {
             "when": "2026-10-26T08:31:04-04:00",
-            "description": "CRM Performance Audit\u2122 & AI Launch\u2122",
+            "description": "CRM Performance Audit™ & AI Launch™",
             "amount": 496,
             "name": null
           },
           {
             "when": "2026-10-27T08:22:24-04:00",
-            "description": "CRM Performance Audit\u2122",
+            "description": "CRM Performance Audit™",
             "amount": 99,
             "name": null
           },
           {
             "when": "2026-10-27T11:07:02-04:00",
-            "description": "ProEdge AI Accelerator\u2122 Light Audit and AI launch",
+            "description": "ProEdge AI Accelerator™ Light Audit and AI launch",
             "amount": 449,
             "name": null
           },
           {
             "when": "2026-10-29T07:37:56-04:00",
-            "description": "CRM Performance Audit\u2122",
+            "description": "CRM Performance Audit™",
             "amount": 99,
             "name": null
           },
           {
             "when": "2026-10-30T08:24:05-04:00",
-            "description": "CRM Performance Audit\u2122",
+            "description": "CRM Performance Audit™",
             "amount": 99,
             "name": null
           },
           {
             "when": "2026-10-30T12:07:17-04:00",
-            "description": "CRM Performance Audit\u2122",
+            "description": "CRM Performance Audit™",
             "amount": 99,
             "name": null
           },
           {
             "when": "2026-11-03T14:13:50-05:00",
-            "description": "CRM Performance Audit\u2122",
+            "description": "CRM Performance Audit™",
             "amount": 99,
             "name": null
           }
@@ -1455,6 +1455,329 @@
       "expected_dec31_payout_known": 74.31,
       "expected_dec31_payout_note": "Pending $81.48 less the negative available balance $7.17 = $74.31, plus any Stripe charges from about 5:29 AM to 7:00 PM ET Dec 30 (Dec 30 renewals and wallet recharges), less fees. Not yet known.",
       "note": "Not yet in TD x8215 as of the Dec 30, 5:12 AM ET export. The Dec 29 payout of $930.32 is in transit, Stripe arrival date Dec 30. The $129.00 refund on Dec 29 was a single legitimate refund and is already deducted from it."
+    },
+    "closed": true,
+    "final_close": {
+      "period": "Dec 1 to Dec 31, 2026, including Dec 31 pending items (Remitly $480.00, Dubb $100.00)",
+      "deposits": 23487.6,
+      "operating_outflows_net": 16611.68,
+      "operating_profit": 6875.92,
+      "ending_balance_dec31": 804.94,
+      "split": {
+        "smarty_share": 5437.96,
+        "tom_share": 1437.96,
+        "smarty_draws": 6800.0,
+        "tom_draws": 1100.0,
+        "smarty_over": 1362.04,
+        "tom_left": 337.96
+      }
+    }
+  },
+  "january_current": {
+    "month": "2027-01",
+    "label": "January 2027",
+    "as_of": "Saturday, January 2, 2027, 11:36 AM America/New_York",
+    "projection": {
+      "title": "Projected January profit",
+      "basis": "Every live Stripe subscription pays (active, trialing, past_due; paused excluded), after coupons and recurring discount lines. Expenses same as the December close, with Listing to Leads removed and AI Employee expense shown as its own line, currently $0.00 until Smarty confirms the January amount. Wallet uses December wallet recharge revenue.",
+      "parameters": {
+        "january_ai_employee_expense": {
+          "value": 0.0,
+          "status": "pending_smarty",
+          "note": "January AI Employee cost not yet given by Smarty. Set to 0 until confirmed. December was $1,926.52."
+        }
+      },
+      "revenue": {
+        "subscriptions_gross": 15590.49,
+        "subscription_count": 134,
+        "wallet_ghl_rebilling_gross": 5666.23,
+        "wallet_basis": "Same as December: succeeded Stripe wallet recharges Dec 1 to 31, 2026, gross $5,666.23 (195 charges), including the recharges on Smarty's own accounts, which count as Agent Recharge revenue. January 1 to 2 wallet recharges so far: $113.11 gross (7 charges). TD rows for Jan 1 to 2 are not itemized, so no January TD pace is available.",
+        "total_gross": 21256.72,
+        "stripe_fees_estimate": 713.5,
+        "stripe_fees_note": "Estimate at 2.9% + $0.30 per charge: subscriptions $490.67 (annual plans charged once a year, divided by 12) plus wallet $222.83.",
+        "total_net_of_fees": 20543.22
+      },
+      "costs": {
+        "lines": [
+          {
+            "label": "GHL / HighLevel: wallet and other",
+            "amount": 5834.28
+          },
+          {
+            "label": "GHL / HighLevel: agency subscription",
+            "amount": 536.76
+          },
+          {
+            "label": "GHL refund, netted against GHL",
+            "amount": -31.4
+          },
+          {
+            "label": "iList / Seller Assist vendor (December bill, same as December)",
+            "amount": 2843.0
+          },
+          {
+            "label": "India partner, Seller Lead Engine: 21 active accounts x $64.50",
+            "amount": 1354.5
+          },
+          {
+            "label": "Virtual Team (Remitly)",
+            "amount": 1740.0
+          },
+          {
+            "label": "Software, subscriptions and dev, net of WAVV and OverallAgent refunds",
+            "amount": 1215.5
+          },
+          {
+            "label": "Affiliate payouts",
+            "amount": 402.09
+          },
+          {
+            "label": "Other operating",
+            "amount": 104.93
+          },
+          {
+            "label": "Listing to Leads vendor (removed)",
+            "amount": 0.0
+          }
+        ],
+        "ai_employee_expense_parameter": 0.0,
+        "total": 13999.66,
+        "december_operating_costs_net": 16611.68,
+        "notes": [
+          "December operating costs net $16,611.68, less Listing to Leads $750.00, less AI Employee $1,926.52, plus India increase $64.50 = $13,999.66.",
+          "India: Smarty's Dec 31 Lead Engine list has 21 active accounts with Tom Murphy excluded. December payment $1,290.00 was for 20 accounts. If India bills 19, the cost is $1,225.50 and profit is $129.00 higher.",
+          "iList: December bill $2,843.00 kept. No January iList bill yet.",
+          "No L2L revenue and no L2L vendor cost."
+        ]
+      },
+      "projected_profit": 6543.56,
+      "projected_profit_before_fees": 7257.06,
+      "split": {
+        "rule": "First $4,000 of monthly profit to Smarty, the rest 50/50 with Tom Kelly, no carryforward.",
+        "smarty_share": 5271.78,
+        "tom_share": 1271.78,
+        "before_fees": {
+          "smarty_share": 5628.53,
+          "tom_share": 1628.53
+        }
+      },
+      "january_draws_to_date": {
+        "smarty": 900.0,
+        "tom": 0.0,
+        "note": "Smarty's $900 draw on Jan 1 or 2 counts as a January draw (Smarty, Jan 2)."
+      },
+      "td_balance_jan2": 277.11
+    },
+    "categories": [
+      {
+        "id": "crm",
+        "label": "CRM",
+        "projected_revenue": 8744.33,
+        "customers": 67
+      },
+      {
+        "id": "seller_assist",
+        "label": "Seller Assist",
+        "projected_revenue": 4198.66,
+        "customers": 55
+      },
+      {
+        "id": "leads",
+        "label": "Leads",
+        "projected_revenue": 2107.0,
+        "customers": 18
+      },
+      {
+        "id": "services",
+        "label": "Services",
+        "projected_revenue": 540.5,
+        "customers": 8
+      },
+      {
+        "id": "ghl_rebilling",
+        "label": "GHL Rebilling",
+        "projected_revenue": 5666.23,
+        "customers": null,
+        "customers_note": "Wallet recharges are usage, not subscriptions, so no customer count."
+      }
+    ],
+    "category_total": 21256.72,
+    "product_mapping": [
+      {
+        "product": "CRM plans (CRMV2, CRMV2 Legacy, AI-Powered CRM, 99 Plan, 149 Plan, Essential, Small Business, Lenders, CRM & AI Re-Signup), after coupons and recurring discount lines",
+        "category": "CRM"
+      },
+      {
+        "product": "Advanced $278 (and annual Advanced): Seller Assist $79, rest CRM",
+        "category": "CRM + Seller Assist"
+      },
+      {
+        "product": "Premier, Sfreddo and Guerrero $179 each: CRM $100 (CRM $99 + $1) + Falcon/Seller Assist $79",
+        "category": "CRM + Seller Assist"
+      },
+      {
+        "product": "Premier, Tom Murphy $279: CRM $200 + Seller Assist $79 (L2L $30 and MailBox Power $70 removed from $379)",
+        "category": "CRM + Seller Assist"
+      },
+      {
+        "product": "L2L+Falcon Bundle $119, now $79 after the $40 coupon (Flannigan $49 after ProCRM70): all Seller Assist",
+        "category": "Seller Assist"
+      },
+      {
+        "product": "MBP+L2L+Falcon Bundle, Cee Rhodes now $79: all Seller Assist",
+        "category": "Seller Assist"
+      },
+      {
+        "product": "Cash Offer Platform (iList) and iBuyer Offers, including annual",
+        "category": "Seller Assist"
+      },
+      {
+        "product": "Leads + Falcon $208 (Bexley, Peron): Seller Assist $79 + Leads $129",
+        "category": "Seller Assist + Leads"
+      },
+      {
+        "product": "Listing Engine (Seller Lead Engine), monthly and annual, after coupons",
+        "category": "Leads"
+      },
+      {
+        "product": "AI Employee $21 (Bryan Messick)",
+        "category": "Services"
+      },
+      {
+        "product": "Seller Offer Engine Starter $197 (Brian Beck, Hedilson Vieira)",
+        "category": "Services"
+      },
+      {
+        "product": "Send Grid $10.50 (Michael Peron)",
+        "category": "Services"
+      },
+      {
+        "product": "SaaS - 5 CRMs $100 (Andrea Leassear)",
+        "category": "Services"
+      },
+      {
+        "product": "CRM Extra CRM $5 add-on (Christian Bolling, John Boyce, Ryan Michael)",
+        "category": "Services"
+      },
+      {
+        "product": "Wallet auto and manual recharges",
+        "category": "GHL Rebilling"
+      },
+      {
+        "product": "Listing to Leads (canceled Jan 1)",
+        "category": "Removed"
+      }
+    ],
+    "customer_counts": {
+      "basis": "Per person, all Stripe IDs and emails for one person rolled up. Live = active, trialing or past_due. Paused not counted. $1 seats excluded.",
+      "by_category": [
+        {
+          "label": "CRM",
+          "customers": 67
+        },
+        {
+          "label": "Seller Assist",
+          "customers": 55
+        },
+        {
+          "label": "Leads",
+          "customers": 18
+        },
+        {
+          "label": "Services",
+          "customers": 8
+        },
+        {
+          "label": "GHL Rebilling",
+          "customers": null
+        }
+      ],
+      "unique_paying_customers": 83,
+      "note": "A person can be in more than one category, so category counts are not added together."
+    },
+    "movement": {
+      "period": "January 1 to 2, 2027",
+      "crm": {
+        "baseline_dec_31": 67,
+        "current": 67,
+        "new": 0,
+        "lost": 0,
+        "net": 0
+      },
+      "all_paying": {
+        "baseline_dec_31": 85,
+        "current": 83,
+        "new": 0,
+        "lost": 2,
+        "net": -2,
+        "lost_customers": [
+          {
+            "name": "Lisa Angell",
+            "date": "Jan 1, 2027",
+            "reason": "Only subscription was Listing to Leads $30, canceled Jan 1"
+          },
+          {
+            "name": "Trena Harris",
+            "date": "Jan 1, 2027",
+            "reason": "Only subscription was Listing to Leads $30, canceled Jan 1"
+          }
+        ],
+        "baseline_note": "Dec 31 baseline 85 rebuilt from live Stripe with the same rules (paying people, $1 seats and paused excluded). The Dec 30 dashboard showed 86."
+      },
+      "not_counted": [
+        "Rob Dietrich started a CRM signup on Jan 2, 2027, but it is incomplete (payment failed), so not counted as new."
+      ],
+      "not_losses": [
+        "Harry Moore, Sue Steinmann, Rachael Abraham and Kathleen Militello lost their Listing to Leads subscription on Jan 1 but keep other live subscriptions."
+      ]
+    },
+    "chase_list": {
+      "rule": "Live subscriptions with more than 3 failed payment attempts on a currently unpaid invoice, or more than 3 failed attempts in the last 90 days without a later successful payment. One distinct amount per person. Wallet recharges, own accounts and $1 seats excluded. Anyone currently paying owes $0 for older periods.",
+      "rows": [
+        {
+          "name": "Chris DiCristo",
+          "product": "CRM",
+          "amount_owed": 119.0,
+          "failed_attempts": 9,
+          "failed_attempts_basis": "9 failed card charges, Dec 13 to Dec 27, 2026, on the open Dec 13 invoice",
+          "last_failed": "Dec 27, 2026",
+          "next_retry": "None scheduled in Stripe"
+        },
+        {
+          "name": "Jarvis Gandy",
+          "product": "Seller Assist",
+          "amount_owed": 79.0,
+          "failed_attempts": 9,
+          "failed_attempts_basis": "Stripe attempt count 9 on the open Dec 16 invoice (also 9 on the open Nov 16 invoice). No card on file, so no card charges were recorded. One distinct amount, retries and months not added.",
+          "last_failed": "Dec 16, 2026",
+          "next_retry": "None scheduled in Stripe"
+        },
+        {
+          "name": "Stacio Castillo",
+          "product": "Seller Assist",
+          "amount_owed": 79.0,
+          "failed_attempts": 9,
+          "failed_attempts_basis": "Stripe attempt count 9 on the open Nov 30 invoice (also 9 on the open Oct 30 invoice). The Dec 30 invoice has 2 attempts. One distinct amount.",
+          "last_failed": "Dec 30, 2026",
+          "next_retry": "Jan 2, 2027, 10:17 PM ET"
+        },
+        {
+          "name": "Daniel Dawson",
+          "product": "Seller Assist",
+          "amount_owed": 49.0,
+          "failed_attempts": 6,
+          "failed_attempts_basis": "6 failed card charges, Dec 22, 2026 to Jan 1, 2027, on the open Dec 22 invoice",
+          "last_failed": "Jan 1, 2027",
+          "next_retry": "Jan 3, 2027, 2:07 PM ET"
+        }
+      ],
+      "total_owed": 326.0,
+      "not_listed": [
+        "Lisa Flannigan: Lead Engine $64.50 invoice from Dec 6 still open with 9 attempts, but a $64.50 Lead System payment succeeded Dec 30. Treated as paid.",
+        "Joe Guerrero: back CRM $198 charge failed once on Dec 30. Not more than 3 failures. Still owed per Smarty.",
+        "Victor Ruelas Ochoa: CRM renewal failed once on Jan 2. Not more than 3 failures.",
+        "Bill Bexley, Tom Micheletti and others with earlier failures paid later, so they owe $0 for older periods."
+      ]
     }
   }
 }

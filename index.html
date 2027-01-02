@@ -1200,6 +1200,71 @@ function decemberCashHTML(raw){
     (dc.split_to_date?"<h2 style=\"margin-top:18px\">Split on profit to date</h2><div class=\"xfer\"><table><tbody>"+[["December profit to date","profit"],["Smarty share","smarty_share"],["Tom share","tom_share"],["Smarty drawn","smarty_drawn"],["Tom drawn","tom_drawn"],["Smarty over share","smarty_over"],["Tom left to draw","tom_left"]].map(x=>"<tr><th>"+x[0]+"</th><td>"+money(dc.split_to_date[x[1]])+"</td></tr>").join("")+"</tbody></table></div><p class=\"fine\">"+esc(dc.split_to_date.note||"")+"</p>":"")+"<h2 style=\"margin-top:18px\">December forecast and split</h2>"+(dc.forecast_status?"<p class=\"note\">"+esc(dc.forecast_status)+"</p>":"")+"<p class=\"lede\">"+esc(dc.forecast_window||"")+"</p><div class=\"xfer\">"+caseTable+"</div>"+
     "<p class=\"note\">"+esc(dc.split_rule||"")+"</p>"+basis+"</section>";
 }
+function januaryCurrentHTML(raw){
+  const j=raw&&raw.january_current;
+  if(!j) return "";
+  const m=n=>(n===null||n===undefined)?"n/a":usd(n);
+  const pj=j.projection||{};
+  const rv=pj.revenue||{};
+  const co=pj.costs||{};
+  const sp=pj.split||{};
+  const ai=(pj.parameters&&pj.parameters.january_ai_employee_expense)||{};
+  const costRows=(co.lines||[]).map(e=>"<tr><th>"+esc(e.label)+"</th><td>"+m(e.amount)+"</td></tr>").join("");
+  const top="<section class=\"panel\" id=\"january-projection\"><p class=\"kicker\">"+esc(j.label||"Current month")+"</p><h2>"+esc(pj.title||"Projected profit")+"</h2>"+
+  "<div class=\"xfer\"><table><tbody>"+
+  "<tr><th>Projected revenue, subscriptions (gross)</th><td>"+m(rv.subscriptions_gross)+"</td></tr>"+
+  "<tr><th>Projected revenue, GHL Rebilling wallet (gross, same as December)</th><td>"+m(rv.wallet_ghl_rebilling_gross)+"</td></tr>"+
+  "<tr class=\"total\"><th>Projected revenue, total gross</th><td>"+m(rv.total_gross)+"</td></tr>"+
+  "<tr><th>Stripe fees (estimate, 2.9% + $0.30 per charge)</th><td>-"+m(rv.stripe_fees_estimate)+"</td></tr>"+
+  "<tr class=\"total\"><th>Projected revenue, net of fees</th><td>"+m(rv.total_net_of_fees)+"</td></tr>"+
+  costRows+
+  "<tr><th>AI Employee expense</th><td>"+m(ai.value)+"</td></tr>"+
+  "<tr class=\"total\"><th>Projected costs</th><td>"+m(co.total)+"</td></tr>"+
+  "<tr class=\"total\"><th>Projected January profit</th><td>"+m(pj.projected_profit)+"</td></tr>"+
+  "<tr><th>Smarty share</th><td>"+m(sp.smarty_share)+"</td></tr>"+
+  "<tr><th>Tom Kelly share</th><td>"+m(sp.tom_share)+"</td></tr>"+
+  "</tbody></table></div>"+
+  "<p class=\"note\">"+esc(sp.rule||"")+"</p>"+
+  "<p class=\"fine\">"+esc(pj.basis||"")+"</p>"+
+  "<p class=\"fine\">"+esc(rv.wallet_basis||"")+"</p>"+
+  "<p class=\"fine\">"+esc(rv.stripe_fees_note||"")+"</p>"+
+  (co.notes||[]).map(n=>"<p class=\"fine\">"+esc(n)+"</p>").join("")+
+  (pj.january_draws_to_date?"<p class=\"fine\">January draws so far: Smarty "+m(pj.january_draws_to_date.smarty)+", Tom "+m(pj.january_draws_to_date.tom)+". "+esc(pj.january_draws_to_date.note||"")+" TD x8215 balance Jan 2: "+m(pj.td_balance_jan2)+".</p>":"")+
+  "</section>";
+  const cats=j.categories||[];
+  const catSec="<section class=\"panel\" id=\"january-categories\"><p class=\"kicker\">Revenue by category</p><h2>Projected January revenue by category</h2>"+
+  "<div class=\"xfer\"><table><thead><tr><th>Category</th><th>Projected revenue (gross)</th></tr></thead><tbody>"+
+  cats.map(c=>"<tr><th>"+esc(c.label)+"</th><td>"+m(c.projected_revenue)+"</td></tr>").join("")+
+  "<tr class=\"total\"><th>Total</th><td>"+m(j.category_total)+"</td></tr></tbody></table></div>"+
+  "<details><summary>Product to category mapping</summary><div class=\"xfer\"><table><thead><tr><th>Product</th><th>Category</th></tr></thead><tbody>"+
+  (j.product_mapping||[]).map(x=>"<tr><th>"+esc(x.product)+"</th><td>"+esc(x.category)+"</td></tr>").join("")+"</tbody></table></div></details></section>";
+  const cc=j.customer_counts||{};
+  const mv=j.movement||{};
+  const crm=mv.crm||{}, all=mv.all_paying||{};
+  const cntSec="<section class=\"panel\" id=\"january-customers\"><p class=\"kicker\">Customers</p><h2>Customer counts by category</h2>"+
+  "<div class=\"xfer\"><table><thead><tr><th>Category</th><th>Customers</th></tr></thead><tbody>"+
+  (cc.by_category||[]).map(c=>"<tr><th>"+esc(c.label)+"</th><td>"+(c.customers===null||c.customers===undefined?"n/a":esc(c.customers))+"</td></tr>").join("")+
+  "<tr class=\"total\"><th>Unique paying customers</th><td>"+esc(cc.unique_paying_customers)+"</td></tr></tbody></table></div>"+
+  "<p class=\"fine\">"+esc(cc.basis||"")+" "+esc(cc.note||"")+"</p>"+
+  "<h2 style=\"margin-top:18px\">Net new and lost customers, "+esc(mv.period||"")+"</h2>"+
+  "<div class=\"xfer\"><table><thead><tr><th></th><th>Dec 31</th><th>Now</th><th>New</th><th>Lost</th><th>Net</th></tr></thead><tbody>"+
+  "<tr><th>CRM customers</th><td>"+esc(crm.baseline_dec_31)+"</td><td>"+esc(crm.current)+"</td><td>"+esc(crm.new)+"</td><td>"+esc(crm.lost)+"</td><td>"+esc(crm.net)+"</td></tr>"+
+  "<tr><th>All paying customers</th><td>"+esc(all.baseline_dec_31)+"</td><td>"+esc(all.current)+"</td><td>"+esc(all.new)+"</td><td>"+esc(all.lost)+"</td><td>"+esc(all.net)+"</td></tr>"+
+  "</tbody></table></div>"+
+  (all.lost_customers||[]).map(x=>"<p class=\"fine\">Lost: "+esc(x.name)+", "+esc(x.date)+". "+esc(x.reason)+".</p>").join("")+
+  (mv.not_losses||[]).map(x=>"<p class=\"fine\">"+esc(x)+"</p>").join("")+
+  (mv.not_counted||[]).map(x=>"<p class=\"fine\">"+esc(x)+"</p>").join("")+
+  "<p class=\"fine\">"+esc(all.baseline_note||"")+"</p></section>";
+  const ch=j.chase_list||{};
+  const chaseSec="<section class=\"panel\" id=\"january-chase\"><p class=\"kicker\">Chase list</p><h2>Subscriptions failed more than 3 times</h2>"+
+  "<div class=\"xfer\"><table><thead><tr><th>Customer</th><th>Product</th><th>Amount owed</th><th>Failed attempts</th><th>Last failed</th><th>Next retry</th></tr></thead><tbody>"+
+  (ch.rows||[]).map(r=>"<tr><th>"+esc(r.name)+"</th><td>"+esc(r.product)+"</td><td>"+m(r.amount_owed)+"</td><td>"+esc(r.failed_attempts)+"</td><td>"+esc(r.last_failed)+"</td><td>"+esc(r.next_retry)+"</td></tr>").join("")+
+  "<tr class=\"total\"><th>Total owed</th><td></td><td>"+m(ch.total_owed)+"</td><td></td><td></td><td></td></tr></tbody></table></div>"+
+  (ch.rows||[]).map(r=>"<p class=\"fine\">"+esc(r.name)+": "+esc(r.failed_attempts_basis)+"</p>").join("")+
+  "<p class=\"fine\">"+esc(ch.rule||"")+"</p>"+
+  (ch.not_listed||[]).map(x=>"<p class=\"fine\">Not listed: "+esc(x)+"</p>").join("")+"</section>";
+  return top+catSec+cntSec+chaseSec;
+}
 async function render(){
   const root=document.getElementById("dashboard");
   try{
@@ -1210,7 +1275,7 @@ async function render(){
     try{await loadChartJs();}catch(e){chartsReady=false;}
     dropCharts();
     document.getElementById("top").innerHTML=headerHTML(current);
-    root.innerHTML=decemberCashHTML(raw)+productChartHTML()+productCardsHTML(current)+statusHTML(current)+trendHTML(current)+weeklyActualsHTML(current);
+    root.innerHTML=raw.january_current?januaryCurrentHTML(raw):(decemberCashHTML(raw)+productChartHTML()+productCardsHTML(current)+statusHTML(current)+trendHTML(current)+weeklyActualsHTML(current));
     const foot=document.getElementById("foot");
     if(foot) foot.textContent=current.company||"";
     try{paintCharts(current,history,chartsReady);}
@@ -1298,6 +1363,14 @@ function review2026HTML(data){
     return `<tr><th>${esc(l.label)}</th><td>${cellMoney(actual[l.key])}</td><td>${cellMoney(forecast[l.key])}</td><td>${cellMoney(sum)}</td></tr>`;
   }).join("");
   const december=`<section class="panel"><p class="kicker">Month to date</p><h2>December</h2><p class="lede">${esc(dec.forecast_window||"")}</p><div class="xfer"><table><thead><tr><th>Product</th><th>Actual to date</th><th>Forecast</th><th>Projected</th></tr></thead><tbody>${decRows}<tr class="total"><th>Total</th><td>${cellMoney(dec.actual_to_date_net)}</td><td>${cellMoney(dec.forecast_total)}</td><td>${cellMoney(dec.projected_december_total)}</td></tr></tbody></table></div><p class="meta"><strong>Renewals in forecast:</strong> ${esc(dec.renewals_in_forecast)}</p><p class="meta"><strong>Past due not counted:</strong> ${esc(dec.past_due_not_counted_subscriptions)} subscriptions, ${cellMoney(dec.past_due_not_counted_dollars)}</p><p class="meta"><strong>Excluded:</strong> ${esc(dec.excluded)}</p></section>`;
+  const dcl=data.december_close;
+  const decemberClose=dcl?`<section class="panel"><p class="kicker">Closed month</p><h2>${esc(dcl.title||"December 2026 closed")}</h2><div class="xfer"><table><tbody>
+    <tr><th>Deposits</th><td>${cellMoney(dcl.deposits)}</td></tr>
+    ${(dcl.expenses||[]).map(e=>`<tr><th>${esc(e.label)}</th><td>${cellMoney(e.amount)}</td></tr>`).join("")}
+    <tr class="total"><th>Operating outflows, net</th><td>${cellMoney(dcl.operating_outflows_net)}</td></tr>
+    <tr class="total"><th>Operating profit</th><td>${cellMoney(dcl.operating_profit)}</td></tr>
+    <tr><th>Ending TD x8215 balance, Dec 31</th><td>${cellMoney(dcl.ending_balance_dec31)}</td></tr>
+    </tbody></table></div><p class="fine">${esc(dcl.note||"")}</p></section>`:"";
   const statements=(cash.months||[]).filter(m=>m.status==="statement");
   const spanText=statements.length?statements.length+" statement months ("+statements[0].label+" to "+statements[statements.length-1].label+").":"";
   const cashHead=`<tr><th>Month</th><th>Beginning</th><th>Stripe payouts</th><th>Other deposits</th><th>Owner contribution</th>${cats.map(c=>`<th>${esc(c.label)}</th>`).join("")}<th>Operating outflows</th><th>Ending balance</th></tr>`;
@@ -1315,7 +1388,7 @@ function review2026HTML(data){
   const cashTotal=`<tr class="total"><th>Jan–Nov</th><td></td><td>${cellMoney(t.deposits_stripe_payouts)}</td><td>${cellMoney(t.deposits_other)}</td><td>${cellMoney(t.owner_contribution)}</td>${cats.map(c=>`<td>${cellMoney(tOut[c.key])}</td>`).join("")}<td>${cellMoney(t.operating_outflows)}</td><td></td></tr>`;
   const points=(cash.reported_balance_points||[]).map(p=>`<p class="note">${esc(reportedPointLabel(p))}</p>`).join("");
   const cashSection=`<section class="panel"><p class="kicker">Operating account</p><h2>Cash (TD Bank x8215)</h2><p class="lede">${esc(cash.account||"")}${spanText?esc(". "+spanText):""}</p><div class="xfer"><table><thead>${cashHead}</thead><tbody>${cashRows}${cashTotal}</tbody></table></div><div class="chart-box line" role="img" aria-label="Line chart of ending balance by month. Missing months are skipped."><canvas id="reviewCashChart"></canvas></div><p class="fine">Ending balance by statement month. Missing months are skipped and not filled in.</p>${points}</section>`;
-  return `<div data-review="2026">${header}<ul class="notes">${notes}</ul>${kpis}${revenue}${failed}${customers}${december}${cashSection}</div>`;
+  return `<div data-review="2026">${header}<ul class="notes">${notes}</ul>${kpis}${revenue}${failed}${customers}${decemberClose||december}${cashSection}</div>`;
 }
 function dropReviewCharts(){
   while(reviewCharts.length){

@@ -1,7 +1,7 @@
 {
   "title": "SP Smart Business Solutions LLC - 2026 Review",
   "generated_at": "2026-12-17 03:11 ET",
-  "period": "Jan 1 to Dec 14, 2026, plus the Dec 15 BPO partner payment (December is month to date plus forecast)",
+  "period": "Jan 1 to Dec 31, 2026 (December closed)",
   "notes": [
     "Revenue is Stripe collections, deduplicated by person, month and product. Failed payments are counted once per person, month and product; a later payment in the same month cancels the failure.",
     "Never-paid wallet recharge retries that ran across months are counted once, at the highest amount, in that month.",
@@ -15,7 +15,8 @@
     "Smarty, Dec 17: the $970.07 of wallet recharges on the SmartytheRealtor / Smarty Home Solutions sub-accounts is Agent Recharge revenue. It stays in revenue; net collected is unchanged.",
     "Dec 27: December paying customers corrected from 42 to 75, month to date through Dec 27 from live Stripe. The 42 used Stripe data only through Dec 14. TD x8215 balance -$79.01 on Dec 27, reported by Smarty.",
     "Dec 30: December cash updated to Dec 1 to 30 from the TD x8215 export. Stripe payouts $21,756.43, operating outflows $16,282.41, derived ending balance $1,325.49, matching the balance Smarty reported. December paying customers stay at 75 through Dec 27 because Stripe data after Dec 27 was not available.",
-    "Dec 30, live Stripe: December paying customers through Dec 30: 77 (75 through Dec 27, plus Jeffery Bolling and Christian Bolling). Live active paying customers excluding paused-only: 86."
+    "Dec 30, live Stripe: December paying customers through Dec 30: 77 (75 through Dec 27, plus Jeffery Bolling and Christian Bolling). Live active paying customers excluding paused-only: 86.",
+    "Jan 2, 2027: December moved to this annual page and closed. Deposits $23,487.60, operating outflows net $16,611.68 including the Dec 31 pending Remitly $480.00 and Dubb $100.00, operating profit $6,875.92, ending TD x8215 balance $804.94. The Current tab now shows January 2027."
   ],
   "product_lines": [
     {
@@ -904,31 +905,31 @@
       },
       {
         "month": "2026-12",
-        "label": "Dec 1 to 30",
-        "status": "partial",
-        "source": "TD x8215 transaction export, Dec 1 to Dec 30 (no statement yet)",
-        "as_of": "2026-12-30",
+        "label": "Dec",
+        "status": "statement",
+        "source": "TD x8215 full December export plus Dec 31 pending items (Remitly $480.00, Dubb $100.00)",
+        "as_of": "2026-12-31",
         "beginning_balance": 3329.02,
-        "deposits_stripe_payouts": 21756.43,
-        "deposits_other": 322.45,
+        "deposits_stripe_payouts": 23487.6,
+        "deposits_other": 0.0,
         "owner_contribution": 0.0,
-        "deposits_total": 22078.88,
+        "deposits_total": 23487.6,
         "outflows": {
-          "ghl": 8006.44,
+          "ghl": 8266.16,
           "ai_employee_cost": 0.0,
           "vendor_sa": 2843.0,
           "vendor_l2l": 750.0,
           "vendor_other": 0.0,
           "india_partner": 1290.0,
-          "virtual_team": 1260.0,
-          "software": 1565.95,
+          "virtual_team": 1740.0,
+          "software": 1215.5,
           "affiliate": 402.09,
-          "other_operating": 164.93,
+          "other_operating": 104.93,
           "stripe_debits": 0.0
         },
-        "operating_outflows": 16282.41,
-        "ending_balance": 1325.49,
-        "ending_balance_note": "Derived: Nov 30 statement $3,329.02 + Dec 1 to 30 rows. Matches the $1,325.49 balance Smarty reported at 5:12 AM ET Dec 30. Other deposits: $70.00 overdraft fee refund and $252.45 WAVV refund. Other operating includes the $70.00 overdraft fee."
+        "operating_outflows": 16611.68,
+        "ending_balance": 804.94,
+        "ending_balance_note": "December closed. Operating profit $6,875.92. Ending balance $804.94 is the Dec 31 TD x8215 balance after the Dec 31 pending items and after partner draws, which are not shown on this tab."
       }
     ],
     "reported_balance_points": [
@@ -982,5 +983,67 @@
       "operating_outflows": 178554.53
     }
   },
-  "customers_note": "Paying = distinct customers (one person, all Stripe IDs and emails rolled up) with a paid recurring-product payment in the month. $1 seats, wallet recharges and Smarty's own accounts are excluded. Customers whose only subscription is paused are not active. December is month to date through Dec 30, from live Stripe pulled Dec 30, about 5:29 AM ET. Customers with an annual plan are counted only in the month they pay. The earlier December figure of 42 used Stripe data only through Dec 14."
+  "customers_note": "Paying = distinct customers (one person, all Stripe IDs and emails rolled up) with a paid recurring-product payment in the month. $1 seats, wallet recharges and Smarty's own accounts are excluded. Customers whose only subscription is paused are not active. December is month to date through Dec 30, from live Stripe pulled Dec 30, about 5:29 AM ET. Customers with an annual plan are counted only in the month they pay. The earlier December figure of 42 used Stripe data only through Dec 14.",
+  "december_close": {
+    "title": "December 2026 closed",
+    "deposits": 23487.6,
+    "operating_outflows_net": 16611.68,
+    "operating_profit": 6875.92,
+    "ending_balance_dec31": 804.94,
+    "expenses": [
+      {
+        "label": "GHL / HighLevel: wallet and other",
+        "amount": 5834.28
+      },
+      {
+        "label": "GHL / HighLevel: AI Employee bill",
+        "amount": 1926.52
+      },
+      {
+        "label": "GHL / HighLevel: agency subscription",
+        "amount": 536.76
+      },
+      {
+        "label": "GHL refund (Dec 14), netted against GHL",
+        "amount": -31.4
+      },
+      {
+        "label": "iList / Seller Assist vendor",
+        "amount": 2843.0
+      },
+      {
+        "label": "Listing to Leads vendor",
+        "amount": 750.0
+      },
+      {
+        "label": "India partner, Seller Lead Engine",
+        "amount": 1290.0
+      },
+      {
+        "label": "Virtual Team (Remitly), including Dec 31 pending $480.00",
+        "amount": 1740.0
+      },
+      {
+        "label": "Software, gross, including Dec 31 pending Dubb $100.00",
+        "amount": 1665.95
+      },
+      {
+        "label": "WAVV refund (Dec 29), netted against software",
+        "amount": -252.45
+      },
+      {
+        "label": "OverallAgent refunds (Dec 31), netted against software",
+        "amount": -198.0
+      },
+      {
+        "label": "Affiliate payouts",
+        "amount": 402.09
+      },
+      {
+        "label": "Other operating",
+        "amount": 104.93
+      }
+    ],
+    "note": "December is closed from the full TD x8215 export plus the Dec 31 pending items. Partner draws are distributions and are not shown on this tab. The ending balance is after draws."
+  }
 }
