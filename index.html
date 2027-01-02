@@ -859,7 +859,8 @@ function paintCharts(data,history,chartsReady){
   Chart.defaults.font.family='-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif';
   Chart.defaults.font.size=12;
   const products=data.products||[];
-  charts.push(new Chart(document.getElementById("productChart"),{
+  const productCanvas=document.getElementById("productChart");
+  if(productCanvas) charts.push(new Chart(productCanvas,{
     type:"bar",
     data:{
       labels:products.map(p=>p.label),
@@ -881,7 +882,8 @@ function paintCharts(data,history,chartsReady){
     }
   }));
   const partners=data.partners||[];
-  charts.push(new Chart(document.getElementById("splitChart"),{
+  const splitCanvas=document.getElementById("splitChart");
+  if(splitCanvas) charts.push(new Chart(splitCanvas,{
     type:"doughnut",
     data:{
       labels:partners.map(p=>p.name),
@@ -902,7 +904,8 @@ function paintCharts(data,history,chartsReady){
     }
   }));
   const statuses=data.customer_status||[];
-  charts.push(new Chart(document.getElementById("statusChart"),{
+  const statusCanvas=document.getElementById("statusChart");
+  if(statusCanvas) charts.push(new Chart(statusCanvas,{
     type:"bar",
     data:{
       labels:["Customers"],
@@ -991,7 +994,8 @@ function paintCharts(data,history,chartsReady){
     }));
   }
   const weeks=buildWeeks(data,history);
-  charts.push(new Chart(document.getElementById("trendChart"),{
+  const trendCanvas=document.getElementById("trendChart");
+  if(trendCanvas) charts.push(new Chart(trendCanvas,{
     type:"line",
     data:{
       labels:weeks.map(w=>w.label),
